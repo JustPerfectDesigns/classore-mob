@@ -8,7 +8,7 @@ import {
 } from '@/services/queries/school'
 import { Button } from '@/ui/button'
 import { ErrorMessage } from '@/ui/error-message'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
@@ -128,20 +128,27 @@ const PickFocus = () => {
 													key={subject.subject_id}
 													accessibilityRole='checkbox'
 													disabled={
-														(disabled && !checked) || createStudyPlan.isPending
+														(disabled && !checked) ||
+														createStudyPlan.isPending
 													}
-													aria-checked={value.includes(subject.subject_id)}
+													aria-checked={value.includes(
+														subject.subject_id
+													)}
 													className={`py-2.5 px-5 border rounded-lg
 													${
 														disabled && !checked
 															? 'opacity-20'
 															: checked
-																? 'bg-primary-50 border-primary-300'
-																: 'bg-white border-soft-200'
+															? 'bg-primary-50 border-primary-300'
+															: 'bg-white border-soft-200'
 													}`}
 													onPress={() => onCheck(subject.subject_id)}>
 													<Text
-														className={`text-sm capitalize ${checked ? 'text-primary-300' : 'text-surface'}`}>
+														className={`text-sm capitalize ${
+															checked
+																? 'text-primary-300'
+																: 'text-surface'
+														}`}>
 														{subject.subject_name}
 													</Text>
 												</Pressable>
@@ -172,7 +179,7 @@ const PickFocus = () => {
 					</Button>
 
 					<View className='flex-row items-center justify-center gap-2'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/lock-line.svg')}
 							style={{ width: 20, height: 20 }}
 						/>

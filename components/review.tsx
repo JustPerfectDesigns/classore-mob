@@ -13,18 +13,13 @@ type ReviewProps = {
 
 export const Review = ({ className, review }: ReviewProps) => {
 	return (
-		<View
-			className={twMerge('p-5 rounded-xl flex-1 gap-4 bg-white', className)}>
+		<View className={twMerge('p-5 rounded-xl min-h-48 flex-1 gap-4 bg-white', className)}>
 			<View className='flex-row items-center gap-2'>
 				<StarRating rating={review.rating_rating} />
-				<Text className='text-sm text-sub'>
-					{review.rating_rating.toFixed(1)}
-				</Text>
+				<Text className='text-sm text-sub'>{review.rating_rating.toFixed(1)}</Text>
 			</View>
 
-			<Text className='text-soft leading-relaxed text-sm'>
-				{review.rating_comment}
-			</Text>
+			<Text className='text-soft leading-relaxed text-sm'>{review.rating_comment}</Text>
 
 			<View className='flex-row mt-auto items-center gap-2'>
 				<Avatar className='size-11 rounded-xl'>
@@ -43,9 +38,7 @@ export const Review = ({ className, review }: ReviewProps) => {
 					<Text variant='medium' className='text-sm capitalize'>
 						{review.user_first_name} {review.user_last_name}
 					</Text>
-					<Text className='text-xs text-soft capitalize'>
-						{review.user_user_type}
-					</Text>
+					<Text className='text-xs text-soft capitalize'>{review.user_user_type}</Text>
 				</View>
 			</View>
 		</View>

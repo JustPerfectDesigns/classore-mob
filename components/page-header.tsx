@@ -1,5 +1,5 @@
 
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { useRouter } from 'expo-router'
@@ -21,7 +21,7 @@ export const PageHeader = ({ title, leftComponent }: PageHeaderProps) => {
 					accessibilityLabel='Go back'
 					onPress={() => router.back()}
 					className='items-center justify-center bg-weak rounded-lg self-start gap-3 size-8 '>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/chevron-left.svg')}
 						className='size-3'
 					/>

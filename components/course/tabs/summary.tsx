@@ -5,7 +5,7 @@ import type {
 	ChapterResp,
 	SingleCourseResp,
 } from '@/services/queries/types'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { RenderHTMLToNative } from '@/ui/render-html-to-native'
@@ -49,11 +49,7 @@ export const SummaryTab = ({
 			})
 			return
 		}
-		if (
-			!hasPreviousPassed &&
-			chapterProgress < 50 &&
-			moduleId !== moduleList[0].id
-		) {
+		if (!hasPreviousPassed && chapterProgress < 50 && moduleId !== moduleList[0].id) {
 			quizAlertRef.current?.present()
 			return
 		}
@@ -73,8 +69,12 @@ export const SummaryTab = ({
 							: 'border-b border-b-soft-200'
 					}`}>
 					<View
-						className={`size-8 rounded-md items-center justify-center ${item.is_completed || currentModuleId === item.id ? 'bg-primary-50' : 'bg-weak'}`}>
-						<Image
+						className={`size-8 rounded-md items-center justify-center ${
+							item.is_completed || currentModuleId === item.id
+								? 'bg-primary-50'
+								: 'bg-weak'
+						}`}>
+						<IconImage
 							source={require('@/assets/icons/play-circle.svg')}
 							className='size-4'
 							tintColor={
@@ -96,24 +96,24 @@ export const SummaryTab = ({
 							<View className='flex-row items-center gap-2'>
 								<Text className='text-soft text-sm'>
 									{item.video_array.length
-										? `${convertSecondsToMinSec(item.video_array.at(0)?.duration ?? 0)} min`
+										? `${convertSecondsToMinSec(
+												item.video_array.at(0)?.duration ?? 0
+										  )} min`
 										: '--:--'}
 								</Text>
 								<Text className='text-soft text-xs'> - </Text>
-								<Text className='text-soft text-xs'>
-									{item.progress}% watched
-								</Text>
+								<Text className='text-soft text-xs'>{item.progress}% watched</Text>
 							</View>
 						) : null}
 					</View>
 
 					{item.is_passed ? (
-						<Image
+						<IconImage
 							source={require('@/assets/icons/tick-circle.svg')}
 							className='ml-auto size-4'
 						/>
 					) : (
-						<Image
+						<IconImage
 							source={require('@/assets/icons/tick-circle-uncheck.svg')}
 							className='ml-auto size-4'
 						/>
@@ -154,7 +154,7 @@ export const SummaryTab = ({
 						<View className='p-6 pt-6 gap-2 w-92vw mx-auto rounded-t-lg bg-white border-b border-b-soft-200'>
 							<View className='flex-row items-center gap-4'>
 								<View className='size-6 rounded bg-weak items-center justify-center'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/folder-video-line.svg')}
 										className='size-4'
 									/>
@@ -185,14 +185,14 @@ export const SummaryTab = ({
 
 									<View className='flex-row items-center gap-4'>
 										<View className='flex-row items-center gap-2'>
-											<Image
+											<IconImage
 												source={require('@/assets/icons/file-text.svg')}
 												className='size-4'
 											/>
 											<Text className='text-sm text-soft'>35 Resources</Text>
 										</View>
 										<View className='flex-row items-center gap-2'>
-											<Image
+											<IconImage
 												source={require('@/assets/icons/file-text.svg')}
 												className='size-4'
 											/>

@@ -8,7 +8,7 @@ import {
 	type EventsResp,
 	useGetUpcomingEventsQuery,
 } from '@/services/queries/others'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Spinner } from '@/ui/spinner'
@@ -107,7 +107,7 @@ const Calendar = () => {
 					<Pressable
 						onPress={() => setShowDates(prev => !prev)}
 						accessibilityLabel='Open calendar'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/calendar.svg')}
 							className='size-6'
 						/>
@@ -118,7 +118,6 @@ const Calendar = () => {
 			<List
 				data={events}
 				keyExtractor={(item, index) => String(index)}
-				estimatedItemSize={50}
 				contentContainerClassName='pb-safe'
 				renderItem={renderItem}
 				ListHeaderComponent={
@@ -130,7 +129,7 @@ const Calendar = () => {
 										onPress={goToPrevMonth}
 										accessibilityLabel='Go to previous month'
 										className='size-8 rounded-lg bg-weak items-center justify-center'>
-										<Image
+										<IconImage
 											source={require('@/assets/icons/chevron-left.svg')}
 											className='size-2'
 										/>
@@ -160,7 +159,7 @@ const Calendar = () => {
 										onPress={goToNextMonth}
 										accessibilityLabel='Go to next month'
 										className='size-8 rounded-lg bg-weak items-center justify-center'>
-										<Image
+										<IconImage
 											source={require('@/assets/icons/chevron-right.svg')}
 											className='size-2'
 										/>

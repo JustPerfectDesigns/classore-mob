@@ -1,5 +1,5 @@
 import { useGetReferralPointsQuery } from '@/services/queries/referral'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { SkeletonLoader } from '@/ui/skeleton-loader'
 import { Text } from '@/ui/typography'
@@ -12,16 +12,13 @@ export const PointsCard = () => {
 
 	return (
 		<View className='p-4 mt-3 relative flex-row items-center gap-4 bg-primary-300 mx-6 rounded-xl'>
-			<Image
+			<IconImage
 				source={require('@/assets/icons/coins.svg')}
 				className='size-60 absolute -bottom-30 opacity-5 right-0'
 			/>
 
 			<View className='size-10 rounded-full items-center justify-center bg-[rgba(255,255,255,0.1)]'>
-				<Image
-					source={require('@/assets/icons/coins.svg')}
-					className='size-6'
-				/>
+				<IconImage source={require('@/assets/icons/coins.svg')} className='size-6' />
 			</View>
 
 			<View>
@@ -40,7 +37,7 @@ export const PointsCard = () => {
 				<Text variant='medium' className='text-white text-xs'>
 					Claim Points
 				</Text>
-				<Image
+				<IconImage
 					source={require('@/assets/icons/arrow-left-double-fill.svg')}
 					className='size-5'
 				/>

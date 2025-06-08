@@ -1,6 +1,6 @@
 import { getOrdinal } from '@/lib/number'
 import { useGetProfileQuery } from '@/services/queries/profile'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 
@@ -11,7 +11,7 @@ export const Metrics = () => {
 		<View className='flex-row gap-4 flex-wrap'>
 			<View className='p-4 w-[47%] rounded-lg border border-soft-200 flex-row gap-3'>
 				<View className='rounded-full size-7 border border-soft-200 items-center justify-center'>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/trophy-02.svg')}
 						className='size-4'
 					/>
@@ -25,10 +25,7 @@ export const Metrics = () => {
 
 			<View className='p-4 w-[47%] rounded-lg border border-soft-200 flex-row gap-3'>
 				<View className='rounded-full size-7 border border-soft-200 items-center justify-center'>
-					<Image
-						source={require('@/assets/icons/user-add.svg')}
-						className='size-4'
-					/>
+					<IconImage source={require('@/assets/icons/user-add.svg')} className='size-4' />
 				</View>
 
 				<View className='gap-2'>
@@ -39,10 +36,7 @@ export const Metrics = () => {
 
 			<View className='p-4 basis-[47.8%] rounded-lg border border-soft-200 flex-row gap-3'>
 				<View className='rounded-full size-7 border border-soft-200 items-center justify-center'>
-					<Image
-						source={require('@/assets/icons/flash.svg')}
-						className='size-4'
-					/>
+					<IconImage source={require('@/assets/icons/flash.svg')} className='size-4' />
 				</View>
 
 				<View className='gap-2'>
@@ -53,10 +47,7 @@ export const Metrics = () => {
 
 			<View className='p-4 basis-[47.8%] rounded-lg border border-soft-200 flex-row gap-3'>
 				<View className='rounded-full size-7 border border-soft-200 items-center justify-center'>
-					<Image
-						source={require('@/assets/icons/target.svg')}
-						className='size-4'
-					/>
+					<IconImage source={require('@/assets/icons/target.svg')} className='size-4' />
 				</View>
 
 				<View className='gap-2'>

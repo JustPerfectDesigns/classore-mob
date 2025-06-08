@@ -1,7 +1,7 @@
 import { usePagination } from '@/hooks/use-pagination'
 import { colors } from '@/theme/colors'
 import { Pressable } from 'react-native'
-import { Image } from './image'
+import { IconImage } from './image'
 import { View } from './lean-view'
 import { Text } from './typography'
 
@@ -22,14 +22,14 @@ export const Pagination = ({ totalPage = 10 }: PaginationProps) => {
 	})
 
 	return (
-		<View className='flex-row justify-center items-center gap-2 mt-5'>
+		<View className='flex-row justify-center items-center pb-6 gap-2 mt-5'>
 			<Pressable
 				android_disableSound
 				disabled={active === 1}
 				accessibilityLabel='Go to previous page'
 				onPress={previous}
 				className='items-center justify-center disabled:opacity-50 bg-white rounded-md size-10'>
-				<Image
+				<IconImage
 					source={require('@/assets/icons/chevron-left.svg')}
 					className='size-3'
 					tintColor={colors.soft}
@@ -55,11 +55,17 @@ export const Pagination = ({ totalPage = 10 }: PaginationProps) => {
 				return (
 					<Pressable
 						onPress={() => setPage(page)}
-						className={`items-center justify-center rounded-md size-10 ${isActive ? 'bg-primary-300' : 'bg-white'}`}
+						className={`items-center justify-center rounded-md size-10 ${
+							isActive ? 'bg-primary-300' : 'bg-white'
+						}`}
 						key={page}
 						android_disableSound>
 						<Text
-							className={`text-sm ${isActive ? 'text-white font-geist-medium' : 'text-sub font-geist-regular'}`}>
+							className={`text-sm ${
+								isActive
+									? 'text-white font-geist-medium'
+									: 'text-sub font-geist-regular'
+							}`}>
 							{page}
 						</Text>
 					</Pressable>
@@ -72,7 +78,7 @@ export const Pagination = ({ totalPage = 10 }: PaginationProps) => {
 				accessibilityLabel='Go to next page'
 				onPress={next}
 				className='items-center justify-center disabled:opacity-50 bg-white rounded-md size-10'>
-				<Image
+				<IconImage
 					source={require('@/assets/icons/chevron-right.svg')}
 					className='size-3'
 				/>

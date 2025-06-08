@@ -1,7 +1,7 @@
 import { PLACEHOLDER_DATA } from '@/constants/config'
 import { formatNumber } from '@/lib/number'
 import { useGetExamBundlesQuery } from '@/services/queries/school'
-import { Image } from '@/ui/image'
+import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Text } from '@/ui/typography'
@@ -40,7 +40,7 @@ export const FeaturedExams = () => {
 
 					<View className='flex-row items-center gap-20'>
 						<View className='flex-row items-center gap-1'>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/star.svg')}
 								className='size-[16]'
 							/>
@@ -51,7 +51,7 @@ export const FeaturedExams = () => {
 						</View>
 
 						<View className='flex-row items-center gap-1'>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/user-line.svg')}
 								className='size-[16]'
 							/>

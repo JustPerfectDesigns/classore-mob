@@ -1,4 +1,4 @@
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 
 type StarRatingProps = {
@@ -23,7 +23,8 @@ export const StarRating = ({ rating, maxStars = 5 }: StarRatingProps) => {
 				star = require('@/assets/icons/star-line.svg')
 			}
 
-			stars.push(<Image key={i} source={star} className='size-5' />)
+			// @ts-ignore
+			stars.push(<IconImage key={i} source={star} className='size-5' />)
 		}
 		return stars
 	}

@@ -1,6 +1,6 @@
 import { IS_IOS } from '@/constants/platform'
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import * as React from 'react'
@@ -42,7 +42,11 @@ export const MultipleChoiceQuestionType = () => {
 						onPress={() => onCheck(option)}
 						accessibilityRole='checkbox'
 						aria-checked={value.includes(option)}
-						className={`flex-row gap-1 items-center justify-between border rounded-lg p-4 ${checked ? 'bg-primary-50 border-primary-300' : 'border-soft-200 bg-white'}`}
+						className={`flex-row gap-1 items-center justify-between border rounded-lg p-4 ${
+							checked
+								? 'bg-primary-50 border-primary-300'
+								: 'border-soft-200 bg-white'
+						}`}
 						style={{
 							...(IS_IOS && {
 								boxShadow: checked
@@ -55,8 +59,10 @@ export const MultipleChoiceQuestionType = () => {
 						</Text>
 
 						<View
-							className={`size-5 rounded border-2 items-center justify-center ${checked ? 'border-primary-300' : 'border-soft'}`}>
-							<Image
+							className={`size-5 rounded border-2 items-center justify-center ${
+								checked ? 'border-primary-300' : 'border-soft'
+							}`}>
+							<IconImage
 								source={require('@/assets/icons/check-line.svg')}
 								className='size-5'
 								tintColor={checked ? colors.primary[300] : 'transparent'}

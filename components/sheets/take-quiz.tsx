@@ -2,7 +2,7 @@ import { useGetChapterQuery } from '@/services/queries/student'
 import { colors } from '@/theme/colors'
 import { BottomSheet } from '@/ui/bottom-sheet'
 import { Button } from '@/ui/button'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import {
@@ -53,11 +53,7 @@ export const TakeQuizSheet = React.forwardRef<
 	}
 
 	return (
-		<BottomSheet
-			snapPoints={SNAP_POINT}
-			ref={ref}
-			stackBehavior='replace'
-			className='gap-3'>
+		<BottomSheet snapPoints={SNAP_POINT} ref={ref} stackBehavior='replace' className='gap-3'>
 			<View className='w-5/6 gap-1'>
 				<Text variant='bold' className='text-xl capitalize text-surface'>
 					{chapter?.name} Quiz
@@ -74,7 +70,9 @@ export const TakeQuizSheet = React.forwardRef<
 				<View className='h-12 w-[1] bg-soft-200' />
 				<Progress
 					title='Attempts'
-					label={`${lesson.quiz_attempts_limit - lesson.quiz_attempts_left}/${lesson.quiz_attempts_limit ?? 3}`}
+					label={`${lesson.quiz_attempts_limit - lesson.quiz_attempts_left}/${
+						lesson.quiz_attempts_limit ?? 3
+					}`}
 					value={attempts_percentage}
 					color={colors.secondary[300]}
 					svgFill={colors.secondary[50]}
@@ -83,7 +81,7 @@ export const TakeQuizSheet = React.forwardRef<
 
 			<View className='p-4 border bg-white border-soft-200 gap-2 rounded-lg'>
 				<View className='flex-row items-center gap-2'>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/message-line.svg')}
 						className='size-6'
 						tintColor='#868C98'
@@ -96,21 +94,21 @@ export const TakeQuizSheet = React.forwardRef<
 				{lastQuizAttempt?.score !== 0 &&
 				Number(lastQuizAttempt?.score) < chapter.bench_mark ? (
 					<Text className='text-xs pl-10 text-soft'>
-						{'\u2022'} You need to score above {chapter.bench_mark}% to qualify
-						for next chapter
+						{'\u2022'} You need to score above {chapter.bench_mark}% to qualify for next
+						chapter
 					</Text>
 				) : null}
 				{chapter.current_chapter_progress_percentage < 50 ? (
 					<Text className='text-xs pl-10 text-soft'>
-						{'\u2022'} You must watch at least 50% of the video to unlock the
-						current quiz
+						{'\u2022'} You must watch at least 50% of the video to unlock the current
+						quiz
 					</Text>
 				) : null}
 
 				{lesson.quiz_attempts_left <= 0 ? (
 					<Text className='text-xs pl-10 text-soft'>
-						{'\u2022'} You have reached the maximum number of quiz attempts for
-						this chapter. Please try again after {chapter.attempt_reset} hour
+						{'\u2022'} You have reached the maximum number of quiz attempts for this
+						chapter. Please try again after {chapter.attempt_reset} hour
 						{chapter.attempt_reset > 1 ? 's' : ''}
 					</Text>
 				) : null}
@@ -133,8 +131,8 @@ export const TakeQuizSheet = React.forwardRef<
 					<View className='flex-row items-center gap-2'>
 						<Text className='text-soft'>{'\u2022'}</Text>
 						<Text className='text-soft text-xs'>
-							Passing Score: Score {chapter.bench_mark}% or higher to unlock the
-							next chapter.
+							Passing Score: Score {chapter.bench_mark}% or higher to unlock the next
+							chapter.
 						</Text>
 					</View>
 					<View className='flex-row items-center gap-2'>
@@ -171,8 +169,7 @@ export const TakeQuizSheet = React.forwardRef<
 								module_id: currentModuleId,
 							},
 						})
-					}}
-				>
+					}}>
 					Start Quiz
 				</Button>
 			</View>

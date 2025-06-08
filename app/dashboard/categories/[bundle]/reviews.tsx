@@ -8,7 +8,7 @@ import { PLACEHOLDER_DATA } from '@/constants/config'
 import { formatNumber } from '@/lib/number'
 import { type ReviewResp, useGetReviewsQuery } from '@/services/queries/review'
 import { Button } from '@/ui/button'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Pagination } from '@/ui/pagination'
@@ -23,7 +23,7 @@ const renderStars = () => {
 	return (
 		<View className='flex-row gap-1 items-center'>
 			{[...Array(5)].map((_, i) => (
-				<Image
+				<IconImage
 					// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
 					key={i}
 					source={require('@/assets/icons/star.svg')}
@@ -38,8 +38,13 @@ const renderStars = () => {
 const Reviews = () => {
 	const { bundle_id } = useLocalSearchParams<{ bundle_id: string }>()
 	const sheetRef = React.useRef<BottomSheetModal>(null)
+	const [refreshing, setRefreshing] = React.useState(false)
 
-	const { data: reviews, isPending } = useGetReviewsQuery({
+	const {
+		data: reviews,
+		isPending,
+		refetch,
+	} = useGetReviewsQuery({
 		purpose: 'EXAM_BUNDLE',
 		purpose_id: bundle_id,
 	})
@@ -53,6 +58,16 @@ const Reviews = () => {
 
 	const renderSkeleton = React.useCallback(() => <ReviewSkeleton />, [])
 
+	const onRefresh = React.useCallback(async () => {
+		setRefreshing(true)
+
+		await refetch()
+
+		setTimeout(() => {
+			setRefreshing(false)
+		}, 2000)
+	}, [refetch])
+
 	return (
 		<>
 			<SystemBars style='dark' />
@@ -65,7 +80,7 @@ const Reviews = () => {
 					renderItem={isPending ? renderSkeleton : renderItem}
 					keyExtractor={(item, index) => String(index)}
 					scrollEnabled={!isPending}
-					estimatedItemSize={20}
+					// refreshControl={<Refresher refreshing={refreshing} onRefresh={onRefresh} />}
 					showsVerticalScrollIndicator={false}
 					contentContainerClassName='pb-safe-offset-20'
 					ListHeaderComponent={
@@ -79,7 +94,7 @@ const Reviews = () => {
 									{[1, 2, 3, 4, 5].map(star => (
 										<View key={star} className='flex-row items-center gap-1'>
 											<Text className='text-sm'>{star}</Text>
-											<Image
+											<IconImage
 												source={require('@/assets/icons/star.svg')}
 												className='size-4'
 											/>
@@ -132,9 +147,7 @@ const Reviews = () => {
 				/>
 
 				<View className='px-8 pt-5 pb-safe-offset-1 gap-5 bg-white absolute bottom-0 border-t border-t-soft-200 w-full flex-row items-center'>
-					<Button
-						onPress={() => sheetRef.current?.present()}
-						className='flex-1'>
+					<Button onPress={() => sheetRef.current?.present()} className='flex-1'>
 						Write Review
 					</Button>
 				</View>

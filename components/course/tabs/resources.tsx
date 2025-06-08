@@ -1,5 +1,5 @@
 import type { ChapterModuleProps } from '@/services/queries/types'
-import { Image } from '@/ui/image'
+import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { Directory, File, Paths } from 'expo-file-system/next'
@@ -57,7 +57,7 @@ export const ResourcesTab = ({ currentModule }: ResourcesTabProps) => {
 		<View className='p-4 justify-between'>
 			<View className='flex-row items-center border-b border-b-soft-200 rounded-t-lg bg-white p-4 gap-4'>
 				<View className='size-10 rounded-md bg-weak items-center justify-center'>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/folders-line.svg')}
 						className='size-5'
 					/>
@@ -68,8 +68,7 @@ export const ResourcesTab = ({ currentModule }: ResourcesTabProps) => {
 						Resources
 					</Text>
 					<Text className='text-sm text-soft'>
-						Kindly note that all resources provided here are for learning
-						purposes only
+						Kindly note that all resources provided here are for learning purposes only
 					</Text>
 				</View>
 			</View>
@@ -93,7 +92,7 @@ export const ResourcesTab = ({ currentModule }: ResourcesTabProps) => {
 								onPress={() => downloadFile(resource)}
 								accessibilityLabel='download'
 								className='ml-auto'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/download-line.svg')}
 									className='size-4'
 								/>
@@ -101,9 +100,7 @@ export const ResourcesTab = ({ currentModule }: ResourcesTabProps) => {
 						</View>
 					))
 				) : (
-					<Text className='text-sm text-center text-soft'>
-						No resource(s) found
-					</Text>
+					<Text className='text-sm text-center text-soft'>No resource(s) found</Text>
 				)}
 			</View>
 		</View>

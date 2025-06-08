@@ -1,18 +1,19 @@
 import { cssInterop } from 'nativewind'
-import { createElement, forwardRef } from 'react'
-import type { TextProps } from 'react-native'
+import { createElement } from 'react'
+import type { Text } from 'react-native'
 
-// add ref to type
-const LeanText = forwardRef((props: TextProps, ref) => {
+type LeanTextProps = React.ComponentPropsWithRef<typeof Text>
+
+const LeanText = ({ ref, ...props }: LeanTextProps) => {
 	return createElement('RCTText', { ...props, ref })
-})
+}
 
 LeanText.displayName = 'RCTText'
 
 cssInterop(LeanText, {
-  className: {
-    target: 'style',
-  },
+	className: {
+		target: 'style',
+	},
 })
 
 export { LeanText }

@@ -13,7 +13,7 @@ import { TextInput, type TextInputProps } from 'react-native'
 import { twMerge } from 'tailwind-merge'
 import { BottomSheetInput } from './bottom-sheet'
 import { ErrorMessage } from './error-message'
-import { Image } from './image'
+import { IconImage } from './image'
 import { View } from './lean-view'
 import { Text } from './typography'
 
@@ -82,7 +82,13 @@ export const Select = <T extends FieldValues>({
 					ref={ref}
 					underlineColorAndroid='transparent'
 					className={twMerge(
-						`text-base capitalize font-geist-medium w-full rounded-lg border px-4 py-3.5 ios:leading-snug placeholder:text-neutral-300 ${focused ? 'border-primary-300 bg-white' : error ? 'bg-error/5 border-error' : 'bg-white border-soft-200'}`,
+						`text-base capitalize font-geist-medium w-full rounded-lg border px-4 py-3.5 ios:leading-snug placeholder:text-neutral-300 ${
+							focused
+								? 'border-primary-300 bg-white'
+								: error
+								? 'bg-error/5 border-error'
+								: 'bg-white border-soft-200'
+						}`,
 						className
 					)}
 					style={{
@@ -101,7 +107,7 @@ export const Select = <T extends FieldValues>({
 				/>
 
 				<View className='z-50 absolute right-4 h-full justify-center items-center'>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/chevron-down.svg')}
 						tintColor={colors.sub}
 						className='size-3'

@@ -23,6 +23,7 @@ interface TextProps extends React.ComponentProps<typeof LeanText> {
 }
 
 
+// eslint-disable-next-line react/display-name
 export const Text = React.forwardRef<
 	React.ElementRef<typeof LeanText>,
 	TextProps

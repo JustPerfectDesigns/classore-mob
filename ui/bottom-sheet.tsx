@@ -8,16 +8,15 @@ import {
 } from '@gorhom/bottom-sheet'
 import type { BottomSheetDefaultBackdropProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetBackdrop/types'
 import type { BottomSheetTextInputProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetTextInput'
-import { Image } from 'expo-image'
 import { cssInterop } from 'nativewind'
 import * as React from 'react'
 import { Pressable, StyleSheet } from 'react-native'
 import { twMerge } from 'tailwind-merge'
+import { IconImage } from './image'
 import { View } from './lean-view'
 
 type Variants = 'primary' | 'secondary' | 'destructive' | 'success'
-interface BottomSheetProps
-	extends React.ComponentProps<typeof BottomSheetModal> {
+interface BottomSheetProps extends React.ComponentProps<typeof BottomSheetModal> {
 	title?: string
 	children: React.ReactNode
 	className?: string
@@ -48,21 +47,9 @@ cssInterop(BottomSheetView, {
 })
 
 export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
-	(
-		{
-			children,
-			title,
-			className,
-			variant = 'primary',
-			containerStyle,
-			...props
-		},
-		ref
-	) => {
+	({ children, title, className, variant = 'primary', containerStyle, ...props }, ref) => {
 		const renderBackdrop = React.useCallback(
-			(
-				props: React.JSX.IntrinsicAttributes & BottomSheetDefaultBackdropProps
-			) => (
+			(props: React.JSX.IntrinsicAttributes & BottomSheetDefaultBackdropProps) => (
 				<BottomSheetBackdrop
 					{...props}
 					appearsOnIndex={0}
@@ -94,7 +81,7 @@ export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
 							onPress={() => ref?.current?.close()}
 							accessibilityLabel='Close'
 							className='bg-white ml-auto size-8 rounded-full items-center justify-center'>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/x-close.svg')}
 								style={{
 									width: 18,

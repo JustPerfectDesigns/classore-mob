@@ -1,5 +1,5 @@
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { Pressable } from 'react-native'
@@ -19,11 +19,7 @@ export const SectionHeader = ({
 	className,
 }: SectionHeaderProps) => {
 	return (
-		<View
-			className={twMerge(
-				'flex-row items-center justify-between px-5 gap-2',
-				className
-			)}>
+		<View className={twMerge('flex-row items-center justify-between px-5 gap-2', className)}>
 			<View className='flex-row items-center gap-2'>
 				{icon ? <Image source={icon} className='size-5' /> : null}
 				<Text variant='medium' className='text-surface capitalize'>
@@ -37,7 +33,7 @@ export const SectionHeader = ({
 					className='p-1'
 					hitSlop={10}
 					onPress={onPress}>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/chevron-right.svg')}
 						className='size-2'
 						tintColor={colors.surface}

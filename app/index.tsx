@@ -24,11 +24,7 @@ const Index = () => {
 				<CarouselItem step={3} />
 			</Carousel>
 
-			<Link href='/video' className='text-sub'>
-				Open video
-			</Link>
-
-			<View className='flex-col mt-auto gap-2 pb-12 px-5'>
+			<View className='flex-col mt-auto pb-safe-offset-6 gap-2 px-5'>
 				<Button
 					onPress={() => {
 						if (ref.current?.state.activePageIndex === 2) {

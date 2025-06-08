@@ -1,6 +1,6 @@
 import { PLACEHOLDER_DATA } from '@/constants/config'
 import { useGetMyCoursesQuery } from '@/services/queries/student'
-import { Image } from '@/ui/image'
+import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Text } from '@/ui/typography'
@@ -52,7 +52,7 @@ export const MyCourses = () => {
 
 					<View className='flex-row items-center gap-10'>
 						<View className='flex-row items-center gap-1'>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/play-circle.svg')}
 								className='size-5'
 							/>

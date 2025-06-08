@@ -1,4 +1,4 @@
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { Text } from '@/ui/typography'
 import { Pressable } from 'react-native'
 
@@ -7,7 +7,7 @@ import { Pressable } from 'react-native'
 export const SigninWithGoogle = () => {
 	return (
 		<Pressable className='flex-row items-center justify-center gap-4 px-4 py-3  bg-weak rounded-lg'>
-			<Image
+			<IconImage
 				source={require('@/assets/icons/google.svg')}
 				style={{
 					width: 16,

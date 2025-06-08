@@ -6,7 +6,7 @@ import {
 	useSetRepeat,
 } from '@/store/video'
 import { BottomSheet } from '@/ui/bottom-sheet'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import type { BottomSheetModal } from '@gorhom/bottom-sheet'
@@ -51,11 +51,7 @@ export const VideoSettingsSheet = React.forwardRef<
 	}
 
 	return (
-		<BottomSheet
-			ref={ref}
-			stackBehavior='replace'
-			snapPoints={SNAP_POINT}
-			className='gap-4'>
+		<BottomSheet ref={ref} stackBehavior='replace' snapPoints={SNAP_POINT} className='gap-4'>
 			<Text variant='bold' className='text-xl w-5/6 text-surface'>
 				Video Settings
 			</Text>
@@ -63,7 +59,7 @@ export const VideoSettingsSheet = React.forwardRef<
 			<View>
 				<View className='flex-row active:bg-gray-100 rounded-lg items-center px-3 py-4 justify-between gap-3'>
 					<View className='flex-row items-center gap-2'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/autoplay.svg')}
 							className='size-6'
 						/>
@@ -77,7 +73,7 @@ export const VideoSettingsSheet = React.forwardRef<
 						onPress={() => videoQualitySheetRef.current?.present()}
 						className='flex-row active:bg-gray-100 rounded-lg items-center px-3 py-4 justify-between gap-3'>
 						<View className='flex-row items-center gap-2'>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/playlist.svg')}
 								className='size-6'
 							/>
@@ -89,7 +85,7 @@ export const VideoSettingsSheet = React.forwardRef<
 									? `${props.selectedVideoTrack.value}p`
 									: 'Auto'}
 							</Text>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/chevron-right.svg')}
 								className='size-3'
 							/>
@@ -101,7 +97,7 @@ export const VideoSettingsSheet = React.forwardRef<
 					onPress={() => videoPlaybackSheetRef.current?.present()}
 					className='flex-row active:bg-gray-100 rounded-lg items-center px-3 py-4 justify-between gap-3'>
 					<View className='flex-row items-center gap-2'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/playback-speed.svg')}
 							className='size-6'
 						/>
@@ -110,12 +106,11 @@ export const VideoSettingsSheet = React.forwardRef<
 
 					<View className='flex-row items-center gap-2'>
 						<Text className='text-soft'>
-							{props.selectedPlaybackSpeed === 1 ||
-							props.selectedPlaybackSpeed === 0
+							{props.selectedPlaybackSpeed === 1 || props.selectedPlaybackSpeed === 0
 								? 'Normal'
 								: `${props.selectedPlaybackSpeed}x`}
 						</Text>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/chevron-right.svg')}
 							className='size-3'
 						/>
@@ -124,10 +119,7 @@ export const VideoSettingsSheet = React.forwardRef<
 
 				<View className='flex-row active:bg-gray-100 rounded-lg items-center px-3 py-4 justify-between gap-3'>
 					<View className='flex-row items-center gap-2'>
-						<Image
-							source={require('@/assets/icons/loop.svg')}
-							className='size-6'
-						/>
+						<IconImage source={require('@/assets/icons/loop.svg')} className='size-6' />
 						<Text>Loop</Text>
 					</View>
 

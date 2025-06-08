@@ -1,6 +1,6 @@
 import { formatNumber } from '@/lib/number'
 import type { SingleBundleResp } from '@/services/queries/types'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { Link, useLocalSearchParams } from 'expo-router'
@@ -38,12 +38,14 @@ export const BundleCourses = ({ subjects }: CourseSubjectsProps) => {
 						return (
 							<View
 								key={subject.id}
-								className={`gap-2 ${!last_child ? 'border-b border-b-soft-200 pb-4' : ''}`}>
+								className={`gap-2 ${
+									!last_child ? 'border-b border-b-soft-200 pb-4' : ''
+								}`}>
 								<AnimatedPressable
 									onPress={() => setValue(subject.id)}
 									className='flex-row items-center gap-2 justify-between'>
 									<View className='flex-row items-center gap-2'>
-										<Image
+										<IconImage
 											source={require('@/assets/icons/folder.svg')}
 											className='size-5'
 										/>
@@ -78,7 +80,7 @@ export const BundleCourses = ({ subjects }: CourseSubjectsProps) => {
 										exiting={FadeOutDown.duration(200)}
 										className='bg-weak p-4 gap-4 rounded-md flex-row items-center flex-wrap'>
 										<View className='flex-row items-center gap-2'>
-											<Image
+											<IconImage
 												source={require('@/assets/icons/play-circle.svg')}
 												className='size-5'
 											/>
@@ -87,16 +89,17 @@ export const BundleCourses = ({ subjects }: CourseSubjectsProps) => {
 											</Text>
 										</View>
 										<View className='flex-row items-center gap-2'>
-											<Image
+											<IconImage
 												source={require('@/assets/icons/file-text.svg')}
 												className='size-5'
 											/>
 											<Text className='text-sm text-soft'>
-												{formatNumber(subject.number_of_materials)} Materials
+												{formatNumber(subject.number_of_materials)}{' '}
+												Materials
 											</Text>
 										</View>
 										<View className='flex-row items-center gap-2'>
-											<Image
+											<IconImage
 												source={require('@/assets/icons/file-text.svg')}
 												className='size-5'
 											/>

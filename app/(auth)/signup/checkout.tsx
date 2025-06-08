@@ -9,7 +9,7 @@ import {
 } from '@/services/queries/school'
 import { useAuthStore } from '@/store/auth'
 import { Button } from '@/ui/button'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
@@ -25,8 +25,7 @@ type SearchParams = {
 const Checkout = () => {
 	const router = useRouter()
 	const store = useAuthStore(state => state)
-	const { base_amount, extra_sub, grand_total } =
-		useLocalSearchParams<SearchParams>()
+	const { base_amount, extra_sub, grand_total } = useLocalSearchParams<SearchParams>()
 
 	const { data: exams } = useGetExamsQuery()
 	const { data: bundles } = useGetExamBundlesQuery({
@@ -91,9 +90,7 @@ const Checkout = () => {
 						<Text className='font-medium capitalize'>{chosen_exam_type}</Text>
 					</View>
 					<View>
-						<Text className='text-sm text-soft'>
-							Prep bundle (allowed subjects):
-						</Text>
+						<Text className='text-sm text-soft'>Prep bundle (allowed subjects):</Text>
 						<Text className='font-medium capitalize'>
 							{chosen_prep_bundle} Prep Bundle ({store.max_subject} subject)
 						</Text>
@@ -104,21 +101,15 @@ const Checkout = () => {
 					</View>
 					<View>
 						<Text className='text-sm text-soft'>Subtotal:</Text>
-						<Text className='font-medium'>
-							{formatCurrency(Number(base_amount))}
-						</Text>
+						<Text className='font-medium'>{formatCurrency(Number(base_amount))}</Text>
 					</View>
 					<View>
-						<Text className='text-sm text-soft'>
-							No of extra subjects added:
-						</Text>
+						<Text className='text-sm text-soft'>No of extra subjects added:</Text>
 						<Text className='font-medium capitalize'>{extra_sub}</Text>
 					</View>
 					<View>
 						<Text className='text-sm text-soft'>Grand total:</Text>
-						<Text className='font-semibold'>
-							{formatCurrency(Number(grand_total))}
-						</Text>
+						<Text className='font-semibold'>{formatCurrency(Number(grand_total))}</Text>
 					</View>
 				</View>
 			</View>
@@ -133,7 +124,7 @@ const Checkout = () => {
 				</Button>
 
 				<View className='flex-row items-center justify-center gap-2'>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/lock-line.svg')}
 						style={{ width: 20, height: 20 }}
 					/>

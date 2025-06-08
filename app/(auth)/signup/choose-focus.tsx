@@ -143,12 +143,16 @@ const ChooseFocus = () => {
 														disabled && !checked
 															? 'opacity-20'
 															: checked
-																? 'bg-primary-50 border-primary-300'
-																: 'bg-white border-soft-200'
+															? 'bg-primary-50 border-primary-300'
+															: 'bg-white border-soft-200'
 													}`}
 												onPress={() => onCheck(subject.subject_id)}>
 												<Text
-													className={`text-sm capitalize ${checked ? 'text-primary-300' : 'text-surface'}`}>
+													className={`text-sm capitalize ${
+														checked
+															? 'text-primary-300'
+															: 'text-surface'
+													}`}>
 													{subject.subject_name}
 												</Text>
 											</Pressable>
@@ -175,7 +179,7 @@ const ChooseFocus = () => {
 				</Button>
 
 				{/* <View className='flex-row items-center justify-center gap-2'>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/lock-line.svg')}
 						style={{ width: 20, height: 20 }}
 					/>

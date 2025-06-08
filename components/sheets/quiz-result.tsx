@@ -2,7 +2,7 @@ import type { SubmitQuizResp } from '@/services/queries/student'
 import { colors } from '@/theme/colors'
 import { BottomSheet } from '@/ui/bottom-sheet'
 import { Button } from '@/ui/button'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import {
@@ -120,7 +120,9 @@ export const QuizResultSheet = React.forwardRef<
 				<View className='h-12 w-[1] bg-soft-200' />
 				<Progress
 					title='Attempts'
-					label={`${result.attempts_limit - result.attempts_left}/${result.attempts_limit ?? 3}`}
+					label={`${result.attempts_limit - result.attempts_left}/${
+						result.attempts_limit ?? 3
+					}`}
 					value={attempts_percentage}
 					color={colors.secondary[300]}
 					svgFill={colors.secondary[50]}
@@ -128,7 +130,7 @@ export const QuizResultSheet = React.forwardRef<
 			</View>
 
 			<View className='flex-row items-center p-4 border bg-white border-soft-200 gap-2 rounded-lg'>
-				<Image
+				<IconImage
 					source={require('@/assets/icons/message-line.svg')}
 					className='size-6'
 					tintColor='#868C98'
@@ -138,13 +140,12 @@ export const QuizResultSheet = React.forwardRef<
 					{result.is_passed ? (
 						<>
 							Congratulations! You{' '}
-							<RNText className='font-bold text-[#319F43]'>Passed</RNText> the
-							Quiz.
+							<RNText className='font-bold text-[#319F43]'>Passed</RNText> the Quiz.
 						</>
 					) : (
 						<>
-							You <RNText className='font-bold text-[#E33629]'>failed</RNText>{' '}
-							the Quiz. Score 70% or higher to pass.
+							You <RNText className='font-bold text-[#E33629]'>failed</RNText> the
+							Quiz. Score 70% or higher to pass.
 						</>
 					)}
 				</RNText>
@@ -162,10 +163,7 @@ export const QuizResultSheet = React.forwardRef<
 					</>
 				) : (
 					<>
-						<Button
-							onPress={onRetakeLesson}
-							variant='outline'
-							className='flex-1'>
+						<Button onPress={onRetakeLesson} variant='outline' className='flex-1'>
 							Retake lesson
 						</Button>
 						<Button className='flex-1' onPress={retakeQuiz}>

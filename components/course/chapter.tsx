@@ -1,6 +1,6 @@
 import type { SingleCourseResp } from '@/services/queries/types'
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { twMerge } from 'tailwind-merge'
@@ -21,10 +21,7 @@ export const Chapter = ({
 }: ChapterProps) => {
 	return (
 		<View
-			className={twMerge(
-				'p-4 gap-1.5 border-b mx-5 bg-white border-b-soft-200',
-				className
-			)}>
+			className={twMerge('p-4 gap-1.5 border-b mx-5 bg-white border-b-soft-200', className)}>
 			<View className='flex-row items-center justify-between gap-2'>
 				<Text className='uppercase text-xs text-soft'>Chapter 1</Text>
 
@@ -41,7 +38,7 @@ export const Chapter = ({
 			</View>
 
 			<View className='flex-row items-center gap-2'>
-				<Image
+				<IconImage
 					source={require('@/assets/icons/folder-video-line.svg')}
 					className='size-5'
 					tintColor={colors.sub}

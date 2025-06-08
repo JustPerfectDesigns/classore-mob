@@ -1,5 +1,5 @@
 import { BottomSheet } from '@/ui/bottom-sheet'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { Text } from '@/ui/typography'
 import {
 	BottomSheetFlashList,
@@ -50,7 +50,9 @@ export const SelectSheet = ({
 						// @ts-expect-error
 						ref.current?.close()
 					}}
-					className={`flex-row py-4 active:opacity-80 items-center justify-between gap-2 ${lastItem ? 'border-b-0' : 'border-b border-b-soft-200'}`}>
+					className={`flex-row py-4 active:opacity-80 items-center justify-between gap-2 ${
+						lastItem ? 'border-b-0' : 'border-b border-b-soft-200'
+					}`}>
 					<Text
 						variant='medium'
 						className={`text-sm ${selected ? 'text-primary-300' : 'text-sub'}`}>
@@ -58,7 +60,7 @@ export const SelectSheet = ({
 					</Text>
 
 					{selected ? (
-						<Image
+						<IconImage
 							source={require('@/assets/icons/check-circle.svg')}
 							className='size-5'
 						/>

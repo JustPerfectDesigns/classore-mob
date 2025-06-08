@@ -58,7 +58,7 @@ const MyCourses = () => {
 								accessibilityLabel="Search courses"
 								className="flex-row items-center justify-center gap-2 size-10 rounded-full bg-white"
 							>
-								<Image
+								<IconImage
 									source={require("@/assets/icons/search-line.svg")}
 									className="size-6"
 								/>

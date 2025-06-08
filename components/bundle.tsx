@@ -1,6 +1,6 @@
 import { formatCurrency, formatNumber } from '@/lib/number'
 import type { ExamBundle } from '@/services/queries/school'
-import { Image } from '@/ui/image'
+import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { router } from 'expo-router'
@@ -56,7 +56,7 @@ export const Bundle = ({ className, bundle }: CourseProps) => {
 				<View className='border-t border-t-soft-200 pt-4 flex-row items-center justify-between'>
 					<View className='flex-row items-center gap-3'>
 						<View className='flex-row items-center gap-1'>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/time.svg')}
 								className='size-[16]'
 							/>
@@ -67,7 +67,7 @@ export const Bundle = ({ className, bundle }: CourseProps) => {
 						</View>
 
 						<View className='flex-row items-center gap-1'>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/user-line.svg')}
 								className='size-[16]'
 							/>
@@ -78,7 +78,7 @@ export const Bundle = ({ className, bundle }: CourseProps) => {
 					</View>
 
 					<View className='flex-row items-center gap-1'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/star.svg')}
 							className='size-[16]'
 						/>

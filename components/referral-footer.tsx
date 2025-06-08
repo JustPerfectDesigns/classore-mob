@@ -1,6 +1,6 @@
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { useGetProfileQuery } from '@/services/queries/profile'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { Pressable } from 'react-native'
@@ -28,7 +28,7 @@ export const ReferralFooter = () => {
 						<Text variant='medium' className='text-sub text-sm'>
 							Share
 						</Text>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/share.svg')}
 							className='size-5'
 						/>
@@ -47,7 +47,7 @@ export const ReferralFooter = () => {
 								<Text variant='medium' className='text-sub text-sm'>
 									Copy
 								</Text>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/copy.svg')}
 									className='size-5'
 								/>

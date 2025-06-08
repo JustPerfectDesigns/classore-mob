@@ -6,7 +6,7 @@ import { ReadMoreReadLess } from '@/components/readmore-readless'
 import { capitalize } from '@/lib/string'
 import { useGetSingleExamBundleQuery } from '@/services/queries/school'
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { Text } from '@/ui/typography'
 import { useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
@@ -64,7 +64,7 @@ const SubjectPreview = () => {
 
 				<View className='bg-weak w-92vw mx-auto p-4 gap- rounded-md flex-row items-center flex-wrap'>
 					<View className='flex-row items-center gap-2'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/play-circle.svg')}
 							className='size-5'
 						/>
@@ -74,7 +74,7 @@ const SubjectPreview = () => {
 						</Text>
 					</View>
 					<View className='flex-row items-center gap-2'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/file-text.svg')}
 							className='size-5'
 						/>
@@ -83,20 +83,15 @@ const SubjectPreview = () => {
 						</Text>
 					</View>
 					<View className='flex-row items-center gap-2'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/file-text.svg')}
 							className='size-5'
 						/>
-						<Text className='text-sm text-soft'>
-							{subject.total_quizes} Quizzes
-						</Text>
+						<Text className='text-sm text-soft'>{subject.total_quizes} Quizzes</Text>
 					</View>
 				</View>
 
-				<VideoPlayer
-					uri={subject.videos?.at(0)?.secure_url ?? ''}
-					ref={videoRef}
-				/>
+				<VideoPlayer uri={subject.videos?.at(0)?.secure_url ?? ''} ref={videoRef} />
 
 				<View className='w-92vw mx-auto mt-6'>
 					<Text className='text-xs uppercase tracking-widest text-sub'>
@@ -134,7 +129,7 @@ const SubjectPreview = () => {
 								<Text className='text-center text-sm text-primary-300 font-geist-medium'>
 									{showMore ? 'Sell Less Chapters' : 'See All Chapters'}
 								</Text>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/chevron-down.svg')}
 									className='size-3'
 									tintColor={colors.primary[300]}

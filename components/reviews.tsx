@@ -1,5 +1,5 @@
 import type { SingleBundleResp } from '@/services/queries/types'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Text } from '@/ui/typography'
@@ -18,7 +18,7 @@ const renderStars = () => {
 	return (
 		<View className='flex-row gap-1 items-center'>
 			{[...Array(5)].map((_, i) => (
-				<Image
+				<IconImage
 					// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
 					key={i}
 					source={require('@/assets/icons/star.svg')}

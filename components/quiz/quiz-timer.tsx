@@ -1,5 +1,5 @@
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import * as React from 'react'
@@ -11,8 +11,7 @@ type QuizTimerProps = {
 
 export const QuizTimer = ({ time, startTimer }: QuizTimerProps) => {
 	const remainingTimeFiveMin =
-		Number.parseInt(time.split(':')[1]) < 5 &&
-		Number.parseInt(time.split(':')[0]) === 0
+		Number.parseInt(time.split(':')[1]) < 5 && Number.parseInt(time.split(':')[0]) === 0
 
 	React.useEffect(() => {
 		const interval = startTimer()
@@ -22,7 +21,7 @@ export const QuizTimer = ({ time, startTimer }: QuizTimerProps) => {
 
 	return (
 		<View className='flex-row items-center gap-1'>
-			<Image
+			<IconImage
 				source={require('@/assets/icons/time.svg')}
 				className='size-6'
 				tintColor={colors.surface}

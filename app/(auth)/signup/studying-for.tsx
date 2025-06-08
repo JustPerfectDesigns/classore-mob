@@ -5,11 +5,11 @@ import { useGetExamsQuery } from '@/services/queries/school'
 import { useSetAuthStore } from '@/store/auth'
 import { Button } from '@/ui/button'
 import { ErrorMessage } from '@/ui/error-message'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Image } from 'expo-image'
 import { useRouter } from 'expo-router'
 import * as React from 'react'
 import { Controller, useForm } from 'react-hook-form'
@@ -79,7 +79,13 @@ const StudyingFor = () => {
 												key={exam.examination_id}
 												onPress={() => onChange(exam.examination_id)}
 												accessibilityRole='radio'
-												className={`flex-row gap-1 items-center justify-between border rounded-lg py-4 px-5 ${value === exam.examination_id ? 'bg-primary-50 border-primary-300' : error ? 'bg-error/5 border-error' : 'border-soft-200 bg-white'}`}
+												className={`flex-row gap-1 items-center justify-between border rounded-lg py-4 px-5 ${
+													value === exam.examination_id
+														? 'bg-primary-50 border-primary-300'
+														: error
+														? 'bg-error/5 border-error'
+														: 'border-soft-200 bg-white'
+												}`}
 												style={{
 													// hopefully react native fix the issue on android input regarding box shadow
 													...(IS_IOS && {
@@ -100,14 +106,14 @@ const StudyingFor = () => {
 												</View>
 
 												{checked ? (
-													<Image
+													<IconImage
 														source={require('@/assets/icons/tick-circle.svg')}
-														style={{ width: 20, height: 20 }}
+														className='size-5'
 													/>
 												) : (
-													<Image
+													<IconImage
 														source={require('@/assets/icons/tick-circle-uncheck.svg')}
-														style={{ width: 20, height: 20 }}
+														className='size-5'
 													/>
 												)}
 											</Pressable>

@@ -1,6 +1,6 @@
 import { DashboardContainer } from '@/components/dashboard-container'
 import { LogoutSheet } from '@/components/sheets/logout'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import type { BottomSheetModal } from '@gorhom/bottom-sheet'
@@ -23,7 +23,7 @@ const AccountSettings = () => {
 					<Pressable
 						onPress={() => router.push('/dashboard/more/profile')}
 						className='flex-row active:bg-gray-50 rounded-lg items-center px-2.5 py-3 justify-between gap-3'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/user-line.svg')}
 							className='size-6'
 						/>
@@ -32,7 +32,7 @@ const AccountSettings = () => {
 							My Profile
 						</Text>
 
-						<Image
+						<IconImage
 							source={require('@/assets/icons/chevron-right.svg')}
 							className='size-3'
 						/>
@@ -41,7 +41,7 @@ const AccountSettings = () => {
 					<Pressable
 						onPress={() => router.push('/dashboard/more/notification-settings')}
 						className='flex-row active:bg-gray-50 rounded-lg items-center px-2.5 py-3 justify-between gap-3'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/notification-line.svg')}
 							className='size-6'
 						/>
@@ -50,7 +50,7 @@ const AccountSettings = () => {
 							Notifications Settings
 						</Text>
 
-						<Image
+						<IconImage
 							source={require('@/assets/icons/chevron-right.svg')}
 							className='size-3'
 						/>
@@ -59,7 +59,7 @@ const AccountSettings = () => {
 					<Pressable
 						onPress={() => router.push('/dashboard/more/change-password')}
 						className='flex-row active:bg-gray-50 rounded-lg items-center px-2.5 py-3 justify-between gap-3'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/lock-line.svg')}
 							className='size-6'
 						/>
@@ -68,7 +68,7 @@ const AccountSettings = () => {
 							Change Password
 						</Text>
 
-						<Image
+						<IconImage
 							source={require('@/assets/icons/chevron-right.svg')}
 							className='size-3'
 						/>
@@ -77,7 +77,7 @@ const AccountSettings = () => {
 					<Pressable
 						onPress={() => router.push('/dashboard/more/points-and-referral')}
 						className='flex-row active:bg-gray-50 rounded-lg items-center px-2.5 py-3 justify-between gap-3'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/user-line.svg')}
 							className='size-6'
 						/>
@@ -86,7 +86,7 @@ const AccountSettings = () => {
 							Points and Referral
 						</Text>
 
-						<Image
+						<IconImage
 							source={require('@/assets/icons/chevron-right.svg')}
 							className='size-3'
 						/>
@@ -95,7 +95,7 @@ const AccountSettings = () => {
 					<Pressable
 						onPress={() => router.push('/dashboard/more/bank-details')}
 						className='flex-row active:bg-gray-50 rounded-lg items-center px-2.5 py-3 justify-between gap-3'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/bank-line.svg')}
 							className='size-6'
 						/>
@@ -104,7 +104,7 @@ const AccountSettings = () => {
 							Bank Details
 						</Text>
 
-						<Image
+						<IconImage
 							source={require('@/assets/icons/chevron-right.svg')}
 							className='size-3'
 						/>
@@ -115,7 +115,7 @@ const AccountSettings = () => {
 					<Pressable
 						onPress={openSheet}
 						className='flex-row rounded-lg items-center px-2.5 py-3 justify-between gap-3'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/logout-circle-line.svg')}
 							className='size-6'
 						/>
@@ -124,7 +124,7 @@ const AccountSettings = () => {
 							Log Out
 						</Text>
 
-						<Image
+						<IconImage
 							source={require('@/assets/icons/chevron-right.svg')}
 							className='size-3'
 							tintColor='#DF1C41'

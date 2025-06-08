@@ -6,7 +6,7 @@ import {
 	useGetWithdrawalsInfiniteQuery,
 } from '@/services/queries/referral'
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Spinner } from '@/ui/spinner'
@@ -79,7 +79,7 @@ const WithdrawalHistory = () => {
 									title='No Withdrawals'
 									subtitle='You have not made any withdrawals yet.'
 									illustration={
-										<Image
+										<IconImage
 											source={require('@/assets/icons/coins.svg')}
 											className='size-10'
 											tintColor={colors.surface}

@@ -1,7 +1,7 @@
 import { capitalize } from '@/lib/string'
 import type { MyCoursesResp } from '@/services/queries/student'
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { Pressable } from 'react-native'
@@ -33,7 +33,7 @@ export const Course = ({ className, course, onPress }: CourseProps) => {
 				/>
 
 				<View className='flex-row items-center gap-1 absolute top-2 right-2 bg-white px-1.5 py-1 rounded-md'>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/time.svg')}
 						className='size-[16]'
 						tintColor={colors.primary[700]}
@@ -53,26 +53,21 @@ export const Course = ({ className, course, onPress }: CourseProps) => {
 					<Text variant='medium' className='capitalize'>
 						{course.subject_name} Tutorials
 					</Text>
-					<Text
-						className='text-sm text-soft'
-						numberOfLines={1}
-						ellipsizeMode='tail'>
+					<Text className='text-sm text-soft' numberOfLines={1} ellipsizeMode='tail'>
 						{capitalize(course.subject_description)}
 					</Text>
 				</View>
 
 				<View className='border-t border-t-soft-200 pt-4 flex-row items-center gap-3.5'>
 					<View className='flex-row items-center gap-1'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/play-circle.svg')}
 							className='size-[16]'
 						/>
-						<Text className='text-sm text-soft'>
-							{course.no_of_videos} Videos
-						</Text>
+						<Text className='text-sm text-soft'>{course.no_of_videos} Videos</Text>
 					</View>
 					<View className='flex-row items-center gap-1'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/file-text.svg')}
 							className='size-[16]'
 						/>

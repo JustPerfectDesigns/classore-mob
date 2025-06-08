@@ -6,17 +6,16 @@ import { useGetExamBundlesQuery } from '@/services/queries/school'
 import { useAuthStore, useSetAuthStore } from '@/store/auth'
 import { Button } from '@/ui/button'
 import { ErrorMessage } from '@/ui/error-message'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Image } from 'expo-image'
 import { useRouter } from 'expo-router'
 import * as React from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { Pressable } from 'react-native'
 import { z } from 'zod'
-
 
 const schema = z.object({
 	chosen_bundle: z
@@ -80,10 +79,7 @@ const ExamType = () => {
 						<Controller
 							name='chosen_bundle'
 							control={control}
-							render={({
-								field: { onChange, value },
-								fieldState: { error },
-							}) => (
+							render={({ field: { onChange, value }, fieldState: { error } }) => (
 								<>
 									{exam_bundles?.map(bundle => {
 										const checked = value === bundle.examinationbundle_id
@@ -91,14 +87,16 @@ const ExamType = () => {
 										return (
 											<Pressable
 												key={bundle.examinationbundle_id}
-												onPress={() => onChange(bundle.examinationbundle_id)}
+												onPress={() =>
+													onChange(bundle.examinationbundle_id)
+												}
 												accessibilityRole='checkbox'
 												className={`flex-row gap-1 items-center justify-between border rounded-lg py-4 px-5 ${
 													value === bundle.examinationbundle_id
 														? 'bg-primary-50 border-primary-300'
 														: error
-															? 'bg-error/5 border-error'
-															: 'border-soft-200 bg-white'
+														? 'bg-error/5 border-error'
+														: 'border-soft-200 bg-white'
 												}`}
 												style={{
 													...(IS_IOS && {
@@ -110,28 +108,33 @@ const ExamType = () => {
 												<View>
 													<View className='flex-row items-center gap-1'>
 														<Text className='text-surface capitalize'>
-															{bundle.examinationbundle_name} Exam Prep Bundle
+															{bundle.examinationbundle_name} Exam
+															Prep Bundle
 														</Text>
 														<Text className='text-surface'>
-															({formatCurrency(bundle.examinationbundle_amount)}
+															(
+															{formatCurrency(
+																bundle.examinationbundle_amount
+															)}
 															)
 														</Text>
 													</View>
 													<Text className='text-sm text-soft'>
-														For any {bundle.examinationbundle_max_subjects}{' '}
+														For any{' '}
+														{bundle.examinationbundle_max_subjects}{' '}
 														subject combination
 													</Text>
 												</View>
 
 												{checked ? (
-													<Image
+													<IconImage
 														source={require('@/assets/icons/tick-circle.svg')}
-														style={{ width: 20, height: 20 }}
+														className='size-5'
 													/>
 												) : (
-													<Image
+													<IconImage
 														source={require('@/assets/icons/tick-circle-uncheck.svg')}
-														style={{ width: 20, height: 20 }}
+														className='size-5'
 													/>
 												)}
 											</Pressable>

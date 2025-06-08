@@ -9,7 +9,7 @@ import {
 import type { leaderboardResp } from '@/services/queries/types'
 import { colors } from '@/theme/colors'
 import { Avatar, AvatarFallback, AvatarImage } from '@/ui/avatar'
-import { Image } from '@/ui/image'
+import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { LinearGradient } from '@/ui/linear-gradient'
 import { SkeletonLoader } from '@/ui/skeleton-loader'
@@ -26,24 +26,15 @@ const getPositionIcon = (index: number) => {
 	switch (index) {
 		case 0:
 			return (
-				<Image
-					source={require('@/assets/icons/gold-award.svg')}
-					className='size-7'
-				/>
+				<IconImage source={require('@/assets/icons/gold-award.svg')} className='size-7' />
 			)
 		case 1:
 			return (
-				<Image
-					source={require('@/assets/icons/silver-award.svg')}
-					className='size-7'
-				/>
+				<IconImage source={require('@/assets/icons/silver-award.svg')} className='size-7' />
 			)
 		case 2:
 			return (
-				<Image
-					source={require('@/assets/icons/bronze-award.svg')}
-					className='size-7'
-				/>
+				<IconImage source={require('@/assets/icons/bronze-award.svg')} className='size-7' />
 			)
 		default:
 			return (

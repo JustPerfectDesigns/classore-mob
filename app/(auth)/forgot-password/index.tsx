@@ -61,12 +61,9 @@ const ForgotPassword = () => {
 				/>
 
 				<View className='pt-3'>
-					<Button
-						onPress={handleSubmit(onSubmit)}
-						disabled={forgotPassword.isPending}>
+					<Button onPress={handleSubmit(onSubmit)} disabled={forgotPassword.isPending}>
 						{forgotPassword.isPending ? <Spinner /> : 'Next'}
 					</Button>
-					{/* <Button variant='link'>Cancel</Button> */}
 				</View>
 			</Container>
 		</KeyboardAwareScrollView>

@@ -1,5 +1,5 @@
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import * as React from 'react'
 import { Pressable, TextInput } from 'react-native'
@@ -57,10 +57,7 @@ export const Search = ({ className, value, setValue }: SearchProps) => {
 				accessibilityLabel='Search'
 				onPress={() => setShow(true)}
 				className='flex-row items-center justify-center gap-2 rounded-full bg-white'>
-				<Image
-					source={require('@/assets/icons/search-line.svg')}
-					className='size-6'
-				/>
+				<IconImage source={require('@/assets/icons/search-line.svg')} className='size-6' />
 			</AnimatedPressable>
 
 			<Animated.View
@@ -69,7 +66,7 @@ export const Search = ({ className, value, setValue }: SearchProps) => {
 				className='mx-5 android:pt-6 ios:pt-3 absolute top-0 left-0 right-0 z-50 flex-row items-center gap-3'>
 				<View className='flex-1'>
 					<View className='absolute top-0 left-2 z-10 justify-center items-center h-full'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/search-line.svg')}
 							className='size-6'
 						/>
@@ -94,7 +91,7 @@ export const Search = ({ className, value, setValue }: SearchProps) => {
 				<Pressable
 					onPress={onClose}
 					className='p-2 bg-weak items-center justify-center rounded-full size-8'>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/x-close.svg')}
 						className='size-5'
 						tintColor='#0D0D0D'

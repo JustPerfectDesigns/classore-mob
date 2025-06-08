@@ -1,6 +1,6 @@
 import { formatCurrency } from '@/lib/number'
 import type { WithdrawalResp } from '@/services/queries/referral'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { format } from 'date-fns'
@@ -28,7 +28,7 @@ export const WithdrawalHistoryCard = ({
 				index === totalWithdrawals - 1 ? 'pb-0' : 'pb-4'
 			}`}>
 			<View>
-				<Image source={require('@/assets/icons/download.svg')} />
+				<IconImage source={require('@/assets/icons/download.svg')} />
 			</View>
 
 			<View>
@@ -45,7 +45,9 @@ export const WithdrawalHistoryCard = ({
 					{formatCurrency(item.withdrawal_amount)}
 				</Text>
 				<Text
-					className={`text-xs py-1 px-2 self-end ${statusColor[item.withdrawal_status as keyof typeof statusColor]} text-center rounded`}>
+					className={`text-xs py-1 px-2 self-end ${
+						statusColor[item.withdrawal_status as keyof typeof statusColor]
+					} text-center rounded`}>
 					{item.withdrawal_status}
 				</Text>
 			</View>

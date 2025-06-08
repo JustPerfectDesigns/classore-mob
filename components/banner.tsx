@@ -1,6 +1,6 @@
 import { Button } from '@/ui/button'
 import { Carousel, type CarouselRef } from '@/ui/carousel'
-import { Image } from '@/ui/image'
+import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { Link } from 'expo-router'
@@ -16,11 +16,7 @@ export const Banner = () => {
 		<>
 			<SystemBars style='dark' />
 
-			<Carousel
-				autoplay
-				loop
-				ref={ref}
-				className='h-[200] items-center justify-center'>
+			<Carousel autoplay loop ref={ref} className='h-[200] items-center justify-center'>
 				{/* Card 1 */}
 				<GradientRenderer
 					cssGradients={[
@@ -54,29 +50,25 @@ export const Banner = () => {
 					<Text variant='semibold'>Daily Challenge</Text>
 
 					<View className='flex-row items-center gap-2'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/tick-circle.svg')}
 							className='size-4'
 						/>
 						<Text className='text-sm text-sub'>Score 70% in any quiz</Text>
 					</View>
 					<View className='flex-row items-center gap-2'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/tick-circle.svg')}
 							className='size-4'
 						/>
-						<Text className='text-sm text-sub'>
-							Complete 3 chapters in Maths
-						</Text>
+						<Text className='text-sm text-sub'>Complete 3 chapters in Maths</Text>
 					</View>
 					<View className='flex-row items-center gap-2'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/tick-circle.svg')}
 							className='size-4'
 						/>
-						<Text className='text-sm text-sub'>
-							Score 70% and higher in any quiz{' '}
-						</Text>
+						<Text className='text-sm text-sub'>Score 70% and higher in any quiz </Text>
 					</View>
 
 					<Link
@@ -101,8 +93,7 @@ export const Banner = () => {
 					className='p-6 gap-4 min-h-52 w-92vw mx-auto rounded-2xl self-center bg-white'>
 					<Text variant='semibold'>Leaderboard</Text>
 					<Text className='text-sm text-sub w-4/5'>
-						Complete Quizzes with high accuracy to rank higher and earn point
-						rewards
+						Complete Quizzes with high accuracy to rank higher and earn point rewards
 					</Text>
 
 					<View className='flex-row items-center gap-2'>

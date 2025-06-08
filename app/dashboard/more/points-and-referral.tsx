@@ -8,7 +8,7 @@ import {
 	useGetWithdrawalsInfiniteQuery,
 } from '@/services/queries/referral'
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { SkeletonLoader } from '@/ui/skeleton-loader'
 import { Spinner } from '@/ui/spinner'
@@ -45,7 +45,7 @@ const PointsAndReferral = () => {
 								<Pressable
 									onPress={() => router.back()}
 									className='flex-row self-start gap-3 size-8 items-center justify-center bg-[rgba(255,255,255,0.1)] rounded-lg'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/chevron-left.svg')}
 										className='size-2.5'
 										tintColor='white'
@@ -58,7 +58,7 @@ const PointsAndReferral = () => {
 
 							<View className='items-center justify-center pt-10'>
 								<View className='size-11 rounded-full items-center justify-center bg-[rgba(255,255,255,0.1)]'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/coins.svg')}
 										className='size-6'
 									/>
@@ -78,7 +78,9 @@ const PointsAndReferral = () => {
 										<Text
 											variant='medium'
 											className='text-xs text-center text-white'>
-											{formatCurrency(points?.data.total_converted_points || 0)}
+											{formatCurrency(
+												points?.data.total_converted_points || 0
+											)}
 										</Text>
 									</SkeletonLoader>
 								</View>
@@ -86,8 +88,7 @@ const PointsAndReferral = () => {
 
 							<Pressable
 								// onPress={() => router.push('/dashboard/more/withdrawal')}
-								className='flex-row items-center px-4 py-3 gap-2 justify-center rounded-lg bg-[rgba(255,255,255,0.15)]'
-							>
+								className='flex-row items-center px-4 py-3 gap-2 justify-center rounded-lg bg-[rgba(255,255,255,0.15)]'>
 								<Text variant='semibold' className='text-white'>
 									Withdraw Funds
 								</Text>
@@ -98,7 +99,7 @@ const PointsAndReferral = () => {
 					<View className='p-6 gap-4'>
 						<View className='gap-2'>
 							<View className='flex-row items-center gap-2'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/download.svg')}
 									className='size-5'
 									tintColor='#868C98'
@@ -138,7 +139,7 @@ const PointsAndReferral = () => {
 										title='No Withdrawals'
 										subtitle='You have not made any withdrawals yet.'
 										illustration={
-											<Image
+											<IconImage
 												source={require('@/assets/icons/coins.svg')}
 												className='size-10'
 												tintColor={colors.surface}
@@ -153,7 +154,7 @@ const PointsAndReferral = () => {
 						<Pressable
 							onPress={() => router.push('/dashboard/more/my-referrals')}
 							className='flex-row items-center gap-3 p-4 rounded-xl bg-white'>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/user-add.svg')}
 								className='size-6'
 								tintColor='#868C98'
@@ -162,7 +163,7 @@ const PointsAndReferral = () => {
 								My Referrals
 							</Text>
 
-							<Image
+							<IconImage
 								source={require('@/assets/icons/chevron-right.svg')}
 								className='size-3 ml-auto'
 							/>

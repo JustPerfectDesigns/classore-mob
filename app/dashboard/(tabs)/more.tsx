@@ -5,7 +5,7 @@ import { getInitials } from '@/lib/string'
 import { useGetProfileQuery } from '@/services/queries/profile'
 import { colors } from '@/theme/colors'
 import { Avatar, AvatarFallback, AvatarImage } from '@/ui/avatar'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
@@ -48,7 +48,7 @@ const More = () => {
 						onPress={() => router.push('/dashboard/more/account-settings')}
 						hitSlop={16}
 						className='p-1.5'>
-						<Image
+						<IconImage
 							source={require('@/assets/icons/settings-line.svg')}
 							className='size-6'
 							tintColor={colors.surface}
@@ -57,7 +57,7 @@ const More = () => {
 				</View>
 
 				{/* <Pressable className='flex-row items-center gap-2 bg-white py-2.5 px-4 rounded-lg self-end mt-auto mb-2'>
-					<Image
+					<IconImage
 						source={require('@/assets/icons/camera-line.svg')}
 						style={{ width: 20, height: 20 }}
 					/>
@@ -90,7 +90,10 @@ const More = () => {
 			<PointsCard />
 			<View className='px-5 gap-4 mt-6'>
 				<View className='flex-row items-center gap-2'>
-					<Image source={require('@/assets/icons/bar-chart.svg')} className='size-5' />
+					<IconImage
+						source={require('@/assets/icons/bar-chart.svg')}
+						className='size-5'
+					/>
 					<Text variant='medium' className='text-soft text-sm'>
 						My Stats
 					</Text>

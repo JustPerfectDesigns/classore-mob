@@ -1,5 +1,5 @@
 import { useGoogleAuthMutation } from '@/services/queries/auth'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { Text } from '@/ui/typography'
 import {
 	GoogleSignin,
@@ -78,7 +78,7 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 			<Pressable
 				onPress={handleGoogleSignIn}
 				className='flex-row items-center active:opacity-50 justify-center gap-4 px-4 py-3 bg-weak rounded-lg'>
-				<Image
+				<IconImage
 					source={require('@/assets/icons/google.svg')}
 					style={{
 						width: 16,

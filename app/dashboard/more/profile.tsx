@@ -8,7 +8,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/ui/avatar'
 import { Button } from '@/ui/button'
 import { DateTimeInput } from '@/ui/date-time-input'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { Input } from '@/ui/input'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
@@ -35,12 +35,10 @@ const schema = z.object({
 		.min(1, { message: 'Please enter your phone number' })
 		.min(11, { message: 'Phone number must be at least 11 characters' })
 		.max(11, { message: 'Phone number must be at most 11 characters' }),
-	description: z
-		.string()
-		.min(1, { message: 'Please enter your description' })
-		.or(z.literal('')),
+	description: z.string().min(1, { message: 'Please enter your description' }).or(z.literal('')),
 	birthday: z
-		.date({ message: 'Please enter your birthday' })
+		.string({ message: 'Please enter your birthday' })
+		.transform(d => new Date(d))
 		.transform(d => format(d, 'MM/dd/yyyy')),
 	profile_image: z.string().optional(),
 })
@@ -51,7 +49,7 @@ const Profile = () => {
 	const sheetRef = React.useRef<BottomSheetModal>(null)
 	const { data: user } = useGetProfileQuery()
 
-	const { control, handleSubmit, setValue } = useForm<FormValues>({
+	const { control, handleSubmit, setValue } = useForm({
 		resolver: zodResolver(schema),
 		values: {
 			first_name: user?.first_name ?? '',
@@ -73,6 +71,7 @@ const Profile = () => {
 
 	const openSheet = () => sheetRef.current?.present()
 	const chooseImage = async () => {
+		console.log('chooseImage')
 		const result = await ImagePicker.launchImageLibraryAsync({
 			mediaTypes: ['images'],
 			allowsEditing: true,
@@ -111,7 +110,7 @@ const Profile = () => {
 								<Pressable
 									onPress={chooseImage}
 									className='flex-row items-center gap-2 py-2 px-5 rounded-md border border-soft-200'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/image.svg')}
 										className='size-5'
 									/>
@@ -126,7 +125,7 @@ const Profile = () => {
 										setValue('profile_image', user?.profile_image ?? undefined)
 									}
 									className='p-2 rounded-md border border-soft-200'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/delete-bin.svg')}
 										className='size-5'
 									/>

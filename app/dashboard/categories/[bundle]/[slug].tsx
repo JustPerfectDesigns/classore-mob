@@ -5,26 +5,21 @@ import { ReadMoreReadLess } from '@/components/readmore-readless'
 import { Reviews } from '@/components/reviews'
 import { AddMoreCoursesSheet } from '@/components/sheets/add-more-courses'
 import { RenewPlanSheet } from '@/components/sheets/renew-plan'
+import { IS_IOS } from '@/constants/platform'
 import { formatCurrency, formatNumber } from '@/lib/number'
 import { capitalize } from '@/lib/string'
 import { useGetProfileQuery } from '@/services/queries/profile'
 import { useGetSingleExamBundleQuery } from '@/services/queries/school'
 import { colors } from '@/theme/colors'
 import { Button } from '@/ui/button'
-import { Image, ImageBackground } from '@/ui/image'
+import { IconImage, ImageBackground } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import type { BottomSheetModal } from '@gorhom/bottom-sheet'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import * as React from 'react'
-import {
-	Alert,
-	Pressable,
-	RefreshControl,
-	ScrollView,
-	Share,
-} from 'react-native'
+import { Alert, Pressable, RefreshControl, ScrollView, Share } from 'react-native'
 import { SystemBars } from 'react-native-edge-to-edge'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -42,16 +37,16 @@ const ExamDetailsPage = () => {
 		exam_id: exam_bundle_id,
 	})
 
-	const bundle = profile?.time_line.find(
-		item => item.exam_bundle_details.id === exam_bundle_id
-	)
+	const bundle = profile?.time_line.find(item => item.exam_bundle_details.id === exam_bundle_id)
 
 	const openRenewSheet = () => renewSheetRef.current?.present()
 
 	const onShare = async () => {
 		try {
 			await Share.share({
-				message: `Prepare and practice effectively for your ${capitalize(data?.name ?? '')} Exam with Classore. Access comprehensive study materials and expert guidance to excel in your exams.`,
+				message: `Prepare and practice effectively for your ${capitalize(
+					data?.name ?? ''
+				)} Exam with Classore. Access comprehensive study materials and expert guidance to excel in your exams.`,
 				title: `${capitalize(data?.name ?? '')} Exam Prep Bundle`,
 			})
 		} catch (error: any) {
@@ -117,10 +112,12 @@ const ExamDetailsPage = () => {
 							onRefresh={onRefresh}
 							tintColor={colors.primary[300]}
 							progressBackgroundColor='white'
-							progressViewOffset={top}
+							progressViewOffset={IS_IOS ? top : 0}
 						/>
 					}
-					contentContainerClassName={`pb-safe-offset-24 ${refreshing ? 'pt-safe-offset-10' : ''}`}>
+					contentContainerClassName={`pb-safe-offset-24 ${
+						refreshing ? 'pt-safe-offset-10' : ''
+					}`}>
 					<ImageBackground
 						source={
 							data.banner
@@ -141,7 +138,7 @@ const ExamDetailsPage = () => {
 								accessibilityLabel='Go back'
 								onPress={() => router.back()}
 								className='items-center justify-center bg-[rgba(32,35,45,0.24)] rounded-lg self-start gap-3 size-9'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/chevron-left.svg')}
 									className='size-2.5'
 									tintColor='#fff'
@@ -156,7 +153,7 @@ const ExamDetailsPage = () => {
 								accessibilityLabel='Share exam bundle'
 								onPress={onShare}
 								className='items-center justify-center bg-[rgba(32,35,45,0.24)] rounded-full self-start gap-3 size-9'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/share-02.svg')}
 									className='size-4'
 									tintColor='#fff'
@@ -175,7 +172,7 @@ const ExamDetailsPage = () => {
 							</View>
 							<View className='flex-row items-center gap-5'>
 								<View className='flex-row items-center gap-1'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/star.svg')}
 										className='size-5'
 									/>
@@ -185,7 +182,7 @@ const ExamDetailsPage = () => {
 								</View>
 
 								<View className='flex-row items-center gap-1'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/user-line.svg')}
 										className='size-5'
 										tintColor='#fff'
@@ -208,7 +205,7 @@ const ExamDetailsPage = () => {
 
 						<View className='flex-row items-center flex-wrap gap-3'>
 							<View className='flex-row gap-2 py-2 px-4 rounded-lg bg-white'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/pencil-ruler-2-line.svg')}
 									className='size-5'
 									tintColor='#868C98'
@@ -217,7 +214,7 @@ const ExamDetailsPage = () => {
 								<Text className='text-sm text-soft'>Science</Text>
 							</View>
 							<View className='flex-row gap-2 py-2 px-4 rounded-lg bg-white'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/paint-line.svg')}
 									className='size-5'
 									tintColor='#868C98'
@@ -226,7 +223,7 @@ const ExamDetailsPage = () => {
 								<Text className='text-sm text-soft'>Art</Text>
 							</View>
 							<View className='flex-row gap-2 py-2 px-4 rounded-lg bg-white'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/pie-chart-line.svg')}
 									className='size-5'
 									tintColor='#868C98'
@@ -237,11 +234,7 @@ const ExamDetailsPage = () => {
 						</View>
 					</View>
 
-					<Reviews
-						bundle_name={data?.name}
-						bundle_id={data.id}
-						reviews={data.reviews}
-					/>
+					<Reviews bundle_name={data?.name} bundle_id={data.id} reviews={data.reviews} />
 
 					<View className='p-4 bg-white gap-6 rounded-lg mx-5'>
 						<View className='gap-1'>
@@ -249,7 +242,7 @@ const ExamDetailsPage = () => {
 
 							<View className='bg-weak p-4 gap-4 rounded-md'>
 								<View className='flex-row items-center gap-2'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/play-circle.svg')}
 										className='size-5'
 									/>
@@ -258,7 +251,7 @@ const ExamDetailsPage = () => {
 									</Text>
 								</View>
 								<View className='flex-row items-center gap-2'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/folder.svg')}
 										className='size-5'
 									/>
@@ -267,7 +260,7 @@ const ExamDetailsPage = () => {
 									</Text>
 								</View>
 								<View className='flex-row items-center gap-2'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/file-text.svg')}
 										className='size-5'
 									/>
@@ -277,7 +270,7 @@ const ExamDetailsPage = () => {
 									</Text>
 								</View>
 								<View className='flex-row items-center gap-2'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/quote-text.svg')}
 										className='size-5'
 									/>
@@ -286,7 +279,7 @@ const ExamDetailsPage = () => {
 									</Text>
 								</View>
 								<View className='flex-row items-center gap-2'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/device-line.svg')}
 										className='size-5'
 									/>
@@ -295,7 +288,7 @@ const ExamDetailsPage = () => {
 									</Text>
 								</View>
 								<View className='flex-row items-center gap-2'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/base-station-fill.svg')}
 										className='size-5'
 									/>

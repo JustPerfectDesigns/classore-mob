@@ -3,7 +3,7 @@ import * as React from 'react'
 
 const BottomTabLayout = () => {
 	return (
-		<Tabs>
+		<Tabs screenOptions={{ headerShown: false, animation: 'fade' }}>
 			<Tabs.Screen
 				name='index'
 				options={{

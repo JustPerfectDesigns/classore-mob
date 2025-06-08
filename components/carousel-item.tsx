@@ -42,14 +42,16 @@ export const CarouselItem = ({ step }: SliderProps) => {
 
 	return (
 		<View className='flex-1 px-5 android:py-6 ios:py-3'>
-			<Pressable
-				hitSlop={10}
-				onPress={() => router.replace('/signup')}
-				className='absolute right-5 top-10 z-50'>
-				<Text variant='semibold' className='text-sm'>
-					Skip Intro
-				</Text>
-			</Pressable>
+			{step !== 3 && (
+				<Pressable
+					hitSlop={10}
+					onPress={() => router.navigate('/signup')}
+					className='absolute right-5 top-10 z-50'>
+					<Text variant='semibold' className='text-sm'>
+						Skip Intro
+					</Text>
+				</Pressable>
+			)}
 
 			<View className='self-center relative -top-24 opacity-20'>
 				<Hero />
@@ -57,9 +59,7 @@ export const CarouselItem = ({ step }: SliderProps) => {
 
 			<View className='gap-6 -mt-10'>
 				<View className='gap-1.5 self-center w-10/12'>
-					<Text
-						variant='bold'
-						className='text-2xl capitalize text-surface text-center'>
+					<Text variant='bold' className='text-2xl capitalize text-surface text-center'>
 						{item.title}
 					</Text>
 					<Text className='text-center text-sm text-sub'>{item.subtitle}</Text>

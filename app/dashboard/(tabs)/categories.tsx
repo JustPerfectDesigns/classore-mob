@@ -2,7 +2,7 @@ import { Bundles } from '@/components/bundles'
 import { FeaturedExams } from '@/components/featured-exams'
 import { type ExamsResp, useGetExamsQuery } from '@/services/queries/school'
 import { colors } from '@/theme/colors'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Text } from '@/ui/typography'
@@ -38,7 +38,7 @@ const Categories = () => {
 						{/* search bar */}
 						<View className='w-92vw mx-auto'>
 							<View className='absolute top-0 left-2 z-10 justify-center items-center h-full'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/search-line.svg')}
 									className='size-6'
 								/>

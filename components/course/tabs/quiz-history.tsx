@@ -1,5 +1,5 @@
 import type { ChapterModuleProps } from '@/services/queries/types'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { format } from 'date-fns'
@@ -14,10 +14,7 @@ export const QuizHistoryTab = ({ currentModule }: QuizHistoryTabProps) => {
 		<View className='p-4 justify-between'>
 			<View className='flex-row items-center border-b border-b-soft-200 rounded-t-lg bg-white p-4 gap-4'>
 				<View className='size-10 rounded-md bg-weak items-center justify-center'>
-					<Image
-						source={require('@/assets/icons/calendar.svg')}
-						className='size-5'
-					/>
+					<IconImage source={require('@/assets/icons/calendar.svg')} className='size-5' />
 				</View>
 
 				<View>
@@ -33,7 +30,7 @@ export const QuizHistoryTab = ({ currentModule }: QuizHistoryTabProps) => {
 					currentModule?.quizes.map(quiz => (
 						<View key={quiz.id} className='flex-row items-center gap-2'>
 							<View className='size-8 rounded bg-weak items-center justify-center'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/file-history-line.svg')}
 									className='size-4'
 								/>
@@ -46,7 +43,7 @@ export const QuizHistoryTab = ({ currentModule }: QuizHistoryTabProps) => {
 
 							{quiz.is_passed ? (
 								<View className='flex-row ml-auto rounded-full py-1 px-2 bg-[rgba(49,159,67,0.1)] items-center gap-1 bg-'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/x-close.svg')}
 										className='size-4'
 										tintColor='#319F43'
@@ -55,7 +52,7 @@ export const QuizHistoryTab = ({ currentModule }: QuizHistoryTabProps) => {
 								</View>
 							) : (
 								<View className='flex-row ml-auto rounded-full py-1 px-2 bg-[rgba(223,28,65,0.1)] items-center gap-1 bg-'>
-									<Image
+									<IconImage
 										source={require('@/assets/icons/x-close.svg')}
 										className='size-4'
 										tintColor='#DF1C41'

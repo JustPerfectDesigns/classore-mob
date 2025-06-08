@@ -6,7 +6,7 @@ import { CompleteRegTwoSheet } from '@/components/sheets/complete-reg-two'
 import { UpcomingEvents } from '@/components/upcoming-events'
 import { useGetProfileQuery } from '@/services/queries/profile'
 import { getExamQueryOptions } from '@/services/queries/school'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { SkeletonLoader } from '@/ui/skeleton-loader'
 import { Text } from '@/ui/typography'
@@ -80,7 +80,7 @@ const Dashboard = () => {
 								onPress={() => router.push('/dashboard/(home)/leaderboard')}
 								accessibilityLabel='Leaderboard'
 								className='size-10 rounded-full bg-white items-center justify-center'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/trophy-line.svg')}
 									className='size-6'
 								/>
@@ -89,7 +89,7 @@ const Dashboard = () => {
 							<Pressable
 								accessibilityLabel='Messages'
 								className='size-10 rounded-full bg-white items-center justify-center'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/message-line.svg')}
 									className='size-6'
 								/>
@@ -98,7 +98,7 @@ const Dashboard = () => {
 								onPress={() => router.push('/dashboard/(home)/notifications')}
 								accessibilityLabel='Notifications'
 								className='size-10 rounded-full bg-white items-center justify-center'>
-								<Image
+								<IconImage
 									source={require('@/assets/icons/notification-line.svg')}
 									className='size-6'
 									tintColor='#20232D'
@@ -110,7 +110,7 @@ const Dashboard = () => {
 					{/* search bar */}
 					{/* <View className='w-92vw mx-auto'>
 						<View className='absolute top-0 left-2 z-10 justify-center items-center h-full'>
-							<Image
+							<IconImage
 								source={require('@/assets/icons/search-line.svg')}
 								className='size-6'
 							/>

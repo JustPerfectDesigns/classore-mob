@@ -1,5 +1,5 @@
 import { BottomSheet } from '@/ui/bottom-sheet'
-import { Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import type { BottomSheetModal } from '@gorhom/bottom-sheet'
@@ -43,9 +43,7 @@ export const VideoPlaybackSheet = React.forwardRef<
 							})
 						}
 						className={`flex-row active:bg-gray-100 rounded-lg items-center px-3 py-4 justify-between gap-3 ${
-							speed.value === props.selectedPlaybackSpeed
-								? 'bg-primary-100'
-								: ''
+							speed.value === props.selectedPlaybackSpeed ? 'bg-primary-100' : ''
 						}`}>
 						<View className='flex-row items-center gap-2'>
 							<Text>{speed.label}</Text>
@@ -54,7 +52,7 @@ export const VideoPlaybackSheet = React.forwardRef<
 						</View>
 						<View className='flex-row items-center gap-2'>
 							{speed.value === props.selectedPlaybackSpeed && (
-								<Image
+								<IconImage
 									source={require('@/assets/icons/check-circle.svg')}
 									className='size-5'
 								/>
