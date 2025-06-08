@@ -1,0 +1,19 @@
+<resources>
+  <color name="splashscreen_background">#ffffff</color>
+  <color name="iconBackground">#ffffff</color>
+  <color name="colorPrimary">#023c69</color>
+  <color name="colorPrimaryDark">#ffffff</color>
+  <color name="datePicker_colorAccent">#6F42C1</color>
+  <color name="datePicker_textColorPrimary">#525866</color>
+  <color name="datePicker_textColorPrimaryInverse">#ffffff</color>
+  <color name="datePicker_textColorSecondary">#6F42C1</color>
+  <color name="datePicker_textColorSecondaryInverse">#E9E4F7</color>
+  <color name="datePicker_windowBackground">#ffffff</color>
+  <color name="datePicker_colorControlActivated">#6F42C1</color>
+  <color name="datePicker_colorControlHighlight">#D3C4EC</color>
+  <color name="timePicker_background">#ffffff</color>
+  <color name="timePicker_headerBackground">#6F42C1</color>
+  <color name="timePicker_numbersBackgroundColor">#E9E4F7</color>
+  <color name="timePicker_numbersTextColor">#050505</color>
+  <color name="timePicker_numbersSelectorColor">#6F42C1</color>
+</resources>

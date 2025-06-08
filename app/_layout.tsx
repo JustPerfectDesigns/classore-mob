@@ -1,5 +1,93 @@
-import { Stack } from "expo-router";
+import '@/polyfills/abort-controller-polyfill'
 
-export default function RootLayout() {
-  return <Stack />;
+import { useCheckForUpdate } from '@/hooks/use-check-for-updates'
+import { AppNavigator } from '@/navigators/app-navigator'
+import { QueryWrapper } from '@/services/query-wrapper'
+import { useHasStoreHydrated } from '@/store/global'
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
+import { GoogleSignin } from '@react-native-google-signin/google-signin'
+import * as SplashScreen from 'expo-splash-screen'
+import * as React from 'react'
+import { SystemBars } from 'react-native-edge-to-edge'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { KeyboardProvider } from 'react-native-keyboard-controller'
+import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context'
+import { Toaster } from 'sonner-native'
+import '../styles/global.css'
+
+SplashScreen.preventAutoHideAsync()
+SplashScreen.setOptions({
+	duration: 1000,
+	fade: true,
+})
+
+GoogleSignin.configure({
+	iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
+	webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
+	scopes: ['profile', 'email'],
+})
+
+if (__DEV__) {
+	// eslint-disable-next-line @typescript-eslint/no-require-imports
+	require('../devtool/reactroton-config')
 }
+
+export const unstable_settings = {
+	initialRouteName: 'index',
+}
+
+const AppWrapperLayout = () => {
+	const hasHydrated = useHasStoreHydrated()
+	const { checkForUpdate } = useCheckForUpdate()
+
+	const onLayoutRootView = React.useCallback(async () => {
+		await checkForUpdate()
+
+		if (hasHydrated) {
+			SplashScreen.hide()
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [hasHydrated])
+
+	if (!hasHydrated) {
+		return null
+	}
+
+	return (
+		<GestureHandlerRootView onLayout={onLayoutRootView} style={{ flex: 1 }}>
+			<KeyboardProvider>
+				<BottomSheetModalProvider>
+					<QueryWrapper>
+						<SystemBars style='dark' />
+						<SafeAreaProvider initialMetrics={initialWindowMetrics}>
+							<AppNavigator />
+
+							<Toaster
+								theme='light'
+								richColors
+								duration={5000}
+								toastOptions={{
+									titleStyle: {
+										fontFamily: 'Geist-Medium',
+										fontSize: 13,
+										lineHeight: 20,
+									},
+									descriptionStyle: {
+										fontFamily: 'Geist-Regular',
+										fontSize: 11.5,
+										lineHeight: 15,
+										opacity: 0.8,
+									},
+								}}
+								gap={10}
+								visibleToasts={1}
+							/>
+						</SafeAreaProvider>
+					</QueryWrapper>
+				</BottomSheetModalProvider>
+			</KeyboardProvider>
+		</GestureHandlerRootView>
+	)
+}
+
+export default AppWrapperLayout

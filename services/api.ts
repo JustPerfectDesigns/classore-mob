@@ -3,7 +3,6 @@ import { isOnline } from '@/utils/network'
 import { storage } from '@/utils/storage'
 import * as Haptics from 'expo-haptics'
 import { router } from 'expo-router'
-import * as SecureStore from 'expo-secure-store'
 import ky, { type HTTPError } from 'ky'
 import { queryClient } from './query-wrapper'
 
@@ -61,7 +60,6 @@ const api = ky.create({
 		beforeError: [
 			async error => {
 				if (error.response?.status === 401 || error.response?.status === 403) {
-					await SecureStore.deleteItemAsync('classore-session')
 					useGlobalStore.setState({ token: null })
 					queryClient.cancelQueries()
 					queryClient.clear()
