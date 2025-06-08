@@ -9,7 +9,7 @@ module.exports = defineConfig([
 		plugins: ['react-compiler'],
 		rules: {
 			'react-compiler/react-compiler': 'error',
+			'react/display-name': 'off',
 		},
-		'react/display-name': 'off',
 	},
 ])

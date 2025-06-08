@@ -23,7 +23,7 @@ export const StarRating = ({ rating, maxStars = 5 }: StarRatingProps) => {
 				star = require('@/assets/icons/star-line.svg')
 			}
 
-			// @ts-ignore
+			// @ts-expect-error
 			stars.push(<IconImage key={i} source={star} className='size-5' />)
 		}
 		return stars

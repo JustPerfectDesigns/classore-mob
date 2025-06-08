@@ -78,7 +78,7 @@ export const Banner = () => {
 						Claim 10 points
 					</Link>
 
-					<Image
+					<IconImage
 						source={require('@/assets/illustrations/solar-system.svg')}
 						contentFit='contain'
 						className='w-40 h-full absolute right-0 top-0'

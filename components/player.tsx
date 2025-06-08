@@ -105,6 +105,13 @@ export const VideoPlayer = ({
 					<Spinner size='large' />
 				</View>
 			)}
+			controlsStyles={{
+				hideForward: true,
+				hideRewind: true,
+				hideNext: true,
+				hidePrevious: true,
+				hideFullscreen: false,
+			}}
 			ignoreSilentSwitch='ignore'
 			onPlaybackStateChanged={onPlaybackStateChanged}
 			bufferingStrategy={BufferingStrategyType.DEFAULT}
