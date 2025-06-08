@@ -1,0 +1,303 @@
+import { formatTime } from '@/lib/date'
+import { View } from '@/ui/lean-view'
+import { Text } from '@/ui/typography'
+import * as React from 'react'
+import { Dimensions, Pressable } from 'react-native'
+import { Gesture, GestureDetector, State } from 'react-native-gesture-handler'
+import Animated, {
+	runOnJS,
+	useAnimatedStyle,
+	useSharedValue,
+	withSpring,
+	withTiming,
+} from 'react-native-reanimated'
+
+const { width: screenWidth } = Dimensions.get('window')
+
+interface VideoSliderProps {
+	duration: number // Total video duration in seconds
+	currentTime: number // Current playback time in seconds
+	onSeek: (time: number) => void // Callback when user seeks
+	width?: number // Slider width (default: screen width - 40)
+	height?: number // Slider height (default: 4)
+	thumbSize?: number // Thumb size (default: 20)
+	progressColor?: string // Progress color (default: blue)
+	bufferColor?: string // Buffer color (default: blue)
+	trackColor?: string // Track color (default: gray)
+	thumbColor?: string // Thumb color (default: white)
+	disabled?: boolean // Disable slider interaction
+	onDragEnd?: () => void
+	onTapEnd?: () => void
+	bufferProgress?: number
+	maxSeekPosition?: number
+}
+
+export const VideoSlider = React.memo(
+	({
+		duration,
+		currentTime,
+		onSeek,
+		width = screenWidth - 40,
+		height = 4,
+		thumbSize = 15,
+		progressColor = 'white',
+		bufferColor = 'rgb(255 255 255 / 0.5)',
+		trackColor = 'rgba(255, 255, 255, 0.3)',
+		thumbColor = '#FFFFFF',
+		disabled = false,
+		onDragEnd,
+		onTapEnd,
+		bufferProgress,
+		maxSeekPosition,
+	}: VideoSliderProps) => {
+		// Shared values for smooth animations
+		const isDragging = useSharedValue(false)
+		const dragValue = useSharedValue(0)
+		const thumbScale = useSharedValue(1)
+		const thumbPosition = useSharedValue(0)
+		const progressWidth = useSharedValue(0)
+		const startPosition = useSharedValue(0)
+
+		// Calculate progress and update animated values
+		const progress = duration > 0 ? currentTime / duration : 0
+		const clampedProgress = Math.max(0, Math.min(1, progress))
+
+		// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+		React.useEffect(() => {
+			if (!isDragging.value) {
+				thumbPosition.value = withTiming(
+					clampedProgress * (width - thumbSize),
+					{
+						duration: 100,
+					}
+				)
+				progressWidth.value = withTiming(clampedProgress * width, {
+					duration: 100,
+				})
+			}
+		}, [currentTime, duration, width, thumbSize])
+
+		const seekToTime = (time: number) => {
+			const clampedTime =
+				maxSeekPosition !== undefined ? Math.min(time, maxSeekPosition) : time
+			onSeek(Math.max(0, Math.min(duration, clampedTime)))
+		}
+
+		const updateDisplayTime = (time: number) => {
+			const displayTime =
+				maxSeekPosition !== undefined ? Math.min(time, maxSeekPosition) : time
+			setDisplayTime(displayTime)
+		}
+
+		const setDraggingState = (dragging: boolean) => {
+			setIsCurrentlyDragging(dragging)
+		}
+
+		// Pan gesture for smooth dragging
+		const panGesture = Gesture.Pan()
+			.enabled(!disabled)
+			.onStart(() => {
+				if (onDragEnd) runOnJS(onDragEnd)()
+
+				isDragging.value = true
+				runOnJS(setDraggingState)(true)
+				startPosition.value = thumbPosition.value
+
+				// Scale up thumb with spring animation
+				thumbScale.value = withSpring(1.3, {
+					damping: 15,
+					stiffness: 150,
+				})
+			})
+			.onUpdate(event => {
+				const newPosition = Math.max(
+					0,
+					Math.min(width - thumbSize, startPosition.value + event.translationX)
+				)
+
+				thumbPosition.value = newPosition
+				progressWidth.value = (newPosition / (width - thumbSize)) * width
+
+				const newProgress = newPosition / (width - thumbSize)
+				const newTime = newProgress * duration
+				dragValue.value = newTime
+
+				// Update display time during drag
+				runOnJS(updateDisplayTime)(newTime)
+			})
+			.onEnd(() => {
+				if (onDragEnd) runOnJS(onDragEnd)()
+				const newProgress = thumbPosition.value / (width - thumbSize)
+				const newTime = Math.max(0, Math.min(duration, newProgress * duration))
+
+				// Seek to new time
+				runOnJS(seekToTime)(newTime)
+
+				isDragging.value = false
+				runOnJS(setDraggingState)(false)
+				dragValue.value = 0
+
+				// Scale down thumb
+				thumbScale.value = withSpring(1, {
+					damping: 15,
+					stiffness: 150,
+				})
+			})
+
+		// Tap gesture for seeking
+		const tapGesture = Gesture.Tap()
+			.enabled(!disabled)
+			.onBegin(() => {
+				// Stop event propagation
+				return true // This marks the gesture as handled
+			})
+			.onEnd(event => {
+				if (event.state !== State.ACTIVE) return
+				if (onTapEnd) runOnJS(onTapEnd)()
+				const newProgress = Math.max(0, Math.min(1, event.x / width))
+				const newTime = newProgress * duration
+
+				// Animate to new position
+				thumbPosition.value = withSpring(newProgress * (width - thumbSize), {
+					damping: 15,
+					stiffness: 150,
+				})
+				progressWidth.value = withSpring(newProgress * width, {
+					damping: 15,
+					stiffness: 150,
+				})
+
+				runOnJS(seekToTime)(newTime)
+			})
+
+		// Combine gestures - pan has priority over tap
+		const composedGesture = Gesture.Race(panGesture, tapGesture)
+
+		// Animated styles
+		const thumbAnimatedStyle = useAnimatedStyle(() => {
+			return {
+				transform: [
+					{ translateX: thumbPosition.value },
+					{ scale: thumbScale.value },
+				],
+			}
+		})
+
+		const progressAnimatedStyle = useAnimatedStyle(() => {
+			return {
+				width: Math.max(0, progressWidth.value),
+			}
+		})
+
+		const bufferAnimatedStyle = useAnimatedStyle(() => {
+			return {
+				width: Math.min(bufferProgress ?? 0, progressWidth.value),
+			}
+		})
+
+		const tooltipAnimatedStyle = useAnimatedStyle(() => {
+			const opacity = isDragging.value ? 1 : 0
+			const translateY = isDragging.value ? 0 : -10
+
+			return {
+				opacity: withTiming(opacity, { duration: 200 }),
+				transform: [
+					{ translateY: withTiming(translateY, { duration: 200 }) },
+					{ translateX: thumbPosition.value - 20 }, // Center tooltip on thumb
+				],
+			}
+		})
+
+		// Use regular state for display time to avoid reading shared values during render
+		const [displayTime, setDisplayTime] = React.useState(currentTime)
+		const [isCurrentlyDragging, setIsCurrentlyDragging] = React.useState(false)
+
+		// Update display time when not dragging
+		React.useEffect(() => {
+			if (!isCurrentlyDragging) {
+				setDisplayTime(currentTime)
+			}
+		}, [currentTime, isCurrentlyDragging])
+
+		return (
+			<View>
+				{/* Slider Container */}
+				<GestureDetector gesture={composedGesture}>
+					<Animated.View
+						className='relative justify-center'
+						style={{ width, height: Math.max(thumbSize, 30) }}>
+						{/* Track Background */}
+						<Pressable
+							hitSlop={16}
+							onPress={() => console.log('pressed')}
+							className='absolute rounded-full'
+							style={{
+								width,
+								height,
+								backgroundColor: trackColor,
+								top: (Math.max(thumbSize, 44) - height) / 2,
+							}}
+						/>
+
+						{/* Buffer Indicator */}
+						<Animated.View
+							className='absolute rounded-full opacity-40'
+							style={[
+								{
+									height,
+									backgroundColor: bufferColor,
+									top: (Math.max(thumbSize, 44) - height) / 2,
+								},
+								bufferAnimatedStyle,
+							]}
+						/>
+
+						{/* Progress Fill */}
+						<Animated.View
+							className='absolute rounded-full'
+							style={[
+								{
+									height,
+									backgroundColor: progressColor,
+									top: (Math.max(thumbSize, 44) - height) / 2,
+								},
+								progressAnimatedStyle,
+							]}
+						/>
+
+						{/* Draggable Thumb */}
+						<Animated.View
+							className='absolute rounded-full'
+							style={[
+								{
+									width: thumbSize,
+									height: thumbSize,
+									backgroundColor: thumbColor,
+									borderWidth: 2,
+									borderColor: progressColor,
+									top: (Math.max(thumbSize, 44) - thumbSize) / 2,
+									shadowColor: '#000',
+									shadowOffset: { width: 0, height: 2 },
+									shadowOpacity: 0.25,
+									shadowRadius: 3.84,
+									elevation: 5,
+								},
+								thumbAnimatedStyle,
+							]}
+						/>
+
+						{/* Tooltip during drag */}
+						<Animated.View
+							className='absolute -top-5 left-2 bg-primary-300 px-2 py-1 rounded-lg'
+							style={tooltipAnimatedStyle}
+							pointerEvents='none'>
+							<Text className='text-white text-xs font-geist-medium'>
+								{formatTime(displayTime)}
+							</Text>
+						</Animated.View>
+					</Animated.View>
+				</GestureDetector>
+			</View>
+		)
+	}
+)
