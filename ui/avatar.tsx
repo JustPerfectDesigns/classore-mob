@@ -52,12 +52,14 @@ const AvatarImage = ({ className, source, ...props }: ImageProps) => {
 	const { status, setStatus } = useRootContext()
 
 	React.useLayoutEffect(() => {
+		// @ts-expect-error
 		if (isValidSource(source)) {
 			setStatus('loaded')
 		}
 
 		return () => setStatus('error')
 	}, [source, setStatus])
+
 
 	const onLoad = React.useCallback(
 		(e: ImageLoadEventData) => {

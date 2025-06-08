@@ -11,7 +11,7 @@ export const IS_LANDSCAPE =
 	ScreenOrientation.Orientation.LANDSCAPE_LEFT ||
 	ScreenOrientation.Orientation.LANDSCAPE_RIGHT
 
-export const SNAP_POINT = ['45%']
+export const SNAP_POINT = ['40%']
 
 export const PLAYBACK_SPEEDS = [
 	{ value: '0.5', label: '0.5x (Slow)' },

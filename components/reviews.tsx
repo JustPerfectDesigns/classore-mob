@@ -33,7 +33,7 @@ const renderStars = () => {
 export const Reviews = ({ reviews, bundle_name, bundle_id }: ReviewsProps) => {
 	const renderItem = React.useCallback(
 		({ item }: ListRenderItemInfo<SingleBundleResp['reviews'][number]>) => (
-			<Review className='w-80' review={item} key={item.rating_id} />
+			<Review className='w-80' review={item} key={item.rating_id} horizontal />
 		),
 		[]
 	)
@@ -64,16 +64,11 @@ export const Reviews = ({ reviews, bundle_name, bundle_id }: ReviewsProps) => {
 				data={reviews.slice(0, 5)}
 				keyExtractor={item => String(item.rating_id)}
 				renderItem={renderItem}
-				className='h-48'
-				contentContainerClassName={`gap-4 px-5 ${
-					!reviews.length ? 'w-full' : ''
-				}`}
+				className='h-60'
+				contentContainerClassName={`gap-4 px-5 ${!reviews.length ? 'w-full' : ''}`}
 				showsHorizontalScrollIndicator={false}
 				ListEmptyComponent={
-					<EmptyScreen
-						illustration={renderStars()}
-						subtitle='No reviews here yet'
-					/>
+					<EmptyScreen illustration={renderStars()} subtitle='No reviews here yet' />
 				}
 			/>
 		</View>

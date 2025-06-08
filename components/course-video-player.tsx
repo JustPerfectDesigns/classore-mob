@@ -23,16 +23,6 @@ export const CourseVideoPlayer = ({
 
 	const [videoDuration, setVideoDuration] = React.useState(0)
 
-	const onLoaded = React.useCallback(
-		(duration: number) => {
-			if (moduleProgress && moduleProgress !== 100 && duration) {
-				const currentProgress = ((moduleProgress ?? 0) / 100) * duration
-				videoRef.current?.seek(currentProgress)
-			}
-		},
-		[moduleProgress]
-	)
-
 	const onVideoPlayingChange = React.useCallback((isPlaying: boolean) => {
 		setIsPlaying(isPlaying)
 	}, [])
@@ -91,10 +81,8 @@ export const CourseVideoPlayer = ({
 		<VideoPlayer
 			uri={source}
 			ref={videoRef}
-			onVideoLoaded={onLoaded}
 			onVideoPlayingChange={onVideoPlayingChange}
 			maxAllowedTime={moduleProgress}
-			setVideoDuration={setVideoDuration}
 			// onFirstFrameRendered={onFirstFrameRender}
 		/>
 	)

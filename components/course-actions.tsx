@@ -61,7 +61,7 @@ export const CourseActions = ({
 					onPress={goToNextLesson}
 					disabled={currentModuleProgress < 50 || !isQuizPassed}
 					className='flex-1'>
-					{hasNextModule ? 'Go to Next Module' : 'Go to Next Chapter'}
+					{hasNextModule ? 'Go to Next Module' : 'Go to Next Lesson'}
 				</Button>
 			</View>
 

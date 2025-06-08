@@ -1,5 +1,4 @@
 import { BackBtn } from '@/components/back-btn'
-import { Container } from '@/components/container'
 import { ErrorScreen } from '@/components/error-screen'
 import { VideoPlayer } from '@/components/player'
 import { ReadMoreReadLess } from '@/components/readmore-readless'
@@ -25,6 +24,7 @@ const MORE_CHAPTERS = 10
 const SubjectPreview = () => {
 	const videoRef = React.useRef<VideoRef>(null)
 	const [showMore, setShowMore] = React.useState(false)
+	const [isFullscreen, setIsFullscreen] = React.useState(false)
 	const {
 		bundle,
 		subject: subject_id,
@@ -46,9 +46,13 @@ const SubjectPreview = () => {
 	}
 
 	return (
-		<Container className='ios:py-6 w-full'>
+		<>
 			<SystemBars style='dark' />
-			<ScrollView className='flex-1' showsVerticalScrollIndicator={false}>
+			<ScrollView
+				scrollEnabled={!isFullscreen}
+				className={`flex-1 bg-white ${isFullscreen ? '' : 'pt-safe-offset-4'}`}
+				contentContainerClassName='pb-safe-offset-14'
+				showsVerticalScrollIndicator={false}>
 				<View className='w-92vw mx-auto'>
 					<BackBtn />
 				</View>
@@ -91,7 +95,11 @@ const SubjectPreview = () => {
 					</View>
 				</View>
 
-				<VideoPlayer uri={subject.videos?.at(0)?.secure_url ?? ''} ref={videoRef} />
+				<VideoPlayer
+					uri={subject.videos?.at(0)?.secure_url ?? ''}
+					ref={videoRef}
+					onFullscreenChange={setIsFullscreen}
+				/>
 
 				<View className='w-92vw mx-auto mt-6'>
 					<Text className='text-xs uppercase tracking-widest text-sub'>
@@ -139,7 +147,7 @@ const SubjectPreview = () => {
 					</View>
 				</View>
 			</ScrollView>
-		</Container>
+		</>
 	)
 }
 

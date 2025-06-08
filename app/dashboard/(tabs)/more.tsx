@@ -72,6 +72,7 @@ const More = () => {
 						source={{
 							uri: profile?.profile_image ?? '',
 						}}
+						className='size-24 rounded-full'
 					/>
 					<AvatarFallback className='text-2xl'>
 						{getInitials(full_name ?? 'A')}

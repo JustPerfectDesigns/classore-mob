@@ -115,10 +115,19 @@ export const VideoSlider = React.memo(
 					Math.min(width - thumbSize, startPosition.value + event.translationX)
 				)
 
-				thumbPosition.value = newPosition
-				progressWidth.value = (newPosition / (width - thumbSize)) * width
+				// Calculate max position based on maxSeekPosition
+				const maxPosition =
+					maxSeekPosition !== undefined
+						? (maxSeekPosition / duration) * (width - thumbSize)
+						: width - thumbSize
 
-				const newProgress = newPosition / (width - thumbSize)
+				// Clamp position to maxPosition
+				const clampedPosition = Math.min(newPosition, maxPosition)
+
+				thumbPosition.value = clampedPosition
+				progressWidth.value = (clampedPosition / (width - thumbSize)) * width
+
+				const newProgress = clampedPosition / (width - thumbSize)
 				const newTime = newProgress * duration
 				dragValue.value = newTime
 
@@ -154,7 +163,11 @@ export const VideoSlider = React.memo(
 			.onEnd(event => {
 				if (event.state !== State.ACTIVE) return
 				if (onTapEnd) runOnJS(onTapEnd)()
-				const newProgress = Math.max(0, Math.min(1, event.x / width))
+
+				// Calculate max progress based on maxSeekPosition
+				const maxProgress = maxSeekPosition !== undefined ? maxSeekPosition / duration : 1
+
+				const newProgress = Math.max(0, Math.min(maxProgress, event.x / width))
 				const newTime = newProgress * duration
 
 				// Animate to new position
@@ -226,7 +239,7 @@ export const VideoSlider = React.memo(
 						{/* Track Background */}
 						<Pressable
 							hitSlop={16}
-							onPress={() => console.log('pressed')}
+							// onPress={() => console.log('pressed')}
 							className='absolute rounded-full'
 							style={{
 								width,

@@ -31,7 +31,7 @@ export const Banner = () => {
 					</Text>
 
 					<Button
-						className='w-36 bg-main mt-auto'
+						className='w-48 bg-main mt-auto'
 						textClassName='font-geist-semibold text-sm'>
 						Start Learning
 					</Button>

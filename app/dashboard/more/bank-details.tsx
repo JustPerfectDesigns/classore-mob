@@ -117,7 +117,7 @@ const BankDetails = () => {
 
 			{accountDetailsPending ? (
 				<View className='flex-1 items-center gap-1 justify-center'>
-					<Spinner />
+					<Spinner size='large' />
 					{/* <Text className='text-sm text-primary-300'>
 						Getting withdrawal history...
 					</Text> */}

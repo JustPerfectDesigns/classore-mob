@@ -71,7 +71,6 @@ const Profile = () => {
 
 	const openSheet = () => sheetRef.current?.present()
 	const chooseImage = async () => {
-		console.log('chooseImage')
 		const result = await ImagePicker.launchImageLibraryAsync({
 			mediaTypes: ['images'],
 			allowsEditing: true,
@@ -102,6 +101,7 @@ const Profile = () => {
 									source={{
 										uri: avatar ?? user?.profile_image,
 									}}
+									className='size-[70]'
 								/>
 								<AvatarFallback>{getInitials(fullname ?? '')}</AvatarFallback>
 							</Avatar>

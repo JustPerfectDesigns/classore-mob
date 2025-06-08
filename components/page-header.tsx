@@ -17,10 +17,10 @@ export const PageHeader = ({ title, leftComponent }: PageHeaderProps) => {
 		<View className='bg-white border-b pt-safe border-b-soft-200'>
 			<View className='flex-row items-center gap-4 px-5 android:pt-8 android:pb-6 ios:py-6'>
 				<Pressable
-					hitSlop={10}
+					hitSlop={12}
 					accessibilityLabel='Go back'
 					onPress={() => router.back()}
-					className='items-center justify-center bg-weak rounded-lg self-start gap-3 size-8 '>
+					className='items-center justify-center bg-weak rounded-lg self-start gap-3 size-10'>
 					<IconImage
 						source={require('@/assets/icons/chevron-left.svg')}
 						className='size-3'

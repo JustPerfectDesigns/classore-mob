@@ -9,6 +9,7 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet'
 import * as ScreenOrientation from 'expo-screen-orientation'
 import * as React from 'react'
 import {
+	BackHandler,
 	Dimensions,
 	Platform,
 	Pressable,
@@ -17,9 +18,11 @@ import {
 	TouchableWithoutFeedback,
 } from 'react-native'
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Video, {
 	BufferingStrategyType,
 	type OnLoadData,
+	type OnPictureInPictureStatusChangedData,
 	type OnPlaybackRateChangeData,
 	type OnProgressData,
 	type OnSeekData,
@@ -32,21 +35,20 @@ import { VideoSettingsSheet } from './sheets/video-settings-sheet'
 type VideoPlayerProps = {
 	uri: string
 	ref?: React.RefObject<VideoRef | null>
-	onVideoLoaded?: (duration: number) => void
 	onVideoPlayingChange?: (isPlaying: boolean) => void
 	videoIsPlaying?: boolean
 	maxAllowedTime?: number
-	setVideoDuration?: React.Dispatch<React.SetStateAction<number>>
+	onFullscreenChange?: (isFullscreen: boolean) => void
 }
 
 export const VideoPlayer = ({
 	uri,
 	ref,
-	onVideoLoaded,
 	onVideoPlayingChange,
 	maxAllowedTime,
-	setVideoDuration,
+	onFullscreenChange,
 }: VideoPlayerProps) => {
+	const { top, left, right, bottom } = useSafeAreaInsets()
 	const videoSettingsSheetRef = React.useRef<BottomSheetModal>(null)
 	const controlsTimeoutRef = React.useRef<NodeJS.Timeout | number | null>(null)
 
@@ -65,6 +67,7 @@ export const VideoPlayer = ({
 	const [bufferProgress, setBufferProgress] = React.useState(0)
 	const [screenDimensions, setScreenDimensions] = React.useState(Dimensions.get('screen'))
 	const [landscape, setLandscape] = React.useState(false)
+	const [isPiPModeActive, setIsPiPModeActive] = React.useState(false)
 
 	const repeat = useRepeat()
 	const autoPlay = useAutoPlay()
@@ -107,16 +110,30 @@ export const VideoPlayer = ({
 		(e: OnLoadData) => {
 			setIsLoading(false)
 			setDuration(e.duration)
-			setVideoDuration?.(e.duration)
-			onVideoLoaded?.(e.duration)
 			setTracks(e.videoTracks)
 
-			if (autoPlay) {
+			if (maxAllowedTime && maxAllowedTime !== 100 && ref?.current) {
+				const currentProgress = (maxAllowedTime / 100) * e.duration
+
+				// Pause the video first to prevent playback during seeking
+				setIsPlaying(false)
+
+				setTimeout(() => {
+					ref.current?.seek(currentProgress)
+					setCurrentTime(currentProgress)
+
+					// Resume playing after seek completes if autoPlay is enabled
+					if (autoPlay) {
+						setTimeout(() => {
+							setIsPlaying(true)
+						}, 200)
+					}
+				}, 50)
+			} else if (autoPlay) {
 				setIsPlaying(true)
-				ref?.current?.resume()
 			}
 		},
-		[autoPlay, onVideoLoaded, ref, setVideoDuration]
+		[autoPlay, maxAllowedTime, ref]
 	)
 
 	const onProgress = React.useCallback((e: OnProgressData) => {
@@ -138,50 +155,35 @@ export const VideoPlayer = ({
 		if (!customFullscreen) {
 			// Entering custom fullscreen
 			setCustomFullscreen(true)
-			await ScreenOrientation.unlockAsync()
+			onFullscreenChange?.(true)
+			// Auto rotate to landscape when entering fullscreen
+			await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_LEFT)
 			if (Platform.OS === 'android') {
 				StatusBar.setHidden(true, 'fade')
 			}
 		} else {
 			// Exiting custom fullscreen
 			setCustomFullscreen(false)
+			onFullscreenChange?.(false)
+			// Return to portrait when exiting fullscreen
 			await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT)
 			if (Platform.OS === 'android') {
 				StatusBar.setHidden(false, 'fade')
 			}
 		}
-	}, [customFullscreen])
-
-	// const toggleFullscreen = React.useCallback(() => {
-	// 	setFullscreen(prev => !prev)
-	// }, [])
+	}, [customFullscreen, onFullscreenChange])
 
 	const onVideoSeek = React.useCallback(
 		(position: number) => {
 			if (!ref?.current) return
-			const clampedTime = Math.min(position, maxAllowedTime ?? duration)
+			const maxPosition = maxAllowedTime ? (maxAllowedTime / 100) * duration : duration
+			const clampedTime = Math.min(position, maxPosition)
 			ref.current.seek(clampedTime)
 			setCurrentTime(clampedTime)
 			hideControlsTimer()
 		},
-		[hideControlsTimer, maxAllowedTime]
+		[hideControlsTimer, maxAllowedTime, duration, ref]
 	)
-
-	// const onFullscreenPlayerWillPresent = React.useCallback(async () => {
-	// 	await ScreenOrientation.unlockAsync()
-	// }, [])
-
-	// const onFullscreenPlayerWillDismiss = React.useCallback(async () => {
-	// 	await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT)
-	// }, [])
-
-	// const onFullscreenPlayerDidPresent = React.useCallback(() => {
-	// 	setFullscreen(true)
-	// }, [])
-
-	// const onFullscreenPlayerDidDismiss = React.useCallback(() => {
-	// 	setFullscreen(false)
-	// }, [])
 
 	const onPlaybackSpeedChange = React.useCallback((e: OnPlaybackRateChangeData) => {
 		setPlaybackSpeed(e.playbackRate)
@@ -195,6 +197,64 @@ export const VideoPlayer = ({
 		setShowControls(!showControls)
 	}, [showControls])
 
+	const onPictureInPictureStatusChanged = React.useCallback(
+		(data: OnPictureInPictureStatusChangedData) => {
+			setIsPiPModeActive(data.isActive)
+
+			if (data.isActive) {
+				setShowControls(false)
+				if (controlsTimeoutRef.current) {
+					clearTimeout(controlsTimeoutRef.current)
+				}
+				if (!isPlaying) {
+					setIsPlaying(true)
+				}
+			} else {
+				setShowControls(true)
+				hideControlsTimer()
+			}
+		},
+		[hideControlsTimer, isPlaying]
+	)
+
+	const togglePiPMode = React.useCallback(() => {
+		if (!ref?.current) return
+		ref.current.enterPictureInPicture()
+	}, [ref])
+
+	const onPipModeRestore = React.useCallback(() => {
+		setIsPiPModeActive(false)
+
+		ref?.current?.restoreUserInterfaceForPictureInPictureStopCompleted(isPiPModeActive)
+	}, [])
+
+	const onEnd = React.useCallback(() => {
+		setIsPlaying(false)
+	}, [])
+
+	// Handle hardware back press on Android
+	React.useEffect(() => {
+		const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+			if (customFullscreen) {
+				toggleFullscreen()
+				return true
+			}
+			return false
+		})
+
+		return () => backHandler.remove()
+	}, [customFullscreen, toggleFullscreen])
+
+	// Reset orientation when component unmounts
+	React.useEffect(() => {
+		return () => {
+			// Reset to portrait orientation when component unmounts
+			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT).catch(() => {
+				// Ignore errors during cleanup
+			})
+		}
+	}, [])
+
 	// Get dynamic styles based on current screen dimensions
 	const getFullscreenStyles = React.useCallback(() => {
 		return {
@@ -204,7 +264,7 @@ export const VideoPlayer = ({
 				left: 0,
 				right: 0,
 				bottom: 0,
-				width: screenDimensions.width,
+				width: screenDimensions.width - bottom,
 				height: screenDimensions.height,
 				backgroundColor: 'black',
 				zIndex: 9999,
@@ -222,10 +282,11 @@ export const VideoPlayer = ({
 		<Animated.View
 			entering={FadeIn}
 			exiting={FadeOut}
-			className={`absolute bottom-0 left-0 justify-between right-0 p-4 pb-3 bg-black/50 ${
-				customFullscreen ? 'h-full p-safe-offset-4' : 'aspect-video'
+			className={`absolute bottom-0 left-0 justify-between right-0 pb-3 bg-black/50 ${
+				customFullscreen ? 'h-full p-4 py-safe' : 'aspect-video'
 			} w-full`}>
-			<View className='flex-row items-center justify-end'>
+			<View
+				className={`flex-row items-center justify-end ${customFullscreen ? 'p-0' : 'p-4'}`}>
 				{customFullscreen && (
 					<Pressable
 						accessibilityLabel='Exit fullscreen'
@@ -258,17 +319,17 @@ export const VideoPlayer = ({
 					onPress={togglePlayPause}
 					accessibilityLabel={isPlaying ? 'Pause' : 'Play'}
 					hitSlop={10}
-					className='size-14 items-center self-center justify-center rounded-full active:bg-white/20'>
+					className='size-16 items-center self-center justify-center rounded-full active:bg-white/20'>
 					{isPlaying ? (
 						<Image
 							source={require('@/assets/icons/pause.svg')}
-							className='size-10'
+							className='size-12'
 							tintColor='#fff'
 						/>
 					) : (
 						<Image
 							source={require('@/assets/icons/play.svg')}
-							className='size-10'
+							className='size-12'
 							tintColor='#fff'
 						/>
 					)}
@@ -279,7 +340,7 @@ export const VideoPlayer = ({
 				</View>
 			)}
 
-			<View className='gap-0.5'>
+			<View className={`gap-0.5 ${customFullscreen ? 'pb-4' : ''} px-4 w-full`}>
 				<VideoSlider
 					disabled={isLoading}
 					duration={duration}
@@ -288,7 +349,8 @@ export const VideoPlayer = ({
 					onSeek={onVideoSeek}
 					onTapEnd={hideControlsTimer}
 					onDragEnd={hideControlsTimer}
-					className={landscape ? 'w-full' : ''}
+					maxSeekPosition={maxAllowedTime ? (maxAllowedTime / 100) * duration : undefined}
+					width={landscape ? screenDimensions.width - 100 : undefined}
 				/>
 
 				<View className='flex-row items-center justify-between'>
@@ -299,43 +361,63 @@ export const VideoPlayer = ({
 						</Text>
 					</View>
 
-					<View className='flex-row items-center gap-1'>
+					<View className='flex-row items-center gap-2.5'>
 						<Pressable
 							onPress={toggleMute}
 							accessibilityLabel='Toggle mute'
 							hitSlop={5}
-							className='size-8 items-center justify-center rounded-full active:bg-white/20'>
+							className='size-10 items-center justify-center rounded-full active:bg-white/20'>
 							{isMuted ? (
 								<Image
 									source={require('@/assets/icons/volume-cross.svg')}
-									className='size-5'
+									className='size-6'
 									tintColor='#fff'
 								/>
 							) : (
 								<Image
 									source={require('@/assets/icons/volume.svg')}
-									className='size-5'
+									className='size-6'
 									tintColor='#fff'
 								/>
 							)}
 						</Pressable>
+
+						{!customFullscreen && (
+							<Pressable
+								onPress={togglePiPMode}
+								accessibilityLabel='Toggle picture-in-picture mode'
+								hitSlop={5}
+								className='size-10 items-center justify-center rounded-full active:bg-white/20'>
+								{isPiPModeActive ? (
+									<Image
+										source={require('@/assets/icons/quit-pip.svg')}
+										className='size-6'
+									/>
+								) : (
+									<Image
+										source={require('@/assets/icons/to-pip.svg')}
+										className='size-6'
+									/>
+								)}
+							</Pressable>
+						)}
 
 						<Pressable
 							accessibilityLabel='Enter custom fullscreen'
 							disabled={isLoading}
 							hitSlop={5}
 							onPress={toggleFullscreen}
-							className='size-8 items-center justify-center rounded-full active:bg-white/20'>
+							className='size-10 items-center justify-center rounded-full active:bg-white/20'>
 							{!customFullscreen ? (
 								<Image
 									source={require('@/assets/icons/fullscreen.svg')}
-									className='size-5'
+									className='size-6'
 									tintColor='white'
 								/>
 							) : (
 								<Image
 									source={require('@/assets/icons/quit-fullscreen.svg')}
-									className='size-5'
+									className='size-6'
 									tintColor='white'
 								/>
 							)}
@@ -353,7 +435,7 @@ export const VideoPlayer = ({
 			<View style={customFullscreen ? fullscreenStyles.container : styles.normalContainer}>
 				<Video
 					source={{ uri }}
-					muted={false}
+					muted={isMuted}
 					showNotificationControls={true}
 					paused={!isPlaying}
 					ref={ref}
@@ -362,17 +444,16 @@ export const VideoPlayer = ({
 					onLoadStart={onVideoLoadStart}
 					onLoad={onLoaded}
 					rate={playbackSpeed}
+					onPictureInPictureStatusChanged={onPictureInPictureStatusChanged}
+					onRestoreUserInterfaceForPictureInPictureStop={onPipModeRestore}
+					onEnd={onEnd}
 					onProgress={onProgress}
-					// fullscreen={customFullscreen}
 					resizeMode={customFullscreen ? 'contain' : 'cover'}
-					// onFullscreenPlayerWillPresent={onFullscreenPlayerWillPresent}
-					// onFullscreenPlayerWillDismiss={onFullscreenPlayerWillDismiss}
-					// onFullscreenPlayerDidPresent={onFullscreenPlayerDidPresent}
-					// onFullscreenPlayerDidDismiss={onFullscreenPlayerDidDismiss}
 					onSeek={onSeek}
 					controlsStyles={{
 						hideSettingButton: true,
 					}}
+					enterPictureInPictureOnLeave
 					progressUpdateInterval={1000}
 					preventsDisplaySleepDuringVideoPlayback={true}
 					renderLoader={() => (

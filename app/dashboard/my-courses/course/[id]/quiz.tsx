@@ -6,7 +6,6 @@ import { ShortAnswerQuestionType } from '@/components/quiz/question-types/short-
 import { SingleChoiceQuestionType } from '@/components/quiz/question-types/single-choice'
 import { YesNoQuestionType } from '@/components/quiz/question-types/yes-no'
 import { QuizTimer } from '@/components/quiz/quiz-timer'
-import { Refresher } from '@/components/refresher'
 import { QuitQuizSheet } from '@/components/sheets/quit-quiz'
 import { QuizResultSheet } from '@/components/sheets/quiz-result'
 import { SubmitQuizSheet } from '@/components/sheets/submit-quiz'
@@ -44,12 +43,7 @@ type SearchParams = {
 const Quiz = () => {
 	const [result, setResult] = React.useState<SubmitQuizResp | null>(null)
 	const [isPreventRemove, setIsPreventRemove] = React.useState(true)
-	const [refreshing, setRefreshing] = React.useState(false)
-	const {
-		id: course_id,
-		chapter_id,
-		module_id,
-	} = useLocalSearchParams<SearchParams>()
+	const { id: course_id, chapter_id, module_id } = useLocalSearchParams<SearchParams>()
 
 	const quitQuizRef = React.useRef<BottomSheetModal>(null)
 	const submitQuizRef = React.useRef<BottomSheetModal>(null)
@@ -63,11 +57,7 @@ const Quiz = () => {
 		chapter_id: chapter_id || '',
 	})
 
-	const {
-		data: questions,
-		isPending: isQuestionsPending,
-		refetch,
-	} = useFetchQuizQuery({
+	const { data: questions, isPending: isQuestionsPending } = useFetchQuizQuery({
 		module_id: module_id || '',
 	})
 	const { mutate, isPending: isSubmitting } = useSubmitQuizMutation()
@@ -93,9 +83,7 @@ const Quiz = () => {
 
 	const nextChapterId = React.useMemo(() => {
 		if (!course) return ''
-		const currentIndex = course.chapters.findIndex(
-			chapter => chapter.id === chapterId
-		)
+		const currentIndex = course.chapters.findIndex(chapter => chapter.id === chapterId)
 		if (currentIndex === course.chapters.length - 1) return ''
 		return course.chapters[currentIndex + 1]?.id ?? ''
 	}, [chapterId, course])
@@ -157,17 +145,9 @@ const Quiz = () => {
 
 	const questionCount = questions?.data.length || 0
 
-	const onRefresh = React.useCallback(async () => {
-		setRefreshing(true)
-
-		await refetch()
-
-		setTimeout(() => {
-			setRefreshing(false)
-		}, 2000)
-	}, [refetch])
-
 	usePreventRemove(isPreventRemove, ({ data }) => {
+		// FIXME: if they open and close the sheet, then isPreventRemove remains true and they can quit the quiz
+		// TODO: fix this
 		setIsPreventRemove(false)
 		quitQuizRef.current?.present()
 	})
@@ -208,18 +188,13 @@ const Quiz = () => {
 				{isQuestionsPending ? (
 					<View className='flex-1 items-center gap-1 justify-center'>
 						<Spinner />
-						<Text className='text-sm text-primary-300'>
-							Getting lesson quiz...
-						</Text>
+						<Text className='text-sm text-primary-300'>Getting lesson quiz...</Text>
 					</View>
 				) : (
 					<>
 						<KeyboardAwareScrollView
 							showsVerticalScrollIndicator={false}
 							bottomOffset={24}
-							refreshControl={
-								<Refresher onRefresh={onRefresh} refreshing={refreshing} />
-							}
 							className='gap-6 flex-1'>
 							<View className='p-4 mb-safe'>
 								{currentQuestion ? (
@@ -264,7 +239,9 @@ const Quiz = () => {
 																	className='w-[48%] h-32 rounded-md overflow-hidden'>
 																	<View className='absolute left-2 top-2 !z-[2] items-center justify-center size-5 rounded-full bg-neutral-300'>
 																		<Text className='text-xs uppercase font-bold'>
-																			{numberToLetter(index + 1)}
+																			{numberToLetter(
+																				index + 1
+																			)}
 																		</Text>
 																	</View>
 
@@ -281,7 +258,8 @@ const Quiz = () => {
 													<View>
 														<Image
 															source={{
-																uri: currentQuestion.question_images[0],
+																uri: currentQuestion
+																	.question_images[0],
 															}}
 															className='h-32 w-full'
 															contentFit='cover'
@@ -299,14 +277,14 @@ const Quiz = () => {
 												isAnswer={isAnswer}
 											/>
 										) : currentQuestion.question_question_type?.trim() ===
-											'YES_OR_NO' ? (
+										  'YES_OR_NO' ? (
 											<YesNoQuestionType
 												options={currentQuestion.options}
 												selectAnswer={selectAnswer}
 												isAnswer={isAnswer}
 											/>
 										) : currentQuestion.question_question_type?.trim() ===
-											'FILL_IN_THE_GAP' ? (
+										  'FILL_IN_THE_GAP' ? (
 											<ShortAnswerQuestionType
 												answered={answered}
 												selectAnswer={selectAnswer}
@@ -319,11 +297,15 @@ const Quiz = () => {
 											<View className='flex-row items-center justify-center gap-6'>
 												<View className='flex-row items-center gap-2'>
 													<View className='size-2.5 rounded-full bg-primary-300 border-2 border-primary-50' />
-													<Text className='text-soft text-xs'>Answered</Text>
+													<Text className='text-soft text-xs'>
+														Answered
+													</Text>
 												</View>
 												<View className='flex-row items-center gap-2'>
 													<View className='size-2.5 rounded-full bg-soft border-2 border-weak' />
-													<Text className='text-soft text-xs'>Unanswered</Text>
+													<Text className='text-soft text-xs'>
+														Unanswered
+													</Text>
 												</View>
 											</View>
 
@@ -332,9 +314,17 @@ const Quiz = () => {
 													<Pressable
 														onPress={() => setCurrent(index)}
 														key={question.question_id}
-														className={`size-6 active:bg-primary-200 rounded-full items-center justify-center ${isAnswered(question.question_id) ? 'bg-primary-100' : 'bg-weak'}`}>
+														className={`size-6 active:bg-primary-200 rounded-full items-center justify-center ${
+															isAnswered(question.question_id)
+																? 'bg-primary-100'
+																: 'bg-weak'
+														}`}>
 														<Text
-															className={`text-xs ${isAnswered(question.question_id) ? 'text-primary-300' : 'text-soft'}`}>
+															className={`text-xs ${
+																isAnswered(question.question_id)
+																	? 'text-primary-300'
+																	: 'text-soft'
+															}`}>
 															{index + 1}
 														</Text>
 													</Pressable>

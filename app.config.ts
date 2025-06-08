@@ -1,16 +1,15 @@
 import type { ConfigContext, ExpoConfig } from '@expo/config'
 import packageJSON from './package.json'
 
-// const APP_VARIANT = process.env.APP_VARIANT
 const version = packageJSON.version
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
 	...config,
 	name: 'classore',
 	slug: 'classore',
-	version: '1.0.0',
+	version: version.toString(),
 	orientation: 'portrait',
-	icon: './assets/images/icon.png',
+	icon: process.env.APP_ICON || './assets/images/icon-dev.png',
 	scheme: 'classore',
 	userInterfaceStyle: 'automatic',
 	newArchEnabled: true,
@@ -145,10 +144,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	experiments: {
 		typedRoutes: true,
 		reactCompiler: true,
+		buildCacheProvider: {
+			plugin: 'expo-build-disk-cache',
+		},
 	},
-	runtimeVersion: {
-		policy: 'appVersion',
-	},
+	runtimeVersion: '1.0.0',
 	extra: {
 		eas: {
 			projectId: '623da745-b222-4985-a33e-04beeefd145d',
