@@ -11,25 +11,27 @@ import Animated, {
 	withSpring,
 	withTiming,
 } from 'react-native-reanimated'
+import { twMerge } from 'tailwind-merge'
 
 const { width: screenWidth } = Dimensions.get('window')
 
 interface VideoSliderProps {
-	duration: number // Total video duration in seconds
-	currentTime: number // Current playback time in seconds
-	onSeek: (time: number) => void // Callback when user seeks
-	width?: number // Slider width (default: screen width - 40)
-	height?: number // Slider height (default: 4)
-	thumbSize?: number // Thumb size (default: 20)
-	progressColor?: string // Progress color (default: blue)
-	bufferColor?: string // Buffer color (default: blue)
-	trackColor?: string // Track color (default: gray)
-	thumbColor?: string // Thumb color (default: white)
-	disabled?: boolean // Disable slider interaction
+	duration: number
+	currentTime: number
+	onSeek: (time: number) => void
+	width?: number
+	height?: number
+	thumbSize?: number
+	progressColor?: string
+	bufferColor?: string
+	trackColor?: string
+	thumbColor?: string
+	disabled?: boolean
 	onDragEnd?: () => void
 	onTapEnd?: () => void
 	bufferProgress?: number
 	maxSeekPosition?: number
+	className?: string
 }
 
 export const VideoSlider = React.memo(
@@ -49,6 +51,7 @@ export const VideoSlider = React.memo(
 		onTapEnd,
 		bufferProgress,
 		maxSeekPosition,
+		className,
 	}: VideoSliderProps) => {
 		// Shared values for smooth animations
 		const isDragging = useSharedValue(false)
@@ -65,12 +68,9 @@ export const VideoSlider = React.memo(
 		// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 		React.useEffect(() => {
 			if (!isDragging.value) {
-				thumbPosition.value = withTiming(
-					clampedProgress * (width - thumbSize),
-					{
-						duration: 100,
-					}
-				)
+				thumbPosition.value = withTiming(clampedProgress * (width - thumbSize), {
+					duration: 100,
+				})
 				progressWidth.value = withTiming(clampedProgress * width, {
 					duration: 100,
 				})
@@ -176,10 +176,7 @@ export const VideoSlider = React.memo(
 		// Animated styles
 		const thumbAnimatedStyle = useAnimatedStyle(() => {
 			return {
-				transform: [
-					{ translateX: thumbPosition.value },
-					{ scale: thumbScale.value },
-				],
+				transform: [{ translateX: thumbPosition.value }, { scale: thumbScale.value }],
 			}
 		})
 
@@ -224,7 +221,7 @@ export const VideoSlider = React.memo(
 				{/* Slider Container */}
 				<GestureDetector gesture={composedGesture}>
 					<Animated.View
-						className='relative justify-center'
+						className={twMerge('relative justify-center', className)}
 						style={{ width, height: Math.max(thumbSize, 30) }}>
 						{/* Track Background */}
 						<Pressable
