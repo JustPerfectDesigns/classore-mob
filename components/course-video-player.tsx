@@ -1,3 +1,4 @@
+import { useUpdateModuleProgressMutation } from '@/services/queries/student'
 import { getVideoInfoAsync } from 'expo-video-metadata'
 import * as React from 'react'
 import type { VideoRef } from 'react-native-video'
@@ -8,12 +9,10 @@ type CourseVideoPlayerProps = {
 	courseId: string
 	moduleId: string
 	moduleProgress?: number
-	isModalOpen: boolean
 }
 export const CourseVideoPlayer = ({
 	source,
 	moduleProgress,
-	isModalOpen,
 	courseId,
 	moduleId,
 }: CourseVideoPlayerProps) => {
@@ -27,47 +26,38 @@ export const CourseVideoPlayer = ({
 		setIsPlaying(isPlaying)
 	}, [])
 
-	// const { mutate } = useUpdateModuleProgressMutation()
-	// React.useEffect(() => {
-	// 	if (!isPlaying) return
-
-	// 	const updateProgress = async () => {
-	// 		const currentTime = await videoRef.current?.getCurrentPosition()
-	// 		if (!currentTime) return
-	// 		const videoProgress = (currentTime / videoDuration) * 100
-	// 		if (
-	// 			(Math.abs(Math.round(videoProgress) - lastSentProgressRef.current) >=
-	// 				1 &&
-	// 				videoProgress <= 100 &&
-	// 				videoProgress > lastSentProgressRef.current) ||
-	// 			(videoProgress === 100 && lastSentProgressRef.current !== 100)
-	// 		) {
-	// 			const progressToSend = Math.min(Math.round(videoProgress), 100)
-	// 			mutate({
-	// 				course_id: courseId,
-	// 				payload: {
-	// 					current_progress: progressToSend,
-	// 					module_id: moduleId,
-	// 				},
-	// 			})
-	// 			lastSentProgressRef.current = progressToSend
-	// 		}
-	// 	}
-	// 	updateProgress()
-	// 	const intervalId =
-	// 		lastSentProgressRef.current < 100
-	// 			? setInterval(updateProgress, 10000)
-	// 			: null
-	// 	return () => {
-	// 		if (intervalId) clearInterval(intervalId)
-	// 	}
-	// }, [courseId, moduleId, mutate, isPlaying, videoDuration])
-
+	const { mutate } = useUpdateModuleProgressMutation()
 	React.useEffect(() => {
-		if (isPlaying && isModalOpen) {
-			videoRef.current?.pause()
+		if (!isPlaying) return
+
+		const updateProgress = async () => {
+			const currentTime = await videoRef.current?.getCurrentPosition()
+			if (!currentTime) return
+			const videoProgress = (currentTime / videoDuration) * 100
+			if (
+				(Math.abs(Math.round(videoProgress) - lastSentProgressRef.current) >= 1 &&
+					videoProgress <= 100 &&
+					videoProgress > lastSentProgressRef.current) ||
+				(videoProgress === 100 && lastSentProgressRef.current !== 100)
+			) {
+				const progressToSend = Math.min(Math.round(videoProgress), 100)
+				mutate({
+					course_id: courseId,
+					payload: {
+						current_progress: progressToSend,
+						module_id: moduleId,
+					},
+				})
+				lastSentProgressRef.current = progressToSend
+			}
 		}
-	}, [isPlaying, isModalOpen])
+		updateProgress()
+		const intervalId =
+			lastSentProgressRef.current < 100 ? setInterval(updateProgress, 10000) : null
+		return () => {
+			if (intervalId) clearInterval(intervalId)
+		}
+	}, [courseId, moduleId, mutate, isPlaying, videoDuration])
 
 	React.useEffect(() => {
 		const getVideoMetadata = async () => {

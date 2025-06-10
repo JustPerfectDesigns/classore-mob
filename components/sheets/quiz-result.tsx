@@ -158,7 +158,7 @@ export const QuizResultSheet = React.forwardRef<
 							Retake Quiz
 						</Button>
 						<Button className='flex-1' onPress={goToNextLesson}>
-							{hasNextModule ? 'Go to Next Module' : 'Go to Next Lesson'}
+							{hasNextModule ? 'Go to Next Module' : 'Go to Next Chapter'}
 						</Button>
 					</>
 				) : (

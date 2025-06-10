@@ -1,4 +1,5 @@
 import { formatTime } from '@/lib/date'
+import { useIsModalOpen } from '@/store/modal'
 import { useAutoPlay, useRepeat } from '@/store/video'
 import { Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
@@ -71,6 +72,7 @@ export const VideoPlayer = ({
 
 	const repeat = useRepeat()
 	const autoPlay = useAutoPlay()
+	const isModalOpen = useIsModalOpen()
 
 	// Listen for screen dimension changes
 	React.useEffect(() => {
@@ -282,11 +284,13 @@ export const VideoPlayer = ({
 		<Animated.View
 			entering={FadeIn}
 			exiting={FadeOut}
-			className={`absolute bottom-0 left-0 justify-between right-0 pb-3 bg-black/50 ${
-				customFullscreen ? 'h-full p-4 py-safe' : 'aspect-video'
+			className={`absolute bottom-0 left-0 justify-between right-0 pb-2 bg-black/50 ${
+				customFullscreen ? 'h-full w-92vw py-safe mx-auto' : 'aspect-video'
 			} w-full`}>
 			<View
-				className={`flex-row items-center justify-end ${customFullscreen ? 'p-0' : 'p-4'}`}>
+				className={`flex-row items-center justify-end ${
+					customFullscreen ? 'px-4' : 'p-4'
+				}`}>
 				{customFullscreen && (
 					<Pressable
 						accessibilityLabel='Exit fullscreen'
@@ -340,7 +344,7 @@ export const VideoPlayer = ({
 				</View>
 			)}
 
-			<View className={`gap-0.5 ${customFullscreen ? 'pb-4' : ''} px-4 w-full`}>
+			<View className={`${customFullscreen ? 'pb-4' : ''} px-4 w-full`}>
 				<VideoSlider
 					disabled={isLoading}
 					duration={duration}
@@ -350,7 +354,7 @@ export const VideoPlayer = ({
 					onTapEnd={hideControlsTimer}
 					onDragEnd={hideControlsTimer}
 					maxSeekPosition={maxAllowedTime ? (maxAllowedTime / 100) * duration : undefined}
-					width={landscape ? screenDimensions.width - 100 : undefined}
+					width={landscape ? screenDimensions.width - 90 : undefined}
 				/>
 
 				<View className='flex-row items-center justify-between'>
@@ -361,7 +365,7 @@ export const VideoPlayer = ({
 						</Text>
 					</View>
 
-					<View className='flex-row items-center gap-2.5'>
+					<View className='flex-row items-center gap-1'>
 						<Pressable
 							onPress={toggleMute}
 							accessibilityLabel='Toggle mute'
@@ -428,6 +432,11 @@ export const VideoPlayer = ({
 		</Animated.View>
 	)
 
+	React.useEffect(() => {
+		if (!isPlaying) return
+		togglePlayPause()
+	}, [isModalOpen])
+
 	const fullscreenStyles = getFullscreenStyles()
 
 	return (
@@ -453,7 +462,6 @@ export const VideoPlayer = ({
 					controlsStyles={{
 						hideSettingButton: true,
 					}}
-					enterPictureInPictureOnLeave
 					progressUpdateInterval={1000}
 					preventsDisplaySleepDuringVideoPlayback={true}
 					renderLoader={() => (
@@ -464,7 +472,6 @@ export const VideoPlayer = ({
 					bufferingStrategy={BufferingStrategyType.DEFAULT}
 					onPlaybackRateChange={onPlaybackSpeedChange}
 					className={customFullscreen ? '' : 'aspect-video w-full'}
-					playInBackground={true}
 					selectedVideoTrack={selectedVideoTrack}
 					style={customFullscreen ? fullscreenStyles.video : styles.normalVideo}
 				/>

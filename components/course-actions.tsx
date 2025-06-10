@@ -12,7 +12,6 @@ type CourseActionsProps = {
 	currentChapterId: string
 	currentModuleId: string
 	hasNextModule: boolean
-	setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const CourseActions = ({
@@ -22,18 +21,15 @@ export const CourseActions = ({
 	currentChapterId,
 	currentModuleId,
 	hasNextModule,
-	setIsModalOpen,
 }: CourseActionsProps) => {
 	const takeQuizRef = React.useRef<BottomSheetModal>(null)
 	const quizAlertRef = React.useRef<BottomSheetModal>(null)
-	// console.log('hasNextModule', hasNextModule)
 
 	const handleOpenTakeQuiz = () => {
 		// if (isQuizPassed) {
 		// 	toast.error('You have passed the quiz. Please proceed to the next lesson')
 		// 	return
 		// }
-		setIsModalOpen(true)
 		takeQuizRef.current?.present()
 	}
 
@@ -41,7 +37,6 @@ export const CourseActions = ({
 		if (isQuizPassed && currentModuleProgress >= 50) {
 			onNext()
 		} else {
-			setIsModalOpen(true)
 			quizAlertRef.current?.present()
 		}
 	}
@@ -61,7 +56,7 @@ export const CourseActions = ({
 					onPress={goToNextLesson}
 					disabled={currentModuleProgress < 50 || !isQuizPassed}
 					className='flex-1'>
-					{hasNextModule ? 'Go to Next Module' : 'Go to Next Lesson'}
+					{hasNextModule ? 'Go to Next Module' : 'Go to Next Chapter'}
 				</Button>
 			</View>
 
@@ -70,7 +65,11 @@ export const CourseActions = ({
 				currentModuleId={currentModuleId}
 				ref={takeQuizRef}
 			/>
-			<QuizAlertSheet ref={quizAlertRef} />
+			<QuizAlertSheet
+				ref={quizAlertRef}
+				currentChapterId={currentChapterId}
+				currentModuleId={currentModuleId}
+			/>
 		</>
 	)
 }

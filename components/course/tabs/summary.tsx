@@ -1,10 +1,6 @@
 import { QuizAlertSheet } from '@/components/sheets/quiz-alert'
 import { convertSecondsToMinSec } from '@/lib/string'
-import type {
-	ChapterModuleProps,
-	ChapterResp,
-	SingleCourseResp,
-} from '@/services/queries/types'
+import type { ChapterModuleProps, ChapterResp, SingleCourseResp } from '@/services/queries/types'
 import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
@@ -24,6 +20,7 @@ type SummaryTabProps = {
 	currentModuleId: string
 	moduleList: ChapterModuleProps[]
 	onSelectModule: (moduleId: string) => void
+	currentChapterId: string
 }
 
 export const SummaryTab = ({
@@ -32,6 +29,7 @@ export const SummaryTab = ({
 	currentModuleId,
 	moduleList,
 	onSelectModule,
+	currentChapterId,
 }: SummaryTabProps) => {
 	const [truncated, setTruncated] = React.useState(true)
 	const modules = moduleList.sort((a, b) => a.sequence - b.sequence)
@@ -208,7 +206,11 @@ export const SummaryTab = ({
 				}
 			/>
 
-			<QuizAlertSheet ref={quizAlertRef} />
+			<QuizAlertSheet
+				ref={quizAlertRef}
+				currentModuleId={currentModuleId}
+				currentChapterId={currentChapterId}
+			/>
 		</>
 	)
 }

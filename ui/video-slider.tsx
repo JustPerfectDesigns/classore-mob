@@ -40,7 +40,7 @@ export const VideoSlider = React.memo(
 		currentTime,
 		onSeek,
 		width = screenWidth - 40,
-		height = 4,
+		height = 3.5,
 		thumbSize = 15,
 		progressColor = 'white',
 		bufferColor = 'rgb(255 255 255 / 0.5)',

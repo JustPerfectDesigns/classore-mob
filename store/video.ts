@@ -42,6 +42,7 @@ export const useVideoStore = create(
 		{
 			name: 'classore-video-store',
 			storage: createJSONStorage(() => videoStore),
+
 		}
 	)
 )

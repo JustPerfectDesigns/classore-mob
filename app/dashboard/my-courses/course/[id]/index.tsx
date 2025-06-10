@@ -24,7 +24,6 @@ import { toast } from 'sonner-native'
 
 type SubjectInfo = SingleCourseResp['chapters'][number]
 const SubjectPage = () => {
-	const [isModalOpen, setIsModalOpen] = React.useState(false)
 	const [refreshing, setRefreshing] = React.useState(false)
 	const { id: course_id } = useLocalSearchParams()
 
@@ -120,16 +119,13 @@ const SubjectPage = () => {
 			const dripping = course?.subject_id.chapter_dripping ?? 'NO'
 			if (dripping === 'NO') return false
 			if (chapterId === currentChapter?.id) return false
-			const chapterIndex = safeChapters.findIndex(
-				chapter => chapter.id === chapterId
-			)
+			const chapterIndex = safeChapters.findIndex(chapter => chapter.id === chapterId)
 			const currentChapterIndex = safeChapters.findIndex(
 				chapter => chapter.id === currentChapter?.id
 			)
 
 			if (chapterIndex < currentChapterIndex) return false
-			if (chapterIndex === currentChapterIndex + 1 && canAccessNextChapter)
-				return false
+			if (chapterIndex === currentChapterIndex + 1 && canAccessNextChapter) return false
 
 			return true
 		},
@@ -165,11 +161,11 @@ const SubjectPage = () => {
 			return (
 				<Pressable
 					onPress={() => !locked && onSelectChapter(item.id)}
-					className={`p-4 gap-1.5 active:opacity-60 border-b w-92vw mx-auto bg-white border-b-soft-200 ${index === 0 ? 'rounded-t-lg' : last_child ? 'rounded-b-lg border-b-0' : ''}`}>
+					className={`p-4 gap-1.5 active:opacity-60 border-b w-92vw mx-auto bg-white border-b-soft-200 ${
+						index === 0 ? 'rounded-t-lg' : last_child ? 'rounded-b-lg border-b-0' : ''
+					}`}>
 					<View className='flex-row items-center justify-between gap-2'>
-						<Text className='uppercase text-xs text-soft'>
-							Chapter {index + 1}
-						</Text>
+						<Text className='uppercase text-xs text-soft'>Chapter {index + 1}</Text>
 
 						{chapterId === item.id ? (
 							<View className='flex-row rounded-md items-center py-1 px-2 gap-1.5 border border-secondary-300'>
@@ -205,7 +201,9 @@ const SubjectPage = () => {
 						/>
 						<Text
 							variant='medium'
-							className={`text-sm capitalize ${chapterId === item.id ? 'text-sub' : 'text-soft'}`}>
+							className={`text-sm capitalize ${
+								chapterId === item.id ? 'text-sub' : 'text-soft'
+							}`}>
 							{item.name}
 						</Text>
 					</View>
@@ -227,9 +225,7 @@ const SubjectPage = () => {
 			try {
 				const storedProgress = getStoredProgress(String(course_id))
 				if (storedProgress) {
-					const chapterExists = chapters.some(
-						ch => ch.id === storedProgress.chapterId
-					)
+					const chapterExists = chapters.some(ch => ch.id === storedProgress.chapterId)
 					const moduleExists =
 						chapterExists &&
 						chapters
@@ -269,7 +265,6 @@ const SubjectPage = () => {
 		}, 2000)
 	}, [refetchChapter])
 
-
 	useFetchQuizQuery({
 		module_id: currentModule?.id || '',
 	})
@@ -279,11 +274,7 @@ const SubjectPage = () => {
 			<View className='bg-weak flex-1 py-safe justify-center items-center'>
 				<Spinner
 					className='flex-col gap-1.5'
-					text={
-						isPending
-							? 'Getting course details...'
-							: 'Getting chapter details...'
-					}
+					text={isPending ? 'Getting course details...' : 'Getting chapter details...'}
 				/>
 			</View>
 		)
@@ -316,7 +307,6 @@ const SubjectPage = () => {
 					source={currentModule?.video_array?.[0]?.derived_url || ''}
 					courseId={String(course_id)}
 					moduleId={moduleList[0].id}
-					isModalOpen={isModalOpen}
 					moduleProgress={currentModuleProgress}
 				/>
 
@@ -370,7 +360,9 @@ const SubjectPage = () => {
 									<View className='w-16 ml-auto h-[6] bg-[#EFEFEF] rounded-full'>
 										<View
 											style={{
-												width: `${course?.current_progress_percentage ?? 0}%`,
+												width: `${
+													course?.current_progress_percentage ?? 0
+												}%`,
 											}}
 											className='absolute top-0 z-10 left-0 h-[6] bg-primary-300 rounded-full'
 										/>
@@ -393,7 +385,6 @@ const SubjectPage = () => {
 					currentChapterId={chapterId}
 					currentModuleId={moduleId}
 					hasNextModule={hasNextModule}
-					setIsModalOpen={setIsModalOpen}
 				/>
 			</View>
 		</>

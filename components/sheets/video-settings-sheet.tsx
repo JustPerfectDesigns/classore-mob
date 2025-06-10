@@ -21,7 +21,7 @@ import { VideoSwitch } from '../video-switch'
 import { VideoPlaybackSheet } from './video-playback-sheet'
 import { VideoQualitySheet } from './video-quality-sheet'
 
-const SNAP_POINT = ['48%']
+const SNAP_POINT = ['85%']
 
 type VideoSettingsSheetProps = {
 	tracks: VideoTrack[]

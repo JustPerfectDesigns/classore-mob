@@ -45,7 +45,7 @@ export const MyCourses = () => {
 					contentFit='cover'
 				/>
 
-				<View className='gap-2'>
+				<View className='gap-1'>
 					<Text variant='medium' className='capitalize'>
 						{item.subject_name}
 					</Text>

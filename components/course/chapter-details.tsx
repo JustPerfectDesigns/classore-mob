@@ -89,9 +89,7 @@ export const ChapterDetails = ({
 	// }
 
 	return (
-		<Animated.View
-			layout={LinearTransition.duration(500)}
-			className='gap-4 pt-4'>
+		<Animated.View layout={LinearTransition.duration(500)} className='gap-4 pt-4'>
 			{/* <View className='bg-neutral-400 h-72 flex-1' /> */}
 			{/* <VideoPlayer
 				source={currentModule?.video_array?.[0]?.secure_url || ''}
@@ -142,12 +140,11 @@ export const ChapterDetails = ({
 						currentModuleId={currentModuleId}
 						moduleList={moduleList}
 						onSelectModule={onSelectModule}
+						currentChapterId={chapterId}
 					/>
 				) : null}
 				{/* {selected === 'transcript' ? <TranscriptTab /> : null} */}
-				{selected === 'resources' ? (
-					<ResourcesTab currentModule={currentModule} />
-				) : null}
+				{selected === 'resources' ? <ResourcesTab currentModule={currentModule} /> : null}
 				{selected === 'quiz history' ? (
 					<QuizHistoryTab currentModule={currentModule} />
 				) : null}

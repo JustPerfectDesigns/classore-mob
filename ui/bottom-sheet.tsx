@@ -1,5 +1,6 @@
 import GridBg from '@/assets/illustrations/grid-bg'
 import { GradientRenderer } from '@/components/gradient-renderer'
+import { useSetIsModalOpen } from '@/store/modal'
 import {
 	BottomSheetBackdrop,
 	BottomSheetModal,
@@ -48,6 +49,16 @@ cssInterop(BottomSheetView, {
 
 export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
 	({ children, title, className, variant = 'primary', containerStyle, ...props }, ref) => {
+		const setIsModalOpen = useSetIsModalOpen()
+
+		const onChange = (index: number) => {
+			if (index < 0) {
+				setIsModalOpen(false)
+			} else {
+				setIsModalOpen(true)
+			}
+		}
+
 		const renderBackdrop = React.useCallback(
 			(props: React.JSX.IntrinsicAttributes & BottomSheetDefaultBackdropProps) => (
 				<BottomSheetBackdrop
@@ -67,6 +78,7 @@ export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
 				keyboardBehavior='interactive'
 				keyboardBlurBehavior='restore'
 				enableDynamicSizing={false}
+				onChange={onChange}
 				handleStyle={{ display: 'none' }}
 				{...props}>
 				<BottomSheetView style={[styles.contentContainer, containerStyle]}>

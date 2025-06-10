@@ -10,8 +10,14 @@ import { TakeQuizSheet } from './take-quiz'
 
 const SNAP_POINT = ['33%']
 
-export const QuizAlertSheet = React.forwardRef<BottomSheetModal, any>(
+type QuizAlertSheetProps = {
+	currentChapterId: string
+	currentModuleId: string
+}
+
+export const QuizAlertSheet = React.forwardRef<BottomSheetModal, QuizAlertSheetProps>(
 	(props, ref) => {
+		const { currentChapterId, currentModuleId } = props
 		const { data } = useGetProfileQuery()
 		const startQuizRef = React.useRef<BottomSheetModal>(null)
 
@@ -24,9 +30,9 @@ export const QuizAlertSheet = React.forwardRef<BottomSheetModal, any>(
 
 					<View className='p-4 rounded-lg bg-weak'>
 						<Text className='text-soft text-sm'>
-							Hey {capitalize(data?.first_name ?? '')}, you have to take a quiz
-							after every chapter. Score 70% and above to qualify for the next
-							Chapter
+							Hey {capitalize(data?.first_name ?? '')}, you have to take a quiz after
+							every lesson. Score 70% and above to qualify for the next one. You've
+							got this!
 						</Text>
 					</View>
 
@@ -38,15 +44,17 @@ export const QuizAlertSheet = React.forwardRef<BottomSheetModal, any>(
 							className='flex-1'>
 							Cancel
 						</Button>
-						<Button
-							className='flex-1'
-							onPress={() => startQuizRef.current?.present()}>
+						<Button className='flex-1' onPress={() => startQuizRef.current?.present()}>
 							Take Quiz
 						</Button>
 					</View>
 				</BottomSheet>
 
-				<TakeQuizSheet ref={startQuizRef} />
+				<TakeQuizSheet
+					ref={startQuizRef}
+					currentChapterId={currentChapterId}
+					currentModuleId={currentModuleId}
+				/>
 			</>
 		)
 	}
