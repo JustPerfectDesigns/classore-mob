@@ -32,7 +32,7 @@ const Pay = () => {
 	return (
 		<>
 			<SafeAreaView className='flex-1 bg-white'>
-				<View className='px-5'>
+				<View className='px-5 pt-safe pb-4'>
 					<BackBtn />
 				</View>
 
@@ -44,7 +44,7 @@ const Pay = () => {
 					renderLoading={() => (
 						<View className='absolute top-0 left-0 right-0 bottom-0 flex-col items-center justify-center'>
 							<Spinner size='large' />
-							<Text className='text-sm pt-1 w-1/2 text-center'>
+							<Text className='text-sm text-primary-300 pt-1 w-1/2 text-center'>
 								Please wait while we redirect you to the payment page...
 							</Text>
 						</View>

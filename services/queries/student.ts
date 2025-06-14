@@ -1,35 +1,35 @@
 import { PAGINATION_PARAMS } from '@/constants/config'
 import type { PaginatedResponse } from '@/types'
-import { skipToken, useMutation, useQuery } from '@tanstack/react-query'
+import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type ApiResponse, api } from '../api'
 import { endpoints } from '../endpoints'
 import type { ApiParams } from '../types'
 import type { ChapterResp, SingleCourseResp } from './types'
 
 export type MyCoursesResp = PaginatedResponse<{
-		course_id: string
-		course_createdOn: string
-		course_user_id: string
-		course_subject_id: string
-		course_chosen_bundle: string
-		course_progress: number
-		course_status: string
-		course_current_chapter?: string
-		course_current_progress_percentage: number
-		subject_id: string
-		subject_name: string
-		examBundle_id: string
-		examBundle_name: string
-		examBundle_start_date: string
-		examBundle_end_date: string
-		subject_description: string
-		subject_banner: string
-		chapter_id: string
-		chapter_name?: string
-		no_of_videos: number
-		no_of_attachments: number
-		examBundle_banner: string
-	}>
+	course_id: string
+	course_createdOn: string
+	course_user_id: string
+	course_subject_id: string
+	course_chosen_bundle: string
+	course_progress: number
+	course_status: string
+	course_current_chapter?: string
+	course_current_progress_percentage: number
+	subject_id: string
+	subject_name: string
+	examBundle_id: string
+	examBundle_name: string
+	examBundle_start_date: string
+	examBundle_end_date: string
+	subject_description: string
+	subject_banner: string
+	chapter_id: string
+	chapter_name?: string
+	no_of_videos: number
+	no_of_attachments: number
+	examBundle_banner: string
+}>
 type MyCoursesParams = Partial<
 	ApiParams & {
 		status?: 'ONGOING' | 'PENDING' | 'COMPLETED'
@@ -56,6 +56,8 @@ export const useGetMyCoursesQuery = (params: MyCoursesParams) => {
 		queryKey: [endpoints.student.get_my_courses, { params }],
 		queryFn: () => getCourses(params),
 		select: data => data.data.data,
+		staleTime: 1000 * 60 * 2, // 2 minutes
+		gcTime: 1000 * 60 * 2,
 	})
 }
 
@@ -77,8 +79,8 @@ export const useGetCourseQuery = ({
 	return useQuery({
 		queryKey: [endpoints.student.get_single_course, { course_id }],
 		queryFn: course_id ? () => getCourse(course_id) : skipToken,
-		staleTime: Number.POSITIVE_INFINITY,
-		gcTime: Number.POSITIVE_INFINITY,
+		staleTime: 1000 * 60 * 1, // 1 minutes
+		gcTime: 1000 * 60 * 1,
 		select: data => data.data,
 		refetchIntervalInBackground,
 		refetchInterval,
@@ -96,8 +98,8 @@ export const useGetChapterQuery = ({ chapter_id }: { chapter_id: string }) => {
 	return useQuery({
 		queryKey: [endpoints.student.get_chapter, { chapter_id }],
 		queryFn: chapter_id ? () => getChapter(chapter_id) : skipToken,
-		staleTime: Number.POSITIVE_INFINITY,
-		gcTime: Number.POSITIVE_INFINITY,
+		staleTime: 1000 * 60 * 1, // 1 minutes
+		gcTime: 1000 * 60 * 1,
 		select: data => data.data,
 	})
 }
@@ -120,10 +122,20 @@ export const updateModuleProgress = async (data: UpdateModulePayload) => {
 		.json<ApiResponse<null>>()
 }
 export const useUpdateModuleProgressMutation = () => {
+	const queryClient = useQueryClient()
 	return useMutation({
 		mutationFn: updateModuleProgress,
 		mutationKey: [endpoints.student.update_course_progress],
-		onSuccess: () => {},
+		onSuccess: () => {
+			setInterval(() => {
+				queryClient.invalidateQueries({
+					queryKey: [endpoints.student.get_chapter],
+				})
+				queryClient.invalidateQueries({
+					queryKey: [endpoints.student.get_single_course],
+				})
+			}, 1000 * 60 * 1)
+		},
 		onError: () => {},
 	})
 }

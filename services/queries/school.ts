@@ -223,6 +223,7 @@ type StudyTimelineResp = {
 	}>
 	payment_link: {
 		authorization_url: string
+		link: string
 		access_code: string
 		reference: string
 	}

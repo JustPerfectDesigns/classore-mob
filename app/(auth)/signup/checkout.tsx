@@ -63,7 +63,9 @@ const Checkout = () => {
 					router.navigate({
 						pathname: '/signup/pay',
 						params: {
-							payment_link: data.data.payment_link.authorization_url,
+							payment_link:
+								data.data.payment_link.authorization_url ??
+								data.data.payment_link.link,
 							exam_bundle: data.data.exam_bundle.name,
 						},
 					})

@@ -28,6 +28,7 @@ import Video, {
 	type OnProgressData,
 	type OnSeekData,
 	type SelectedVideoTrack,
+	type VideoMetadata,
 	type VideoRef,
 	type VideoTrack,
 } from 'react-native-video'
@@ -40,6 +41,8 @@ type VideoPlayerProps = {
 	videoIsPlaying?: boolean
 	maxAllowedTime?: number
 	onFullscreenChange?: (isFullscreen: boolean) => void
+	onVideoProgressChange?: ({ progress, duration }: { progress: number; duration: number }) => void
+	metadata?: VideoMetadata
 }
 
 export const VideoPlayer = ({
@@ -48,6 +51,8 @@ export const VideoPlayer = ({
 	onVideoPlayingChange,
 	maxAllowedTime,
 	onFullscreenChange,
+	onVideoProgressChange,
+	metadata,
 }: VideoPlayerProps) => {
 	const { top, left, right, bottom } = useSafeAreaInsets()
 	const videoSettingsSheetRef = React.useRef<BottomSheetModal>(null)
@@ -141,6 +146,10 @@ export const VideoPlayer = ({
 	const onProgress = React.useCallback((e: OnProgressData) => {
 		setCurrentTime(e.currentTime)
 		setBufferProgress(e.playableDuration)
+		onVideoProgressChange?.({
+			progress: e.currentTime,
+			duration: e.seekableDuration,
+		})
 	}, [])
 
 	const toggleMute = React.useCallback(() => {
@@ -153,25 +162,35 @@ export const VideoPlayer = ({
 		setCurrentTime(data.currentTime)
 	}, [])
 
+	const [isOrientationChanging, setIsOrientationChanging] = React.useState(false)
+
 	const toggleFullscreen = React.useCallback(async () => {
-		if (!customFullscreen) {
-			// Entering custom fullscreen
-			setCustomFullscreen(true)
-			onFullscreenChange?.(true)
-			// Auto rotate to landscape when entering fullscreen
-			await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_LEFT)
-			if (Platform.OS === 'android') {
-				StatusBar.setHidden(true, 'fade')
+		try {
+			setIsOrientationChanging(true)
+
+			if (!customFullscreen) {
+				// Entering custom fullscreen
+				onFullscreenChange?.(true)
+				// Auto rotate to landscape when entering fullscreen
+				await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_LEFT)
+				if (Platform.OS === 'android') {
+					StatusBar.setHidden(true, 'fade')
+				}
+				setCustomFullscreen(true)
+			} else {
+				// Exiting custom fullscreen
+				onFullscreenChange?.(false)
+				// Return to portrait when exiting fullscreen
+				await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP)
+				if (Platform.OS === 'android') {
+					StatusBar.setHidden(false, 'fade')
+				}
+				setCustomFullscreen(false)
 			}
-		} else {
-			// Exiting custom fullscreen
-			setCustomFullscreen(false)
-			onFullscreenChange?.(false)
-			// Return to portrait when exiting fullscreen
-			await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT)
-			if (Platform.OS === 'android') {
-				StatusBar.setHidden(false, 'fade')
-			}
+		} catch (error) {
+			console.error('Error toggling fullscreen:', error)
+		} finally {
+			setIsOrientationChanging(false)
 		}
 	}, [customFullscreen, onFullscreenChange])
 
@@ -443,12 +462,13 @@ export const VideoPlayer = ({
 		<TouchableWithoutFeedback onPress={toggleControls}>
 			<View style={customFullscreen ? fullscreenStyles.container : styles.normalContainer}>
 				<Video
-					source={{ uri }}
+					source={{ uri, metadata }}
 					muted={isMuted}
 					showNotificationControls={true}
 					paused={!isPlaying}
 					ref={ref}
 					controls={false}
+					audioOutput='earpiece'
 					repeat={repeat}
 					onLoadStart={onVideoLoadStart}
 					onLoad={onLoaded}

@@ -3,9 +3,9 @@ import { GradientRenderer } from '@/components/gradient-renderer'
 import { Button } from '@/ui/button'
 import { Carousel, type CarouselRef } from '@/ui/carousel'
 import { Text } from '@/ui/typography'
-import { Link, useRouter } from 'expo-router'
+import { useRouter } from 'expo-router'
 import * as React from 'react'
-import { View } from 'react-native'
+import { Pressable, View } from 'react-native'
 
 const Index = () => {
 	const router = useRouter()
@@ -37,12 +37,12 @@ const Index = () => {
 					Next
 				</Button>
 
-				<View className='flex-row items-center justify-center gap-1.5'>
+				<Pressable
+					onPress={() => router.replace('/signin')}
+					className='flex-row items-center justify-center active:bg-secondary-200 py-2.5 gap-1.5'>
 					<Text className='text-sub'>Already have an account?</Text>
-					<Link href='/signin' replace className='font-geist-medium text-secondary-300'>
-						Log in
-					</Link>
-				</View>
+					<Text className='font-geist-medium text-secondary-300'>Log in</Text>
+				</Pressable>
 			</View>
 		</GradientRenderer>
 	)

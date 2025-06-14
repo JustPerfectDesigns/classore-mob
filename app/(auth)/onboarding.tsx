@@ -27,8 +27,8 @@ const Onboarding = () => {
 							Welcome to Classore!
 						</Text>
 						<Text className='text-center text-sm text-sub'>
-							Get access to interactive lessons, quizzes, and rewards
-							personalized for your learning journey
+							Get access to interactive lessons, quizzes, and rewards personalized for
+							your learning journey
 						</Text>
 					</View>
 				</View>
@@ -40,7 +40,7 @@ const Onboarding = () => {
 
 					<Pressable
 						onPress={() => router.replace('/signin')}
-						className='flex-row items-center justify-center active:opacity-70 p-1 gap-1.5'>
+						className='flex-row items-center justify-center active:opacity-70 p-4 gap-1.5'>
 						<Text className='text-sub'>Already have an account?</Text>
 						<Text className='font-geist-medium text-secondary-300'>Log in</Text>
 					</Pressable>

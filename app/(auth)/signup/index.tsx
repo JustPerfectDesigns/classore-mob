@@ -11,9 +11,10 @@ import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link } from 'expo-router'
+import { router } from 'expo-router'
 import * as React from 'react'
 import { useForm } from 'react-hook-form'
+import { Pressable } from 'react-native'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { z } from 'zod'
 
@@ -96,10 +97,7 @@ const SignUp = () => {
 			<Container className='gap-5'>
 				<BackBtn />
 
-				<Image
-					source={require('@/assets/images/login-badge.png')}
-					className='size-16'
-				/>
+				<Image source={require('@/assets/images/login-badge.png')} className='size-16' />
 
 				<Text variant='bold' className='text-2xl text-surface'>
 					Create your account
@@ -144,21 +142,17 @@ const SignUp = () => {
 						name='accept_terms'
 					/>
 
-					<Button
-						onPress={handleSubmit(onSubmit)}
-						disabled={register.isPending}>
+					<Button onPress={handleSubmit(onSubmit)} disabled={register.isPending}>
 						{register.isPending ? <Spinner /> : 'Sign Up'}
 					</Button>
 				</View>
 
-				<View className='flex-row items-center justify-center gap-2'>
+				<Pressable
+					onPress={() => router.navigate('/signin')}
+					className='flex-row items-center justify-center py-2.5 active:bg-secondary-100 gap-2'>
 					<Text className='text-center text-sub'>Already have an account?</Text>
-					<Link
-						href='/signin'
-						className='font-geist-medium text-base text-secondary-300'>
-						Log in
-					</Link>
-				</View>
+					<Text className='font-geist-medium text-base text-secondary-300'>Log in</Text>
+				</Pressable>
 
 				<View className='flex-row items-center gap-6 justify-center'>
 					<GradientRenderer

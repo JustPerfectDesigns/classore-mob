@@ -1,9 +1,7 @@
 import { CourseActions } from '@/components/course-actions'
 import { CourseListFooter } from '@/components/course-list-footer'
-import { CourseVideoPlayer } from '@/components/course-video-player'
 import { ChapterDetails } from '@/components/course/chapter-details'
-import { PageHeader } from '@/components/page-header'
-import { EMPTY_ARRAY } from '@/constants/config'
+import { CourseChapters } from '@/components/courser-chapters'
 import { getStoredProgress, useCourse } from '@/hooks/use-course'
 import {
 	useFetchQuizQuery,
@@ -14,29 +12,25 @@ import type { SingleCourseResp } from '@/services/queries/types'
 import { colors } from '@/theme/colors'
 import { Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
-import { List, type ListRenderItemInfo } from '@/ui/list'
+import type { ListRenderItemInfo } from '@/ui/list'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
+import { Video } from '@/ui/video'
 import { useLocalSearchParams } from 'expo-router'
+import type { VideoView } from 'expo-video'
 import * as React from 'react'
-import { Pressable, RefreshControl } from 'react-native'
+import { Pressable, ScrollView } from 'react-native'
 import { toast } from 'sonner-native'
 
 type SubjectInfo = SingleCourseResp['chapters'][number]
 const SubjectPage = () => {
 	const [refreshing, setRefreshing] = React.useState(false)
 	const { id: course_id } = useLocalSearchParams()
+	const [isFullScreen, setIsFullScreen] = React.useState(false)
+	const videoRef = React.useRef<VideoView>(null)
 
-	const {
-		data: course,
-		isPending,
-		isError,
-		error,
-		refetch: refetchCourse,
-	} = useGetCourseQuery({
+	const { data: course, isPending } = useGetCourseQuery({
 		course_id: String(course_id),
-		// refetchIntervalInBackground: true,
-		// refetchInterval: 1000 * 2,
 	})
 
 	const { initialChapterId, initialModuleId } = React.useMemo(() => {
@@ -295,40 +289,30 @@ const SubjectPage = () => {
 	return (
 		<>
 			<View className='flex-1 bg-weak'>
-				<PageHeader
-					title={course?.subject_id?.name || ''}
-					leftComponent={
-						<View className='bg-[#FEF2EB] py-1.5 px-4 rounded-full'>
-							<Text className='text-sm text-secondary-300'>Active Plan</Text>
-						</View>
-					}
-				/>
-				<CourseVideoPlayer
-					source={currentModule?.video_array?.[0]?.derived_url || ''}
-					courseId={String(course_id)}
-					moduleId={moduleList[0].id}
-					moduleProgress={currentModuleProgress}
+				{/* {course?.chapters && (
+					<CourseVideoPlayer
+						source={currentModule?.video_array?.[0]?.derived_url || ''}
+						courseId={String(course_id)}
+						moduleId={moduleList[0].id}
+						moduleProgress={currentModuleProgress}
+						metadata={{
+							title: capitalizeEachWord(course?.subject_id?.name ?? ''),
+							imageUri: course.subject_id.banner ?? '',
+							subtitle: capitalize(currentModule?.title ?? ''),
+							description: capitalize(currentModule?.title ?? ''),
+						}}
+					/>
+				)} */}
+				<Video
+					source='http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
+					ref={videoRef}
+					isFullScreen={isFullScreen}
+					setIsFullScreen={setIsFullScreen}
 				/>
 
-				<List
-					data={course?.chapters ?? EMPTY_ARRAY}
-					keyExtractor={item => String(item.id)}
-					renderItem={renderItem}
-					extraData={chapterId}
-					contentContainerClassName={`pb-safe ${refreshing ? 'pt-safe' : ''}`}
-					ListHeaderComponentClassName='pb-4'
-					refreshControl={
-						<RefreshControl
-							refreshing={refreshing}
-							title='Refreshing...'
-							colors={[colors.primary[300]]}
-							tintColor={colors.primary[300]}
-							titleColor={colors.primary[300]}
-							onRefresh={onRefresh}
-						/>
-					}
-					ListHeaderComponent={
-						<>
+				{!isFullScreen ? (
+					<>
+						<ScrollView showsVerticalScrollIndicator={false}>
 							<ChapterDetails
 								initialChapterId={initialChapterId}
 								chapterId={chapterId}
@@ -355,7 +339,6 @@ const SubjectPage = () => {
 								<Text className='text-sm text-soft uppercase flex-1'>
 									All Chapters
 								</Text>
-
 								<View className='flex-row items-center gap-2'>
 									<View className='w-16 ml-auto h-[6] bg-[#EFEFEF] rounded-full'>
 										<View
@@ -372,20 +355,27 @@ const SubjectPage = () => {
 									</Text>
 								</View>
 							</View>
-						</>
-					}
-					ListFooterComponentClassName='px-5 gap-4'
-					// @ts-expect-error
-					ListFooterComponent={() => <CourseListFooter course={course} />}
-				/>
-				<CourseActions
-					isQuizPassed={isQuizPassed}
-					currentModuleProgress={currentModuleProgress}
-					onNext={onNext}
-					currentChapterId={chapterId}
-					currentModuleId={moduleId}
-					hasNextModule={hasNextModule}
-				/>
+
+							<CourseChapters
+								chapters={course?.chapters ?? []}
+								chapterId={chapterId}
+								isChapterLocked={isChapterLocked}
+								onSelectChapter={onSelectChapter}
+							/>
+
+							{course && <CourseListFooter course={course} />}
+						</ScrollView>
+
+						<CourseActions
+							isQuizPassed={isQuizPassed}
+							currentModuleProgress={currentModuleProgress}
+							onNext={onNext}
+							currentChapterId={chapterId}
+							currentModuleId={moduleId}
+							hasNextModule={hasNextModule}
+						/>
+					</>
+				) : null}
 			</View>
 		</>
 	)

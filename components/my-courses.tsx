@@ -34,7 +34,7 @@ export const MyCourses = () => {
 				}
 				entering={FadeIn.duration(1000).easing(Easing.inOut(Easing.quad))}
 				key={item.subject_id}
-				className='p-3.5 min-w-80 active:opacity-70 rounded-xl mr-4 flex-row items-center gap-6 bg-white'>
+				className='p-3.5 min-w-80 active:opacity-70 rounded-xl mr-4 flex-row items-center gap-3 bg-white'>
 				<Image
 					source={
 						item.subject_banner

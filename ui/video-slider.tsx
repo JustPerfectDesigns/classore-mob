@@ -39,7 +39,7 @@ export const VideoSlider = React.memo(
 		duration,
 		currentTime,
 		onSeek,
-		width = screenWidth - 40,
+		width: propWidth,
 		height = 3.5,
 		thumbSize = 15,
 		progressColor = 'white',
@@ -53,6 +53,19 @@ export const VideoSlider = React.memo(
 		maxSeekPosition,
 		className,
 	}: VideoSliderProps) => {
+		// Use screen width if no width prop is provided
+		const [dimensions, setDimensions] = React.useState(Dimensions.get('window'))
+		const width = propWidth || dimensions.width - 40
+
+		// Update dimensions on screen rotation
+		React.useEffect(() => {
+			const subscription = Dimensions.addEventListener('change', ({ window }) => {
+				setDimensions(window)
+			})
+
+			return () => subscription?.remove()
+		}, [])
+
 		// Shared values for smooth animations
 		const isDragging = useSharedValue(false)
 		const dragValue = useSharedValue(0)
@@ -61,21 +74,18 @@ export const VideoSlider = React.memo(
 		const progressWidth = useSharedValue(0)
 		const startPosition = useSharedValue(0)
 
-		// Calculate progress and update animated values
-		const progress = duration > 0 ? currentTime / duration : 0
-		const clampedProgress = Math.max(0, Math.min(1, progress))
+		// // Calculate progress based on current time
+		// const progress = duration > 0 ? Math.min(currentTime / duration, 1) : 0
 
-		// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+		// Update thumb position when currentTime changes or when not dragging
 		React.useEffect(() => {
 			if (!isDragging.value) {
-				thumbPosition.value = withTiming(clampedProgress * (width - thumbSize), {
-					duration: 100,
-				})
-				progressWidth.value = withTiming(clampedProgress * width, {
-					duration: 100,
-				})
+				const newProgress = duration > 0 ? Math.min(currentTime / duration, 1) : 0
+				const newPosition = newProgress * width
+				progressWidth.value = withSpring(newPosition, { damping: 20 })
+				thumbPosition.value = withSpring(newPosition, { damping: 20 })
 			}
-		}, [currentTime, duration, width, thumbSize])
+		}, [currentTime, duration, isDragging, progressWidth, thumbPosition, width])
 
 		const seekToTime = (time: number) => {
 			const clampedTime =

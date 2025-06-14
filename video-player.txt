@@ -1,86 +1,65 @@
+import * as React from 'react'
+import 'react-native-gesture-handler'
+
+import { IS_ANDROID } from '@/constants/platform'
 import { formatTime } from '@/lib/date'
-import { useAutoPlay, useRepeat } from '@/store/video'
 import { Image } from '@/ui/image'
-import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import { VideoSlider } from '@/ui/video-slider'
-import type { BottomSheetModal } from '@gorhom/bottom-sheet'
 import * as ScreenOrientation from 'expo-screen-orientation'
-import * as React from 'react'
 import {
 	BackHandler,
-	Dimensions,
-	Platform,
 	Pressable,
 	StatusBar,
 	StyleSheet,
 	TouchableWithoutFeedback,
+	View,
 } from 'react-native'
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import Video, {
-	BufferingStrategyType,
-	type OnLoadData,
-	type OnPictureInPictureStatusChangedData,
-	type OnPlaybackRateChangeData,
-	type OnProgressData,
-	type OnSeekData,
-	type SelectedVideoTrack,
-	type VideoRef,
-	type VideoTrack,
+import type {
+	OnLoadData,
+	OnPictureInPictureStatusChangedData,
+	OnProgressData,
+	OnSeekData,
+	VideoMetadata,
+	VideoRef,
 } from 'react-native-video'
-import { VideoSettingsSheet } from './sheets/video-settings-sheet'
+import Video from 'react-native-video'
 
-type VideoPlayerProps = {
-	uri: string
-	ref?: React.RefObject<VideoRef | null>
-	onVideoPlayingChange?: (isPlaying: boolean) => void
-	videoIsPlaying?: boolean
+type VideoPlayProps = {
+	isFullScreen?: boolean
+	setIsFullScreen?: React.Dispatch<React.SetStateAction<boolean>>
 	maxAllowedTime?: number
-	onFullscreenChange?: (isFullscreen: boolean) => void
+	onVideoPlayingChange?: (isPlaying: boolean) => void
+	onVideoProgressChange?: (progress: { progress: number; duration: number }) => void
+	ref?: React.RefObject<VideoRef | null>
+	metadata?: VideoMetadata
 }
 
-export const VideoPlayer = ({
-	uri,
-	ref,
-	onVideoPlayingChange,
+export const VideoPlayerExample = ({
+	isFullScreen,
+	setIsFullScreen,
 	maxAllowedTime,
-	onFullscreenChange,
-}: VideoPlayerProps) => {
-	const { top, left, right, bottom } = useSafeAreaInsets()
-	const videoSettingsSheetRef = React.useRef<BottomSheetModal>(null)
-	const controlsTimeoutRef = React.useRef<NodeJS.Timeout | number | null>(null)
-
+	onVideoPlayingChange,
+	onVideoProgressChange,
+	ref,
+	metadata,
+}: VideoPlayProps) => {
+	const [isPlaying, setIsPlaying] = React.useState(false)
+	const [showControls, setShowControls] = React.useState(true)
 	const [currentTime, setCurrentTime] = React.useState(0)
 	const [duration, setDuration] = React.useState(0)
-	const [showControls, setShowControls] = React.useState(true)
-	const [isPlaying, setIsPlaying] = React.useState(false)
 	const [isMuted, setIsMuted] = React.useState(false)
 	const [isLoading, setIsLoading] = React.useState(false)
-	const [customFullscreen, setCustomFullscreen] = React.useState(false)
-	const [tracks, setTracks] = React.useState<VideoTrack[]>([])
-	const [playbackSpeed, setPlaybackSpeed] = React.useState(1)
-	const [selectedVideoTrack, setSelectedVideoTrack] = React.useState<
-		SelectedVideoTrack | undefined
-	>(undefined)
 	const [bufferProgress, setBufferProgress] = React.useState(0)
-	const [screenDimensions, setScreenDimensions] = React.useState(Dimensions.get('screen'))
-	const [landscape, setLandscape] = React.useState(false)
 	const [isPiPModeActive, setIsPiPModeActive] = React.useState(false)
 
-	const repeat = useRepeat()
-	const autoPlay = useAutoPlay()
+	const controlsTimeoutRef = React.useRef<NodeJS.Timeout | number | null>(null)
 
-	// Listen for screen dimension changes
-	React.useEffect(() => {
-		const subscription = Dimensions.addEventListener('change', ({ screen }) => {
-			setScreenDimensions(screen)
-			setLandscape(screen.width > screen.height)
-		})
-
-		return () => subscription?.remove()
-	}, [])
+	const toggleControls = React.useCallback(() => {
+		setShowControls(!showControls)
+	}, [showControls])
 
 	const hideControlsTimer = React.useCallback(() => {
 		if (controlsTimeoutRef.current) {
@@ -102,44 +81,48 @@ export const VideoPlayer = ({
 		hideControlsTimer()
 	}, [hideControlsTimer, isPlaying, onVideoPlayingChange])
 
+	const onLoaded = React.useCallback((e: OnLoadData) => {
+		setIsLoading(false)
+		setDuration(e.duration)
+
+		if (maxAllowedTime && maxAllowedTime !== 100 && ref?.current) {
+			const currentProgress = (maxAllowedTime / 100) * e.duration
+
+			// Pause the video first to prevent playback during seeking
+			setIsPlaying(false)
+
+			setTimeout(() => {
+				ref.current?.seek(currentProgress)
+				setCurrentTime(currentProgress)
+
+				// Resume playing after seek completes if autoPlay is enabled
+				// if (autoPlay) {
+				// 	setTimeout(() => {
+				// 		setIsPlaying(true)
+				// 	}, 200)
+				// }
+			}, 50)
+		}
+		//  else if (autoPlay) {
+		// 	setIsPlaying(true)
+		// }
+	}, [])
+
 	const onVideoLoadStart = React.useCallback(() => {
 		setIsLoading(true)
 	}, [])
 
-	const onLoaded = React.useCallback(
-		(e: OnLoadData) => {
-			setIsLoading(false)
-			setDuration(e.duration)
-			setTracks(e.videoTracks)
-
-			if (maxAllowedTime && maxAllowedTime !== 100 && ref?.current) {
-				const currentProgress = (maxAllowedTime / 100) * e.duration
-
-				// Pause the video first to prevent playback during seeking
-				setIsPlaying(false)
-
-				setTimeout(() => {
-					ref.current?.seek(currentProgress)
-					setCurrentTime(currentProgress)
-
-					// Resume playing after seek completes if autoPlay is enabled
-					if (autoPlay) {
-						setTimeout(() => {
-							setIsPlaying(true)
-						}, 200)
-					}
-				}, 100)
-			} else if (autoPlay) {
-				setIsPlaying(true)
-			}
+	const onProgress = React.useCallback(
+		(e: OnProgressData) => {
+			setCurrentTime(e.currentTime)
+			setBufferProgress(e.playableDuration)
+			onVideoProgressChange?.({
+				progress: e.currentTime,
+				duration: e.seekableDuration,
+			})
 		},
-		[autoPlay, maxAllowedTime, ref]
+		[onVideoProgressChange]
 	)
-
-	const onProgress = React.useCallback((e: OnProgressData) => {
-		setCurrentTime(e.currentTime)
-		setBufferProgress(e.playableDuration)
-	}, [])
 
 	const toggleMute = React.useCallback(() => {
 		if (!ref?.current) return
@@ -150,28 +133,6 @@ export const VideoPlayer = ({
 	const onSeek = React.useCallback((data: OnSeekData) => {
 		setCurrentTime(data.currentTime)
 	}, [])
-
-	const toggleFullscreen = React.useCallback(async () => {
-		if (!customFullscreen) {
-			// Entering custom fullscreen
-			setCustomFullscreen(true)
-			onFullscreenChange?.(true)
-			// Auto rotate to landscape when entering fullscreen
-			await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_LEFT)
-			if (Platform.OS === 'android') {
-				StatusBar.setHidden(true, 'fade')
-			}
-		} else {
-			// Exiting custom fullscreen
-			setCustomFullscreen(false)
-			onFullscreenChange?.(false)
-			// Return to portrait when exiting fullscreen
-			await ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT)
-			if (Platform.OS === 'android') {
-				StatusBar.setHidden(false, 'fade')
-			}
-		}
-	}, [customFullscreen, onFullscreenChange])
 
 	const onVideoSeek = React.useCallback(
 		(position: number) => {
@@ -185,17 +146,16 @@ export const VideoPlayer = ({
 		[hideControlsTimer, maxAllowedTime, duration, ref]
 	)
 
-	const onPlaybackSpeedChange = React.useCallback((e: OnPlaybackRateChangeData) => {
-		setPlaybackSpeed(e.playbackRate)
-	}, [])
+	const togglePiPMode = React.useCallback(() => {
+		if (!ref?.current) return
+		ref.current.enterPictureInPicture()
+	}, [ref])
 
-	const onVideoTrackSelect = React.useCallback((e: SelectedVideoTrack) => {
-		setSelectedVideoTrack(e)
-	}, [])
+	const onPipModeRestore = React.useCallback(() => {
+		setIsPiPModeActive(false)
 
-	const toggleControls = React.useCallback(() => {
-		setShowControls(!showControls)
-	}, [showControls])
+		ref?.current?.restoreUserInterfaceForPictureInPictureStopCompleted(isPiPModeActive)
+	}, [])
 
 	const onPictureInPictureStatusChanged = React.useCallback(
 		(data: OnPictureInPictureStatusChangedData) => {
@@ -217,277 +177,245 @@ export const VideoPlayer = ({
 		[hideControlsTimer, isPlaying]
 	)
 
-	const togglePiPMode = React.useCallback(() => {
-		if (!ref?.current) return
-		ref.current.enterPictureInPicture()
-	}, [ref])
-
-	const onPipModeRestore = React.useCallback(() => {
-		setIsPiPModeActive(false)
-
-		ref?.current?.restoreUserInterfaceForPictureInPictureStopCompleted(isPiPModeActive)
-	}, [])
-
 	const onEnd = React.useCallback(() => {
 		setIsPlaying(false)
 	}, [])
 
-	// Handle hardware back press on Android
 	React.useEffect(() => {
-		const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
-			if (customFullscreen) {
-				toggleFullscreen()
+		if (isFullScreen) {
+			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE)
+			if (IS_ANDROID) {
+				StatusBar.setHidden(true, 'fade')
+			}
+		} else {
+			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT)
+			if (IS_ANDROID) {
+				StatusBar.setHidden(false, 'fade')
+			}
+		}
+
+		return () => {
+			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT)
+		}
+	}, [isFullScreen])
+
+	React.useEffect(() => {
+		const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+			if (isFullScreen) {
+				setIsFullScreen?.(false)
 				return true
 			}
 			return false
 		})
-
-		return () => backHandler.remove()
-	}, [customFullscreen, toggleFullscreen])
-
-	// Reset orientation when component unmounts
-	React.useEffect(() => {
 		return () => {
-			// Reset to portrait orientation when component unmounts
-			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT).catch(() => {
-				// Ignore errors during cleanup
-			})
+			sub.remove()
 		}
-	}, [])
-
-	// Get dynamic styles based on current screen dimensions
-	const getFullscreenStyles = React.useCallback(() => {
-		return {
-			container: {
-				position: 'absolute' as const,
-				top: 0,
-				left: 0,
-				right: 0,
-				bottom: 0,
-				width: screenDimensions.width - bottom,
-				height: screenDimensions.height,
-				backgroundColor: 'black',
-				zIndex: 9999,
-				elevation: 9999,
-			},
-			video: {
-				width: screenDimensions.width,
-				height: screenDimensions.height,
-			},
-		}
-	}, [screenDimensions])
-
-	// Controls overlay component
-	const controlsOverlay = showControls && (
-		<Animated.View
-			entering={FadeIn}
-			exiting={FadeOut}
-			className={`absolute bottom-0 left-0 justify-between right-0 pb-3 bg-black/50 ${
-				customFullscreen ? 'h-full p-4 py-safe' : 'aspect-video'
-			} w-full`}>
-			<View className={`flex-row items-center justify-end ${customFullscreen ? 'p-0' : 'p-4'}`}>
-				{customFullscreen && (
-					<Pressable
-						accessibilityLabel='Exit fullscreen'
-						hitSlop={5}
-						onPress={toggleFullscreen}
-						className='size-8 items-center justify-center rounded-full active:bg-white/20 mr-2'>
-						<Image
-							source={require('@/assets/icons/x-close.svg')}
-							className='size-6'
-							tintColor='white'
-						/>
-					</Pressable>
-				)}
-				<Pressable
-					accessibilityLabel='Video settings'
-					hitSlop={5}
-					disabled={isLoading}
-					onPress={() => videoSettingsSheetRef.current?.present()}
-					className='size-8 items-center justify-center rounded-full active:bg-white/20'>
-					<Image
-						source={require('@/assets/icons/settings-line.svg')}
-						className='size-6'
-						tintColor='white'
-					/>
-				</Pressable>
-			</View>
-
-			{!isLoading ? (
-				<Pressable
-					onPress={togglePlayPause}
-					accessibilityLabel={isPlaying ? 'Pause' : 'Play'}
-					hitSlop={10}
-					className='size-14 items-center self-center justify-center rounded-full active:bg-white/20'>
-					{isPlaying ? (
-						<Image
-							source={require('@/assets/icons/pause.svg')}
-							className='size-10'
-							tintColor='#fff'
-						/>
-					) : (
-						<Image
-							source={require('@/assets/icons/play.svg')}
-							className='size-10'
-							tintColor='#fff'
-						/>
-					)}
-				</Pressable>
-			) : (
-				<View className='size-14 items-center self-center justify-center rounded-full active:bg-white/20'>
-					<Spinner color='white' size='large' />
-				</View>
-			)}
-
-			<View className={`gap-0.5 ${customFullscreen ? 'pb-4' : ''} px-4 w-full`}>
-				<VideoSlider
-					disabled={isLoading}
-					duration={duration}
-					currentTime={currentTime}
-					bufferProgress={bufferProgress}
-					onSeek={onVideoSeek}
-					onTapEnd={hideControlsTimer}
-					onDragEnd={hideControlsTimer}
-					maxSeekPosition={maxAllowedTime ? (maxAllowedTime / 100) * duration : undefined}
-					width={screenDimensions.width - (customFullscreen ? left + right + 32 : 40)}
-				/>
-
-				<View className='flex-row items-center justify-between'>
-					<View className='flex-row items-center gap-1'>
-						<Text className='text-white text-sm'>{formatTime(currentTime)}</Text>
-						<Text variant='bold' className='text-white text-sm'>
-							/ {formatTime(duration)}
-						</Text>
-					</View>
-
-					<View className='flex-row items-center gap-1'>
-						<Pressable
-							onPress={toggleMute}
-							accessibilityLabel='Toggle mute'
-							hitSlop={5}
-							className='size-8 items-center justify-center rounded-full active:bg-white/20'>
-							{isMuted ? (
-								<Image
-									source={require('@/assets/icons/volume-cross.svg')}
-									className='size-5'
-									tintColor='#fff'
-								/>
-							) : (
-								<Image
-									source={require('@/assets/icons/volume.svg')}
-									className='size-5'
-									tintColor='#fff'
-								/>
-							)}
-						</Pressable>
-
-						{!customFullscreen && (
-							<Pressable
-								onPress={togglePiPMode}
-								accessibilityLabel='Toggle picture-in-picture mode'
-								hitSlop={5}
-								className='size-8 items-center justify-center rounded-full active:bg-white/20'>
-								{isPiPModeActive ? (
-									<Image
-										source={require('@/assets/icons/quit-pip.svg')}
-										className='size-5'
-									/>
-								) : (
-									<Image
-										source={require('@/assets/icons/to-pip.svg')}
-										className='size-5'
-									/>
-								)}
-							</Pressable>
-						)}
-
-						<Pressable
-							accessibilityLabel='Enter custom fullscreen'
-							disabled={isLoading}
-							hitSlop={5}
-							onPress={toggleFullscreen}
-							className='size-8 items-center justify-center rounded-full active:bg-white/20'>
-							{!customFullscreen ? (
-								<Image
-									source={require('@/assets/icons/fullscreen.svg')}
-									className='size-5'
-									tintColor='white'
-								/>
-							) : (
-								<Image
-									source={require('@/assets/icons/quit-fullscreen.svg')}
-									className='size-5'
-									tintColor='white'
-								/>
-							)}
-						</Pressable>
-					</View>
-				</View>
-			</View>
-		</Animated.View>
-	)
-
-	const fullscreenStyles = getFullscreenStyles()
+	}, [isFullScreen, setIsFullScreen])
 
 	return (
 		<TouchableWithoutFeedback onPress={toggleControls}>
-			<View style={customFullscreen ? fullscreenStyles.container : styles.normalContainer}>
+			<View
+				style={
+					isFullScreen
+						? {
+								transform: [
+									{
+										rotate: '90deg',
+									},
+								],
+							}
+						: {}
+				}>
 				<Video
-					source={{ uri }}
-					muted={false}
-					showNotificationControls={true}
 					paused={!isPlaying}
-					ref={ref}
-					controls={false}
-					repeat={repeat}
+					source={{
+						uri: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+						metadata,
+					}}
+					onSeek={onSeek}
 					onLoadStart={onVideoLoadStart}
 					onLoad={onLoaded}
-					rate={playbackSpeed}
+					// rate={playbackSpeed}
 					onPictureInPictureStatusChanged={onPictureInPictureStatusChanged}
 					onRestoreUserInterfaceForPictureInPictureStop={onPipModeRestore}
 					onEnd={onEnd}
 					onProgress={onProgress}
-					resizeMode={customFullscreen ? 'contain' : 'cover'}
-					onSeek={onSeek}
-					controlsStyles={{
-						hideSettingButton: true,
-					}}
-					enterPictureInPictureOnLeave
-					progressUpdateInterval={1000}
-					preventsDisplaySleepDuringVideoPlayback={true}
-					renderLoader={() => (
-						<View className='flex items-center justify-center w-full h-full'>
-							<Spinner size='large' />
+					resizeMode={isFullScreen ? 'contain' : 'cover'}
+					muted={isMuted}
+					showNotificationControls={true}
+					controls={false}
+					audioOutput='earpiece'
+					style={[
+						{ width: '100%' },
+						isFullScreen
+							? {
+									height: '100%',
+									transform: [
+										{
+											rotate: '90deg',
+										},
+									],
+								}
+							: { aspectRatio: 16 / 9 },
+					]}
+					ref={ref}
+				/>
+				<Animated.View
+					entering={FadeIn}
+					exiting={FadeOut}
+					style={[
+						{ width: '100%' },
+						isFullScreen
+							? {
+									height: '100%',
+									transform: [
+										{
+											rotate: '-90deg',
+										},
+									],
+								}
+							: { aspectRatio: 16 / 9 },
+					]}
+					className='absolute bottom-0 left-0 justify-between right-0 pb-2 bg-black/50'>
+					<View className='flex-row items-center justify-end p-4'>
+						{isFullScreen && (
+							<Pressable
+								accessibilityLabel='Exit fullscreen'
+								hitSlop={5}
+								onPress={togglePiPMode}
+								className='size-8 items-center justify-center rounded-full active:bg-white/20 mr-2'>
+								<Image
+									source={require('@/assets/icons/x-close.svg')}
+									className='size-6'
+									tintColor='white'
+								/>
+							</Pressable>
+						)}
+					</View>
+
+					{!isLoading ? (
+						<Pressable
+							onPress={togglePlayPause}
+							accessibilityLabel={isPlaying ? 'Pause' : 'Play'}
+							hitSlop={10}
+							className='size-16 items-center self-center justify-center rounded-full active:bg-white/20'>
+							{isPlaying ? (
+								<Image
+									source={require('@/assets/icons/pause.svg')}
+									className='size-12'
+									tintColor='#fff'
+								/>
+							) : (
+								<Image
+									source={require('@/assets/icons/play.svg')}
+									className='size-12'
+									tintColor='#fff'
+								/>
+							)}
+						</Pressable>
+					) : (
+						<View className='size-14 items-center self-center justify-center rounded-full active:bg-white/20'>
+							<Spinner color='white' size='large' />
 						</View>
 					)}
-					bufferingStrategy={BufferingStrategyType.DEFAULT}
-					onPlaybackRateChange={onPlaybackSpeedChange}
-					className={customFullscreen ? '' : 'aspect-video w-full'}
-					playInBackground={true}
-					selectedVideoTrack={selectedVideoTrack}
-					style={customFullscreen ? fullscreenStyles.video : styles.normalVideo}
-				/>
-				{controlsOverlay}
 
-				<VideoSettingsSheet
-					ref={videoSettingsSheetRef}
-					onPlaybackSpeedChange={onPlaybackSpeedChange}
-					selectedPlaybackSpeed={playbackSpeed}
-					onVideoTrackSelect={onVideoTrackSelect}
-					selectedVideoTrack={selectedVideoTrack}
-					tracks={tracks}
-				/>
+					<View className='w-[94%] mx-auto'>
+						<VideoSlider
+							disabled={isLoading}
+							duration={duration}
+							currentTime={currentTime}
+							bufferProgress={bufferProgress}
+							onSeek={onVideoSeek}
+							onTapEnd={hideControlsTimer}
+							onDragEnd={hideControlsTimer}
+							// maxSeekPosition={
+							// 	maxAllowedTime ? (maxAllowedTime / 100) * duration : undefined
+							// }
+							// width={landscape ? screenDimensions.width - 90 : undefined}
+						/>
+
+						<View className='flex-row items-center justify-between'>
+							<View className='flex-row items-center gap-1'>
+								<Text className='text-white text-sm'>
+									{formatTime(currentTime)}
+								</Text>
+								<Text variant='bold' className='text-white text-sm'>
+									/ {formatTime(duration)}
+								</Text>
+							</View>
+
+							<View className='flex-row items-center gap-1'>
+								<Pressable
+									onPress={toggleMute}
+									accessibilityLabel='Toggle mute'
+									hitSlop={5}
+									className='size-8 items-center justify-center rounded-full active:bg-white/20'>
+									{isMuted ? (
+										<Image
+											source={require('@/assets/icons/volume-cross.svg')}
+											className='size-5'
+											tintColor='#fff'
+										/>
+									) : (
+										<Image
+											source={require('@/assets/icons/volume.svg')}
+											className='size-5'
+											tintColor='#fff'
+										/>
+									)}
+								</Pressable>
+
+								{/* {!isFullScreen && (
+									<Pressable
+										onPress={togglePiPMode}
+										accessibilityLabel='Toggle picture-in-picture mode'
+										hitSlop={5}
+										className='size-10 items-center justify-center rounded-full active:bg-white/20'>
+										{isPiPModeActive ? (
+											<Image
+												source={require('@/assets/icons/quit-pip.svg')}
+												className='size-6'
+											/>
+										) : (
+											<Image
+												source={require('@/assets/icons/to-pip.svg')}
+												className='size-6'
+											/>
+										)}
+									</Pressable>
+								)} */}
+
+								<Pressable
+									accessibilityLabel='Enter custom fullscreen'
+									disabled={isLoading}
+									hitSlop={5}
+									onPress={() => setIsFullScreen?.(!isFullScreen)}
+									className='size-8 items-center justify-center rounded-full active:bg-white/20'>
+									{!isFullScreen ? (
+										<Image
+											source={require('@/assets/icons/fullscreen.svg')}
+											className='size-5'
+											tintColor='white'
+										/>
+									) : (
+										<Image
+											source={require('@/assets/icons/quit-fullscreen.svg')}
+											className='size-5'
+											tintColor='white'
+										/>
+									)}
+								</Pressable>
+							</View>
+						</View>
+					</View>
+				</Animated.View>
 			</View>
 		</TouchableWithoutFeedback>
 	)
 }
 
 const styles = StyleSheet.create({
-	normalContainer: {
-		// Normal container styles
-	},
-	normalVideo: {
-		width: '100%',
-		aspectRatio: 16 / 9,
+	container: {
+		flex: 1,
 	},
 })

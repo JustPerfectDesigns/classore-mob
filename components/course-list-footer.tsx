@@ -55,7 +55,7 @@ export const CourseListFooter = React.memo(
 		}, [course])
 
 		return (
-			<>
+			<View className='w-92vw mx-auto gap-4 pb-safe-offset-2'>
 				{/* <Pressable
 								onPress={onPress}
 								disabled={data.chapters.length <= 5}
@@ -189,7 +189,7 @@ export const CourseListFooter = React.memo(
 				</View>
 
 				<JoinCommunitySheet ref={joinCommunityRef} />
-			</>
+			</View>
 		)
 	}
 )

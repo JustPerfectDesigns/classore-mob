@@ -90,13 +90,6 @@ export const ChapterDetails = ({
 
 	return (
 		<Animated.View layout={LinearTransition.duration(500)} className='gap-4 pt-4'>
-			{/* <View className='bg-neutral-400 h-72 flex-1' /> */}
-			{/* <VideoPlayer
-				source={currentModule?.video_array?.[0]?.secure_url || ''}
-				courseId={course_id}
-				moduleId={moduleList[0].id}
-			/> */}
-
 			<View className='flex-row w-92vw mx-auto items-center justify-between gap-4'>
 				<Text
 					variant='medium'

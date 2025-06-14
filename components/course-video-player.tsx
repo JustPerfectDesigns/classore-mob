@@ -1,7 +1,6 @@
 import { useUpdateModuleProgressMutation } from '@/services/queries/student'
-import { getVideoInfoAsync } from 'expo-video-metadata'
 import * as React from 'react'
-import type { VideoRef } from 'react-native-video'
+import type { VideoMetadata, VideoRef } from 'react-native-video'
 import { VideoPlayer } from './player'
 
 type CourseVideoPlayerProps = {
@@ -9,36 +8,58 @@ type CourseVideoPlayerProps = {
 	courseId: string
 	moduleId: string
 	moduleProgress?: number
+	metadata?: VideoMetadata
 }
 export const CourseVideoPlayer = ({
 	source,
 	moduleProgress,
 	courseId,
 	moduleId,
+	metadata,
 }: CourseVideoPlayerProps) => {
 	const videoRef = React.useRef<VideoRef>(null)
 	const lastSentProgressRef = React.useRef(0)
+	const intervalRef = React.useRef<ReturnType<typeof setInterval>>(null)
 	const [isPlaying, setIsPlaying] = React.useState(false)
-
-	const [videoDuration, setVideoDuration] = React.useState(0)
+	const [{ progress, duration }, setVideoProgress] = React.useState({
+		progress: 0,
+		duration: 0,
+	})
 
 	const onVideoPlayingChange = React.useCallback((isPlaying: boolean) => {
 		setIsPlaying(isPlaying)
 	}, [])
 
-	const { mutate } = useUpdateModuleProgressMutation()
-	React.useEffect(() => {
-		if (!isPlaying) return
+	const onVideoProgressChange = React.useCallback(
+		({ progress, duration }: { progress: number; duration: number }) => {
+			setVideoProgress({ progress, duration })
+		},
+		[]
+	)
 
-		const updateProgress = async () => {
-			const currentTime = await videoRef.current?.getCurrentPosition()
-			if (!currentTime) return
-			const videoProgress = (currentTime / videoDuration) * 100
+	const { mutate } = useUpdateModuleProgressMutation()
+
+	// Store progress and duration in refs to access latest values in interval
+	const progressRef = React.useRef(progress)
+	const durationRef = React.useRef(duration)
+
+	React.useEffect(() => {
+		progressRef.current = progress
+		durationRef.current = duration
+	}, [progress, duration])
+
+	React.useEffect(() => {
+		if (!isPlaying || lastSentProgressRef.current >= 100) {
+			return
+		}
+
+		intervalRef.current = setInterval(() => {
+			const videoProgress = (progressRef.current / durationRef.current) * 100
+
 			if (
-				(Math.abs(Math.round(videoProgress) - lastSentProgressRef.current) >= 1 &&
-					videoProgress <= 100 &&
-					videoProgress > lastSentProgressRef.current) ||
-				(videoProgress === 100 && lastSentProgressRef.current !== 100)
+				Math.abs(Math.round(videoProgress) - lastSentProgressRef.current) >= 1 &&
+				videoProgress <= 100 &&
+				videoProgress > lastSentProgressRef.current
 			) {
 				const progressToSend = Math.min(Math.round(videoProgress), 100)
 				mutate({
@@ -50,29 +71,23 @@ export const CourseVideoPlayer = ({
 				})
 				lastSentProgressRef.current = progressToSend
 			}
-		}
-		updateProgress()
-		const intervalId =
-			lastSentProgressRef.current < 100 ? setInterval(updateProgress, 10000) : null
-		return () => {
-			if (intervalId) clearInterval(intervalId)
-		}
-	}, [courseId, moduleId, mutate, isPlaying, videoDuration])
+		}, 30000)
 
-	React.useEffect(() => {
-		const getVideoMetadata = async () => {
-			const result = await getVideoInfoAsync(source)
-			setVideoDuration(result.duration)
+		return () => {
+			if (intervalRef.current) {
+				clearInterval(intervalRef.current)
+			}
 		}
-		getVideoMetadata()
-	}, [source])
+	}, [isPlaying, courseId, moduleId, mutate])
 
 	return (
 		<VideoPlayer
 			uri={source}
 			ref={videoRef}
 			onVideoPlayingChange={onVideoPlayingChange}
+			onVideoProgressChange={onVideoProgressChange}
 			maxAllowedTime={moduleProgress}
+			metadata={metadata}
 			// onFirstFrameRendered={onFirstFrameRender}
 		/>
 	)

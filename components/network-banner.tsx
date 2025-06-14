@@ -18,6 +18,7 @@ export const NetworkBanner = () => {
 	const opacity = useSharedValue(0)
 	const isConnected = useSharedValue<boolean | null>(true)
 	const [isVisible, setIsVisible] = React.useState(false)
+	const [hasNetwork, setHasNetwork] = React.useState<boolean | null>(true)
 
 	const slideIn = () => {
 		'worklet'
@@ -39,31 +40,32 @@ export const NetworkBanner = () => {
 	}
 
 	// Handle network changes
-		// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
-		React.useEffect(() => {
-			const unsubscribe = NetInfo.addEventListener(state => {
-				const connected = state.isConnected
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+	React.useEffect(() => {
+		const unsubscribe = NetInfo.addEventListener(state => {
+			const connected = state.isConnected
 
-				if (connected !== isConnected.value) {
-					isConnected.value = connected
-					setIsVisible(true)
+			if (connected !== isConnected.value) {
+				isConnected.value = connected
+				setIsVisible(true)
+				setHasNetwork(connected)
 
-					// Slide in with new status
-					slideIn()
+				// Slide in with new status
+				slideIn()
 
-					// If online, slide out after delay
-					if (connected) {
-						setTimeout(() => {
-							slideOut(() => {
-								setIsVisible(false)
-							})
-						}, 2000)
-					}
+				// If online, slide out after delay
+				if (connected) {
+					setTimeout(() => {
+						slideOut(() => {
+							setIsVisible(false)
+						})
+					}, 2000)
 				}
-			})
+			}
+		})
 
-			return unsubscribe
-		}, [])
+		return unsubscribe
+	}, [])
 
 	// Animated styles
 	const bannerStyle = useAnimatedStyle(() => ({
@@ -79,7 +81,7 @@ export const NetworkBanner = () => {
 		<Animated.View
 			style={bannerStyle}
 			className='pb-4 px-4 justify-center items-center gap-2 pt-safe-offset-1'>
-			{isConnected.value ? (
+			{hasNetwork ? (
 				<>
 					<View className='flex-row items-center gap-2'>
 						<WifiIcon color='#dcfce7' />
@@ -104,8 +106,7 @@ export const NetworkBanner = () => {
 					</View>
 
 					<Text className='text-red-100 text-center w-92vw leading-none text-sm'>
-						You’re offline. Please check your Wi-Fi or mobile data connection
-						and try again.
+						You’re offline. Turn on your connection to continue.
 					</Text>
 				</>
 			)}

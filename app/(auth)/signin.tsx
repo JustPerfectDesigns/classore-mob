@@ -12,9 +12,10 @@ import { Text } from '@/ui/typography'
 import { storage } from '@/utils/storage'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Image } from 'expo-image'
-import { Link } from 'expo-router'
+import { Link, router } from 'expo-router'
 import * as React from 'react'
 import { useForm } from 'react-hook-form'
+import { Pressable } from 'react-native'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { z } from 'zod'
 
@@ -57,7 +58,6 @@ const SignIn = () => {
 		login.mutate(data)
 	}
 
-
 	return (
 		<>
 			<KeyboardAwareScrollView
@@ -95,11 +95,7 @@ const SignIn = () => {
 						/>
 
 						<View className='flex-row items-center gap-2 justify-between'>
-							<Checkbox
-								label='Remember Me'
-								control={control}
-								name='remember_me'
-							/>
+							<Checkbox label='Remember Me' control={control} name='remember_me' />
 
 							<Link
 								href='/forgot-password'
@@ -113,27 +109,23 @@ const SignIn = () => {
 						</Button>
 					</View>
 
-					<View className='flex-row items-center justify-center gap-2'>
+					<Pressable
+						onPress={() => router.navigate('/signup')}
+						className='flex-row items-center justify-center py-2.5 active:bg-secondary-100 gap-2'>
 						<Text className='text-center text-sub'>New User?</Text>
-						<Link
-							href='/signup'
-							className='font-geist-medium text-base text-secondary-300'>
+						<Text className='font-geist-medium text-base text-secondary-300'>
 							Sign Up
-						</Link>
-					</View>
+						</Text>
+					</Pressable>
 
 					<View className='flex-row items-center gap-6 justify-center'>
 						<GradientRenderer
-							cssGradients={[
-								'linear-gradient(90deg, #FFFFFF 0%, #D0D5DD 100%)',
-							]}
+							cssGradients={['linear-gradient(90deg, #FFFFFF 0%, #D0D5DD 100%)']}
 							className='w-5/12 h-[1px]'
 						/>
 						<Text className='text-center'>Or</Text>
 						<GradientRenderer
-							cssGradients={[
-								'linear-gradient(90deg, #FFFFFF 0%, #D0D5DD 100%)',
-							]}
+							cssGradients={['linear-gradient(90deg, #FFFFFF 0%, #D0D5DD 100%)']}
 							className='w-5/12 h-[1px] rotate-180'
 						/>
 					</View>

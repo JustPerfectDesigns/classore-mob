@@ -26,6 +26,12 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>
 
+const subtitle = {
+	'national exams': 'WAEC, NECO, JUPEB , JSCE',
+	'international exams': 'IELTS, TOEFL, GMAT, GRE',
+	'terminal examination (sss 1-3)': 'SSS1, SSS2. SSS3',
+}
+
 const StudyingFor = () => {
 	const setAuthStore = useSetAuthStore()
 
@@ -66,10 +72,7 @@ const StudyingFor = () => {
 						<Controller
 							name='exam_type'
 							control={control}
-							render={({
-								field: { onChange, value },
-								fieldState: { error },
-							}) => (
+							render={({ field: { onChange, value }, fieldState: { error } }) => (
 								<>
 									{exams?.map(exam => {
 										const checked = value === exam.examination_id
@@ -99,9 +102,8 @@ const StudyingFor = () => {
 														{exam.examination_name}
 													</Text>
 													<Text className='text-sm text-soft'>
-														{exam.examination_name === 'national'
-															? 'WAEC, JAMB, NECO, GCE'
-															: 'A-Levels, IELTS, TOEFL'}
+														{/* @ts-expect-error */}
+														{subtitle[exam.examination_name]}
 													</Text>
 												</View>
 

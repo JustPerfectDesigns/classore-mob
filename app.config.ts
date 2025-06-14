@@ -5,7 +5,7 @@ const version = packageJSON.version
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
 	...config,
-	name: 'classore',
+	name: process.env.APP_NAME || 'Classore (DEV)',
 	slug: 'classore',
 	version: version.toString(),
 	orientation: 'portrait',
@@ -42,6 +42,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 				photosPermission:
 					'The app accesses your photos to let you select and share a photo from your library.',
 				cameraPermission: 'The app accesses the camera to let you take a photo.',
+			},
+		],
+		[
+			'expo-video',
+			{
+				supportsBackgroundPlayback: true,
+				supportsPictureInPicture: true,
 			},
 		],
 		[

@@ -1,4 +1,4 @@
-	 import { BottomSheet } from '@/ui/bottom-sheet'
+import { BottomSheet } from '@/ui/bottom-sheet'
 import { Button } from '@/ui/button'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
@@ -7,7 +7,7 @@ import { Image } from 'expo-image'
 import { Link } from 'expo-router'
 import * as React from 'react'
 
-const SNAP_POINT = ['60%']
+const SNAP_POINT = ['50%']
 
 export const AccountCreatedSheet = React.forwardRef<BottomSheetModal, any>(
 	(props, ref) => (
