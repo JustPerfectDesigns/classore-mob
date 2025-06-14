@@ -317,7 +317,7 @@ export const VideoPlayer = ({
 					muted={isMuted}
 					showNotificationControls
 					controls={false}
-					audioOutput='earpiece'
+					audioOutput='speaker'
 					preventsDisplaySleepDuringVideoPlayback
 					progressUpdateInterval={250}
 					onPlaybackRateChange={onPlaybackSpeedChange}
