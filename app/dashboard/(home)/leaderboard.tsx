@@ -187,6 +187,7 @@ const Leaderboard = () => {
 			<PageHeader title='Leaderboard' />
 			<FlashList
 				data={leaderboard?.data ?? []}
+				showsVerticalScrollIndicator={false}
 				keyExtractor={item => item.leaderboard_id}
 				estimatedItemSize={100}
 				renderItem={renderItem}
@@ -214,8 +215,8 @@ const Leaderboard = () => {
 								Leaderboard
 							</Text>
 							<Text className='text-sm text-center text-sub'>
-								Explore available categories and unlock your potential. Earn
-								point rewards as you learn.
+								Explore available categories and unlock your potential. Earn point
+								rewards as you learn.
 							</Text>
 
 							<Text

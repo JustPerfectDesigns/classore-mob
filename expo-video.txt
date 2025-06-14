@@ -1,5 +1,8 @@
 import { IS_ANDROID } from '@/constants/platform'
 import { formatTime } from '@/lib/date'
+import { useIsModalOpen } from '@/store/modal'
+import { useAutoPlay, useRepeat } from '@/store/video'
+import type { BottomSheetModal } from '@gorhom/bottom-sheet'
 import * as ScreenOrientation from 'expo-screen-orientation'
 import {
 	type PlayerError,
@@ -43,7 +46,6 @@ export const Video = ({
 		return {
 			metadata,
 			uri: source,
-			contentType: 'auto',
 		}
 	}, [metadata, source])
 
@@ -60,12 +62,19 @@ export const Video = ({
 	const [isPipMode, setIsPipMode] = React.useState(false)
 	const [playerError, setPlayerError] = React.useState<PlayerError | undefined>(undefined)
 	const [bufferPosition, setBufferPosition] = React.useState(0)
+	// const [tracks, setTracks] = React.useState<VideoTrack[]>([])
+	// const [selectedVideoTrack, setSelectedVideoTrack] = React.useState<SelectedVideoTrack | undefined>(undefined)
 	const [{ status, oldStatus }, setPlayerStatus] = React.useState({
 		status: player.status,
 		oldStatus: null as string | null,
 	})
 
 	const controlsTimeoutRef = React.useRef<NodeJS.Timeout | number | null>(null)
+	const videoSettingsSheetRef = React.useRef<BottomSheetModal>(null)
+
+	const isModalOpen = useIsModalOpen()
+	const repeat = useRepeat()
+	const autoPlay = useAutoPlay()
 
 	const hideControlsTimer = React.useCallback(() => {
 		if (controlsTimeoutRef.current) {
@@ -152,6 +161,7 @@ export const Video = ({
 				status: status.status,
 				oldStatus: prev.status,
 			}))
+			setPlayerError(status.error)
 		})
 
 		const mutedListener = player.addListener('mutedChange', muted => {
@@ -234,6 +244,12 @@ export const Video = ({
 		}
 	}, [isFullScreen, setIsFullScreen])
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+	React.useEffect(() => {
+		if (!isPlaying || !isModalOpen) return
+		togglePlayPause()
+	}, [isModalOpen, isPlaying])
+
 	if (status === 'loading' && oldStatus !== 'readyToPlay') {
 		return (
 			<View className='w-full aspect-video items-center justify-center gap-4 bg-sub'>
@@ -266,11 +282,13 @@ export const Video = ({
 						? {
 								transform: [
 									{
-										rotate: '90deg',
+										rotate: '-0deg',
 									},
 								],
 						  }
-						: {}
+						: {
+								aspectRatio: 16 / 9,
+						  }
 				}>
 				<VideoView
 					player={player}
@@ -324,11 +342,23 @@ export const Video = ({
 									className='size-8 items-center justify-center rounded-full active:bg-white/20 mr-2'>
 									<IconImage
 										source={require('@/assets/icons/x-close.svg')}
-										className='size-6'
+										className='size-[19]'
 										tintColor='white'
 									/>
 								</Pressable>
 							)}
+
+							<Pressable
+								accessibilityLabel='Toggle video settings'
+								hitSlop={10}
+								onPress={() => videoSettingsSheetRef.current?.present()}
+								className='size-8 items-center justify-center rounded-full active:bg-white/20 mr-2'>
+								<IconImage
+									source={require('@/assets/icons/settings-line.svg')}
+									className='size-[20]'
+									tintColor='white'
+								/>
+							</Pressable>
 
 							{!isFullScreen && isPictureInPictureSupported() && (
 								<Pressable
@@ -415,13 +445,13 @@ export const Video = ({
 										{isMuted ? (
 											<IconImage
 												source={require('@/assets/icons/volume-cross.svg')}
-												className='size-[19]'
+												className='size-[20]'
 												tintColor='#fff'
 											/>
 										) : (
 											<IconImage
 												source={require('@/assets/icons/volume.svg')}
-												className='size-[19]'
+												className='size-[20]'
 												tintColor='#fff'
 											/>
 										)}
@@ -452,6 +482,15 @@ export const Video = ({
 						</View>
 					</Animated.View>
 				) : null}
+
+				{/* <VideoSettingsSheet
+					ref={videoSettingsSheetRef}
+					onPlaybackSpeedChange={onPlaybackSpeedChange}
+					selectedPlaybackSpeed={playbackSpeed}
+					onVideoTrackSelect={onVideoTrackSelect}
+					selectedVideoTrack={selectedVideoTrack}
+					tracks={tracks}
+				/> */}
 			</View>
 		</TouchableWithoutFeedback>
 	)

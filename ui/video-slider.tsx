@@ -13,8 +13,6 @@ import Animated, {
 } from 'react-native-reanimated'
 import { twMerge } from 'tailwind-merge'
 
-const { width: screenWidth } = Dimensions.get('window')
-
 interface VideoSliderProps {
 	duration: number
 	currentTime: number
@@ -74,8 +72,8 @@ export const VideoSlider = React.memo(
 		const progressWidth = useSharedValue(0)
 		const startPosition = useSharedValue(0)
 
-		// // Calculate progress based on current time
-		// const progress = duration > 0 ? Math.min(currentTime / duration, 1) : 0
+		// Calculate progress based on current time
+		const progress = duration > 0 ? Math.min(currentTime / duration, 1) : 0
 
 		// Update thumb position when currentTime changes or when not dragging
 		React.useEffect(() => {

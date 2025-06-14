@@ -67,23 +67,11 @@ const getCourse = async (course_id: string) => {
 		.get(`${endpoints.student.get_single_course}/${course_id}`)
 		.json<ApiResponse<SingleCourseResp>>()
 }
-export const useGetCourseQuery = ({
-	course_id,
-	refetchIntervalInBackground,
-	refetchInterval,
-}: {
-	course_id: string
-	refetchIntervalInBackground?: boolean
-	refetchInterval?: number
-}) => {
+export const useGetCourseQuery = ({ course_id }: { course_id: string }) => {
 	return useQuery({
 		queryKey: [endpoints.student.get_single_course, { course_id }],
 		queryFn: course_id ? () => getCourse(course_id) : skipToken,
-		staleTime: 1000 * 60 * 1, // 1 minutes
-		gcTime: 1000 * 60 * 1,
 		select: data => data.data,
-		refetchIntervalInBackground,
-		refetchInterval,
 	})
 }
 
@@ -98,8 +86,6 @@ export const useGetChapterQuery = ({ chapter_id }: { chapter_id: string }) => {
 	return useQuery({
 		queryKey: [endpoints.student.get_chapter, { chapter_id }],
 		queryFn: chapter_id ? () => getChapter(chapter_id) : skipToken,
-		staleTime: 1000 * 60 * 1, // 1 minutes
-		gcTime: 1000 * 60 * 1,
 		select: data => data.data,
 	})
 }
@@ -126,16 +112,15 @@ export const useUpdateModuleProgressMutation = () => {
 	return useMutation({
 		mutationFn: updateModuleProgress,
 		mutationKey: [endpoints.student.update_course_progress],
-		onSuccess: () => {
-			setInterval(() => {
-				queryClient.invalidateQueries({
-					queryKey: [endpoints.student.get_chapter],
-				})
-				queryClient.invalidateQueries({
-					queryKey: [endpoints.student.get_single_course],
-				})
-			}, 1000 * 60 * 1)
+		onSettled: () => {
+			queryClient.invalidateQueries({
+				queryKey: [endpoints.student.get_chapter],
+			})
+			queryClient.invalidateQueries({
+				queryKey: [endpoints.student.get_single_course],
+			})
 		},
+		onSuccess: () => {},
 		onError: () => {},
 	})
 }

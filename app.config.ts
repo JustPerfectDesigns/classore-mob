@@ -45,13 +45,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			},
 		],
 		[
-			'expo-video',
-			{
-				supportsBackgroundPlayback: true,
-				supportsPictureInPicture: true,
-			},
-		],
-		[
 			'react-native-video',
 			{
 				enableNotificationControls: true,

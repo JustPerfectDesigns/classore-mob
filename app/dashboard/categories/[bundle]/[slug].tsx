@@ -86,6 +86,7 @@ const ExamDetailsPage = () => {
 	if (isError) {
 		return (
 			<ErrorScreen
+				hasFooter
 				onRetry={async () => {
 					try {
 						setRefreshing(true)
@@ -135,12 +136,13 @@ const ExamDetailsPage = () => {
 						{/* header */}
 						<View className='flex-row items-center gap-4 p-5'>
 							<Pressable
+								hitSlop={12}
 								accessibilityLabel='Go back'
 								onPress={() => router.back()}
-								className='items-center justify-center bg-[rgba(32,35,45,0.24)] rounded-lg self-start gap-3 size-9'>
+								className='items-center justify-center bg-[rgba(32,35,45,0.24)] rounded-lg self-start gap-3 size-10'>
 								<IconImage
 									source={require('@/assets/icons/chevron-left.svg')}
-									className='size-2.5'
+									className='size-3'
 									tintColor='#fff'
 								/>
 							</Pressable>
@@ -150,12 +152,13 @@ const ExamDetailsPage = () => {
 							</Text>
 
 							<Pressable
+								hitSlop={12}
 								accessibilityLabel='Share exam bundle'
 								onPress={onShare}
-								className='items-center justify-center bg-[rgba(32,35,45,0.24)] rounded-full self-start gap-3 size-9'>
+								className='items-center justify-center bg-[rgba(32,35,45,0.24)] rounded-full self-start gap-3 size-10'>
 								<IconImage
 									source={require('@/assets/icons/share-02.svg')}
-									className='size-4'
+									className='size-5'
 									tintColor='#fff'
 								/>
 							</Pressable>

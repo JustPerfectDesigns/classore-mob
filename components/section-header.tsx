@@ -30,12 +30,12 @@ export const SectionHeader = ({
 			{onPress ? (
 				<Pressable
 					accessibilityLabel={`Go to ${title.toLowerCase()} section`}
-					className='p-1'
-					hitSlop={10}
+					className='p-1.5'
+					hitSlop={12}
 					onPress={onPress}>
 					<IconImage
 						source={require('@/assets/icons/chevron-right.svg')}
-						className='size-2'
+						className='size-3'
 						tintColor={colors.surface}
 					/>
 				</Pressable>

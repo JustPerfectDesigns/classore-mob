@@ -8,7 +8,7 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet'
 import * as React from 'react'
 import { TakeQuizSheet } from './take-quiz'
 
-const SNAP_POINT = ['33%']
+const SNAP_POINT = ['35%']
 
 type QuizAlertSheetProps = {
 	currentChapterId: string

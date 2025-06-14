@@ -6,6 +6,7 @@ import {
 	BottomSheetModal,
 	BottomSheetTextInput,
 	BottomSheetView,
+	useBottomSheetModal,
 } from '@gorhom/bottom-sheet'
 import type { BottomSheetDefaultBackdropProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetBackdrop/types'
 import type { BottomSheetTextInputProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetTextInput'
@@ -50,6 +51,7 @@ cssInterop(BottomSheetView, {
 export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
 	({ children, title, className, variant = 'primary', containerStyle, ...props }, ref) => {
 		const setIsModalOpen = useSetIsModalOpen()
+		const { dismiss } = useBottomSheetModal()
 
 		const onChange = (index: number) => {
 			if (index < 0) {
@@ -89,8 +91,7 @@ export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
 							<GridBg />
 						</View>
 						<Pressable
-							// @ts-expect-error
-							onPress={() => ref?.current?.close()}
+							onPress={() => dismiss()}
 							accessibilityLabel='Close'
 							className='bg-white ml-auto size-8 rounded-full items-center justify-center'>
 							<IconImage

@@ -41,15 +41,6 @@ const api = ky.create({
 				const access_token = useGlobalStore.getState().token
 
 				if (access_token) {
-					// const now = new Date().getTime()
-					// const decoded_token = jwtDecode(access_token)
-
-					// // @ts-expect-error
-					// if (decoded_token.exp * 1000 < now) {
-					// 	useAuthStore.setState({ token: null })
-					// 	router.navigate('/auth/login')
-					// }
-
 					request.headers.set('Authorization', `Bearer ${access_token}`)
 					return request
 				}

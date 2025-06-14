@@ -1,7 +1,7 @@
 import { useUpdateModuleProgressMutation } from '@/services/queries/student'
 import * as React from 'react'
 import type { VideoMetadata, VideoRef } from 'react-native-video'
-import { VideoPlayer } from './player'
+import { VideoPlayer } from './video-player'
 
 type CourseVideoPlayerProps = {
 	source: string
@@ -9,13 +9,20 @@ type CourseVideoPlayerProps = {
 	moduleId: string
 	moduleProgress?: number
 	metadata?: VideoMetadata
+	isFullScreen: boolean
+	setIsFullScreen: React.Dispatch<React.SetStateAction<boolean>>
 }
+
+const ONE_MINUTE = 60 * 1000
+
 export const CourseVideoPlayer = ({
 	source,
 	moduleProgress,
 	courseId,
 	moduleId,
 	metadata,
+	isFullScreen,
+	setIsFullScreen,
 }: CourseVideoPlayerProps) => {
 	const videoRef = React.useRef<VideoRef>(null)
 	const lastSentProgressRef = React.useRef(0)
@@ -71,7 +78,7 @@ export const CourseVideoPlayer = ({
 				})
 				lastSentProgressRef.current = progressToSend
 			}
-		}, 30000)
+		}, ONE_MINUTE)
 
 		return () => {
 			if (intervalRef.current) {
@@ -88,6 +95,8 @@ export const CourseVideoPlayer = ({
 			onVideoProgressChange={onVideoProgressChange}
 			maxAllowedTime={moduleProgress}
 			metadata={metadata}
+			isFullScreen={isFullScreen}
+			setIsFullScreen={setIsFullScreen}
 			// onFirstFrameRendered={onFirstFrameRender}
 		/>
 	)
