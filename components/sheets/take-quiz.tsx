@@ -13,7 +13,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import * as React from 'react'
 import { Progress } from '../progress'
 
-const SNAP_POINT = ['76%']
+const SNAP_POINT = ['80%']
 
 type TakeQuizSheetProps = {
 	currentChapterId: string

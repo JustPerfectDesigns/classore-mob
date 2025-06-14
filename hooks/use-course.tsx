@@ -10,10 +10,7 @@ type UseCourseProps = {
 	chapters: ChapterResp[]
 	courseId: string
 	moduleId: string
-	onProgressUpdate?: (
-		currentChapterId: string,
-		currentModuleId: string
-	) => Promise<void>
+	onProgressUpdate?: (currentChapterId: string, currentModuleId: string) => Promise<void>
 }
 
 type UseCourseHandler = {
@@ -42,6 +39,7 @@ type UseCourseHandler = {
 	previousModuleId: string
 	setCurrentChapterId: (chapterId: string) => void
 	setCurrentModuleId: (moduleId: string) => void
+	previousChapter: ChapterResp | null
 }
 
 export type UseCourseStorage = {
@@ -49,9 +47,7 @@ export type UseCourseStorage = {
 	moduleId: string
 }
 
-export const getStoredProgress = (
-	courseId: string
-): UseCourseStorage | null => {
+export const getStoredProgress = (courseId: string): UseCourseStorage | null => {
 	try {
 		const data = storage.get<UseCourseStorage>({
 			key: `course_progress_${courseId}`,
@@ -86,10 +82,7 @@ export const useCourse = ({
 	moduleId,
 	onProgressUpdate,
 }: UseCourseProps): UseCourseHandler => {
-	const storedProgress = React.useMemo(
-		() => getStoredProgress(courseId),
-		[courseId]
-	)
+	const storedProgress = React.useMemo(() => getStoredProgress(courseId), [courseId])
 	const validChapters = Array.isArray(chapters) ? chapters : []
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
@@ -104,17 +97,11 @@ export const useCourse = ({
 	}, [storedProgress?.chapterId, validChapters])
 
 	const initialChapter = React.useMemo(
-		() =>
-			validChapters.find(ch => ch.id === initialChapterId) ||
-			validChapters[0] ||
-			null,
+		() => validChapters.find(ch => ch.id === initialChapterId) || validChapters[0] || null,
 		[initialChapterId, validChapters]
 	)
 
-	const initialModules = React.useMemo(
-		() => initialChapter?.modules || [],
-		[initialChapter]
-	)
+	const initialModules = React.useMemo(() => initialChapter?.modules || [], [initialChapter])
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	const initialModuleId = React.useMemo(() => {
@@ -128,8 +115,7 @@ export const useCourse = ({
 		return initialModules[0]?.id || moduleId || ''
 	}, [storedProgress?.moduleId, initialModules])
 
-	const [currentChapterId, setInternalChapterId] =
-		React.useState(initialChapterId)
+	const [currentChapterId, setInternalChapterId] = React.useState(initialChapterId)
 	const [currentModuleId, setInternalModuleId] = React.useState(initialModuleId)
 
 	const { mutate } = useUpdateModuleProgressMutation()
@@ -174,16 +160,12 @@ export const useCourse = ({
 	)
 
 	const hasNextChapter = React.useMemo(() => {
-		return (
-			currentChapterIndex !== -1 &&
-			currentChapterIndex < validChapters.length - 1
-		)
+		return currentChapterIndex !== -1 && currentChapterIndex < validChapters.length - 1
 	}, [currentChapterIndex, validChapters])
 
 	const hasPreviousChapter = React.useMemo(() => {
 		return currentChapterIndex > 0
 	}, [currentChapterIndex])
-
 
 	const hasPreviousModule = React.useMemo(() => {
 		return currentModuleIndex > 0
@@ -201,6 +183,13 @@ export const useCourse = ({
 			return validChapters[currentChapterIndex - 1].id
 		}
 		return ''
+	}, [hasPreviousChapter, validChapters, currentChapterIndex])
+
+	const previousChapter = React.useMemo(() => {
+		if (hasPreviousChapter) {
+			return validChapters[currentChapterIndex - 1]
+		}
+		return null
 	}, [hasPreviousChapter, validChapters, currentChapterIndex])
 
 	const nextModuleId = React.useMemo(() => {
@@ -279,9 +268,8 @@ export const useCourse = ({
 	const canProceed = React.useMemo(() => {
 		if (!currentModule) return false
 		return (
-			Boolean(
-				currentModule?.is_completed || (currentModule?.progress || 0) >= 50
-			) && Boolean(currentModule?.is_passed)
+			Boolean(currentModule?.is_completed || (currentModule?.progress || 0) >= 50) &&
+			Boolean(currentModule?.is_passed)
 		)
 	}, [currentModule])
 
@@ -337,10 +325,9 @@ export const useCourse = ({
 			}
 			const chapter = validChapters.find(ch => ch.id === chapterId)
 			if (chapter) {
-				const firstModule = chapter.modules.find(
-					module => module.sequence === 1
-				)
-				const moduleId = firstModule?.id || ''
+				// NOTE: We could maybe deduce that the last module is the one that was watched
+				const moduleId =
+					chapter.modules[chapter.modules.length - 1].id || chapter.modules[0].id
 
 				// Update both states in a single batch
 				React.startTransition(() => {
@@ -359,9 +346,7 @@ export const useCourse = ({
 	React.useEffect(() => {
 		const chapter = validChapters.find(ch => ch.id === currentChapterId)
 		if (chapter) {
-			const moduleIndex = chapter.modules.findIndex(
-				module => module.id === currentModuleId
-			)
+			const moduleIndex = chapter.modules.findIndex(module => module.id === currentModuleId)
 			if (moduleIndex === -1 && chapter.modules.length > 0) {
 				setInternalModuleId(chapter.modules[0].id)
 			}
@@ -461,9 +446,7 @@ export const useCourse = ({
 		return Math.min(Math.round(overallProgress), 100)
 	}, [validChapters])
 
-	const calculateCurrentChapterProgress = (
-		chapter: ChapterResp | null
-	): number => {
+	const calculateCurrentChapterProgress = (chapter: ChapterResp | null): number => {
 		if (!chapter?.modules?.length) return 0
 		let totalProgress = 0
 		const moduleCount = chapter.modules.length
@@ -518,5 +501,6 @@ export const useCourse = ({
 		previousModuleId,
 		setCurrentChapterId,
 		setCurrentModuleId,
+		previousChapter,
 	}
 }

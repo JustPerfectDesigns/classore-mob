@@ -50,7 +50,7 @@ export const SelectSheet = ({
 						// @ts-expect-error
 						ref.current?.close()
 					}}
-					className={`flex-row py-4 active:opacity-80 items-center justify-between gap-2 ${
+					className={`flex-row py-4 active:opacity-50 items-center justify-between gap-2 ${
 						lastItem ? 'border-b-0' : 'border-b border-b-soft-200'
 					}`}>
 					<Text

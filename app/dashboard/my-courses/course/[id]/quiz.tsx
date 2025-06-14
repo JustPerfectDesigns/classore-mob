@@ -169,9 +169,9 @@ const Quiz = () => {
 						</Pressable>
 
 						<View className='flex-1'>
-							<Text className='text-[10px] uppercase tracking-widest text-neutral-400'>
+							{/* <Text className='text-[10px] uppercase tracking-widest text-neutral-400'>
 								{course?.subject_id.name} - {chapter?.name}
-							</Text>
+							</Text> */}
 							<Text variant='bold' className='text-base font-bold capitalize'>
 								{lesson?.title} Quiz
 							</Text>

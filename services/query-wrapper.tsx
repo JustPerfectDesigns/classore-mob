@@ -65,6 +65,7 @@ export const queryClient = new QueryClient({
 					toast.error('Error processing your request, please try again!')
 					return
 				}
+				console.log('error', error)
 
 				toast.error(error.message || 'Something went wrong')
 			},

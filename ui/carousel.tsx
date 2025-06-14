@@ -2,7 +2,7 @@ import { IS_IOS } from '@/constants/platform'
 import { cssInterop } from 'nativewind'
 import { default as PinarCarousel, type Props } from 'pinar'
 import * as React from 'react'
-import { AccessibilityInfo, StyleSheet } from 'react-native'
+import { AccessibilityInfo, type StyleProp, StyleSheet, type ViewStyle } from 'react-native'
 
 type CarouselRef = React.ElementRef<typeof PinarCarousel>
 type CarouselProps = Partial<Props> & {
@@ -10,6 +10,7 @@ type CarouselProps = Partial<Props> & {
 	dotClassName?: string
 	activeDotClassName?: string
 	dotsContainerStyle?: string
+	dotContainerStyles?: StyleProp<ViewStyle>
 }
 
 const DOTS_WIDTH = 17
@@ -18,15 +19,10 @@ const DOTS_HEIGHT = 4
 const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref) => {
 	const { onIndexChanged, showsControls, ...rest } = props
 
-	const handleIndexChanged = ({
-		index,
-		total,
-	}: { index: number; total: number }) => {
+	const handleIndexChanged = ({ index, total }: { index: number; total: number }) => {
 		if (IS_IOS) {
 			const page = index + 1
-			AccessibilityInfo.announceForAccessibility(
-				`Changed to page ${page}/${total}`
-			)
+			AccessibilityInfo.announceForAccessibility(`Changed to page ${page}/${total}`)
 		}
 	}
 
@@ -37,7 +33,7 @@ const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref) => {
 			onIndexChanged={handleIndexChanged}
 			showsControls={false}
 			ref={ref}
-			dotsContainerStyle={styles.dots}
+			dotsContainerStyle={[styles.dots, props.dotContainerStyles]}
 			dotStyle={styles.dot}
 			activeDotStyle={styles.activeDot}
 		/>

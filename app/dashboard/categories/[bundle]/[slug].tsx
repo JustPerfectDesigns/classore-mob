@@ -49,8 +49,8 @@ const ExamDetailsPage = () => {
 				)} Exam with Classore. Access comprehensive study materials and expert guidance to excel in your exams.`,
 				title: `${capitalize(data?.name ?? '')} Exam Prep Bundle`,
 			})
-		} catch (error: any) {
-			Alert.alert(error.message)
+		} catch (error: unknown) {
+			Alert.alert((error as Error).message)
 		}
 	}
 

@@ -7,7 +7,6 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet'
 import { useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
-import { SystemBars } from 'react-native-edge-to-edge'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { WebView, type WebViewNavigation } from 'react-native-webview'
 
@@ -22,10 +21,7 @@ const Payment = () => {
 	const sheetRef = React.useRef<BottomSheetModal>(null)
 
 	const handleWebViewNavigationStateChange = (state: WebViewNavigation) => {
-		if (
-			state.url.startsWith('https://classore.com/') &&
-			state.url.includes('trxref')
-		) {
+		if (state.url.startsWith('https://classore.com/') && state.url.includes('trxref')) {
 			// hopefully shows that the payment was successful. redirect to success page
 			sheetRef.current?.present()
 			queryClient.invalidateQueries()
@@ -35,10 +31,8 @@ const Payment = () => {
 
 	return (
 		<>
-			<SystemBars style='dark' />
-
-			<SafeAreaView className='flex-1 gap-2 bg-white'>
-				<View className='px-5'>
+			<SafeAreaView className='flex-1 bg-white'>
+				<View className='px-5 pt-safe pb-4'>
 					<BackBtn />
 				</View>
 
@@ -50,7 +44,7 @@ const Payment = () => {
 					renderLoading={() => (
 						<View className='absolute top-0 left-0 right-0 bottom-0 flex-col items-center justify-center'>
 							<Spinner size='large' />
-							<Text className='text-sm pt-1 w-1/2 text-center'>
+							<Text className='text-sm text-primary-300 pt-1 w-1/2 text-center'>
 								Please wait while we redirect you to the payment page...
 							</Text>
 						</View>

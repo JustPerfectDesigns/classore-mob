@@ -21,7 +21,7 @@ import { useForm } from 'react-hook-form'
 import { toast } from 'sonner-native'
 import { z } from 'zod'
 
-const SNAP_POINT = ['60%']
+const SNAP_POINT = ['65%']
 
 const schema = z.object({
 	subjects: z.string().min(1, 'Please select a subject'),
@@ -32,7 +32,7 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>
 const EMPTY_ARRAY: never[] = []
 
-export const AddMoreCoursesSheet = React.forwardRef<BottomSheetModal, any>((props, ref) => {
+export const AddMoreCoursesSheet = React.forwardRef<BottomSheetModal, unknown>((props, ref) => {
 	const { slug } = useLocalSearchParams<{ slug: string }>()
 	const { data: bundle } = useGetSingleExamBundleQuery({
 		exam_id: slug,

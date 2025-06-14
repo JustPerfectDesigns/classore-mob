@@ -36,93 +36,91 @@ type FormValues = z.infer<typeof schema>
 
 const SNAP_POINTS = ['80%']
 
-export const CompleteRegTwoSheet = React.forwardRef<BottomSheetModal, any>(
-	(props, ref) => {
-		const { control, handleSubmit } = useForm<FormValues>({
-			shouldUnregister: true,
-			resolver: zodResolver(schema),
-			defaultValues: {
-				first_name: '',
-				last_name: '',
-				phone_number: '',
-				email: '',
+export const CompleteRegTwoSheet = React.forwardRef<BottomSheetModal, unknown>((props, ref) => {
+	const { control, handleSubmit } = useForm<FormValues>({
+		shouldUnregister: true,
+		resolver: zodResolver(schema),
+		defaultValues: {
+			first_name: '',
+			last_name: '',
+			phone_number: '',
+			email: '',
+		},
+	})
+
+	const addGuardian = useAddMyGuardianMutation()
+	const onSubmit = (data: FormValues) => {
+		addGuardian.mutate(data, {
+			onSuccess: () => {
+				// @ts-expect-error
+				ref?.current.close()
 			},
 		})
-
-		const addGuardian = useAddMyGuardianMutation()
-		const onSubmit = (data: FormValues) => {
-			addGuardian.mutate(data, {
-				onSuccess: () => {
-					// @ts-expect-error
-					ref?.current.close()
-				},
-			})
-		}
-
-		return (
-			<BottomSheet
-				ref={ref}
-				snapPoints={SNAP_POINTS}
-				stackBehavior='replace'
-				className='gap-2'
-				variant='secondary'>
-				<View className='gap-2 w-5/6'>
-					<Text variant='bold' className='text-xl text-surface'>
-						One last thing...
-					</Text>
-
-					<Text className='text-sub text-sm'>
-						We’d love to keep contact with you always, Kindly enter your
-						guardians/parent information below
-					</Text>
-				</View>
-
-				<View className='gap-4 mt-2'>
-					<Input
-						control={control}
-						name='first_name'
-						label='Guardian First Name'
-						placeholder='John'
-						sheetInput
-					/>
-
-					<Input
-						control={control}
-						name='last_name'
-						label='Guardian Last Name'
-						placeholder='John'
-						sheetInput
-					/>
-
-					<Input
-						control={control}
-						name='phone_number'
-						label='Guardian Phone Number'
-						placeholder='08123456789'
-						maxLength={11}
-						sheetInput
-						keyboardType='number-pad'
-					/>
-
-					<Input
-						control={control}
-						name='email'
-						label='Guardian Email Address (Optional)'
-						placeholder='name@email.com'
-						sheetInput
-						keyboardType='email-address'
-					/>
-				</View>
-
-				<View className='flex-row gap-4 border-t mb-[45] border-t-soft-200 pt-4 mt-4'>
-					<Button
-						onPress={handleSubmit(onSubmit)}
-						disabled={addGuardian.isPending}
-						className='flex-1'>
-						{addGuardian.isPending ? <Spinner /> : 'Done'}
-					</Button>
-				</View>
-			</BottomSheet>
-		)
 	}
-)
+
+	return (
+		<BottomSheet
+			ref={ref}
+			snapPoints={SNAP_POINTS}
+			stackBehavior='replace'
+			className='gap-2'
+			variant='secondary'>
+			<View className='gap-2 w-5/6'>
+				<Text variant='bold' className='text-xl text-surface'>
+					One last thing...
+				</Text>
+
+				<Text className='text-sub text-sm'>
+					We’d love to keep contact with you always, Kindly enter your guardians/parent
+					information below
+				</Text>
+			</View>
+
+			<View className='gap-4 mt-2'>
+				<Input
+					control={control}
+					name='first_name'
+					label='Guardian First Name'
+					placeholder='John'
+					sheetInput
+				/>
+
+				<Input
+					control={control}
+					name='last_name'
+					label='Guardian Last Name'
+					placeholder='John'
+					sheetInput
+				/>
+
+				<Input
+					control={control}
+					name='phone_number'
+					label='Guardian Phone Number'
+					placeholder='08123456789'
+					maxLength={11}
+					sheetInput
+					keyboardType='number-pad'
+				/>
+
+				<Input
+					control={control}
+					name='email'
+					label='Guardian Email Address (Optional)'
+					placeholder='name@email.com'
+					sheetInput
+					keyboardType='email-address'
+				/>
+			</View>
+
+			<View className='flex-row gap-4 border-t mb-[45] border-t-soft-200 pt-4 mt-4'>
+				<Button
+					onPress={handleSubmit(onSubmit)}
+					disabled={addGuardian.isPending}
+					className='flex-1'>
+					{addGuardian.isPending ? <Spinner /> : 'Done'}
+				</Button>
+			</View>
+		</BottomSheet>
+	)
+})

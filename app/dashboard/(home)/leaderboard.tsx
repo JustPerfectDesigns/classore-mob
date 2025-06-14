@@ -221,13 +221,13 @@ const Leaderboard = () => {
 
 							<Text
 								variant='medium'
-								className='text-center text-primary-300 underline text-sm pb-6'>
+								className='text-center text-primary-300 underline text-sm'>
 								View my Performance
 							</Text>
 
 							<Image
-								source={require('@/assets/illustrations/trophy.svg')}
-								className='h-full w-full -mb-20'
+								source={require('@/assets/images/trophy.png')}
+								className='mx-auto size-80 -mt-10'
 								contentFit='contain'
 							/>
 						</LinearGradient>

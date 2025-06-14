@@ -81,7 +81,9 @@ const PickFocus = () => {
 					router.navigate({
 						pathname: '/dashboard/categories/[bundle]/payment',
 						params: {
-							payment_link: data.data.payment_link.authorization_url,
+							payment_link:
+								data.data.payment_link.authorization_url ??
+								data.data.payment_link.link,
 							exam_bundle: data.data.exam_bundle.name,
 							bundle: id,
 						},

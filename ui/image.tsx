@@ -12,6 +12,7 @@ import { SkeletonLoader } from './skeleton-loader'
 interface ImageProps extends ExpoImageProps {
 	className?: string
 	ref?: React.RefObject<ExpoImage> | undefined
+	children?: React.ReactNode
 }
 
 const Image = ({ className, ref, ...props }: ImageProps) => {
@@ -62,8 +63,12 @@ cssInterop(Image, {
 	},
 })
 
-const ImageBackground = ({ className, ...props }: ImageProps) => {
-	return <ExpoImageBackground className={twMerge(className)} {...props} />
+const ImageBackground = ({ className, children, ...props }: ImageProps) => {
+	return (
+		<ExpoImageBackground className={twMerge(className)} {...props}>
+			{children}
+		</ExpoImageBackground>
+	)
 }
 
 cssInterop(ImageBackground, {

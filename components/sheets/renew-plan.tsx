@@ -7,12 +7,9 @@ import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
-import {
-	type BottomSheetModal,
-	useBottomSheetModal,
-} from '@gorhom/bottom-sheet'
+import { type BottomSheetModal, useBottomSheetModal } from '@gorhom/bottom-sheet'
 import { router } from 'expo-router'
-import * as React from 'react'
+import type * as React from 'react'
 
 const SNAP_POINT = ['65%']
 type LiveSessionSheetProps = {
@@ -34,7 +31,7 @@ export const RenewPlanSheet = ({ ref, bundle }: LiveSessionSheetProps) => {
 					pathname: '/dashboard/categories/[bundle]/payment',
 					params: {
 						bundle: bundle.id,
-						payment_link: data.data.authorization_url,
+						payment_link: data.data.authorization_url ?? data.data.link,
 						exam_bundle: bundle.exam_bundle_details.name,
 					},
 				})

@@ -10,6 +10,8 @@ type CourseChaptersProps = {
 	chapterId: string
 	onSelectChapter: (chapterId: string) => void
 	isChapterLocked: (chapterId: string) => boolean
+	nextModuleId: string
+	previousChapter: ChapterResp | null
 }
 
 export const CourseChapters = ({
@@ -27,7 +29,7 @@ export const CourseChapters = ({
 				return (
 					<Pressable
 						key={chapter.id}
-						onPress={() => !locked && onSelectChapter(chapter.id)}
+						onPress={() => onSelectChapter(chapter.id)}
 						className={`p-4 gap-1.5 active:opacity-60 border-t w-92vw mx-auto bg-white border-t-soft-200 ${
 							index === 0 ? 'rounded-t-lg' : last_child ? 'rounded-b-lg' : ''
 						}`}>

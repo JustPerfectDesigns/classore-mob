@@ -1,6 +1,6 @@
 import { Button } from '@/ui/button'
 import { Carousel, type CarouselRef } from '@/ui/carousel'
-import { IconImage, Image } from '@/ui/image'
+import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
 import { Link } from 'expo-router'
@@ -16,7 +16,14 @@ export const Banner = () => {
 		<>
 			<SystemBars style='dark' />
 
-			<Carousel autoplay loop ref={ref} className='h-[200] items-center justify-center'>
+			<Carousel
+				autoplay
+				loop
+				ref={ref}
+				className='h-[200] items-center justify-center'
+				dotContainerStyles={{
+					marginTop: 16,
+				}}>
 				{/* Card 1 */}
 				<GradientRenderer
 					cssGradients={[
@@ -36,10 +43,10 @@ export const Banner = () => {
 						Start Learning
 					</Button>
 
-					<Image
+					<IconImage
 						source={require('@/assets/illustrations/learning.svg')}
 						contentFit='contain'
-						className='w-52 h-48 absolute right-0 -bottom-12'
+						className='w-60 h-52 absolute -right-2 -bottom-10'
 					/>
 				</GradientRenderer>
 
@@ -110,10 +117,10 @@ export const Banner = () => {
 						View Leaderboard
 					</Link>
 
-					<Image
+					<IconImage
 						source={require('@/assets/illustrations/trophy.svg')}
 						contentFit='contain'
-						className='w-52 h-48 absolute right-0 -bottom-20'
+						className='w-52 h-48 absolute right-0 -bottom-10'
 					/>
 				</GradientRenderer>
 			</Carousel>

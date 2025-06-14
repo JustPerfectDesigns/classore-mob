@@ -1,8 +1,8 @@
 import { CourseActions } from '@/components/course-actions'
+import { CourseChapters } from '@/components/course-chapters'
 import { CourseListFooter } from '@/components/course-list-footer'
 import { CourseVideoPlayer } from '@/components/course-video-player'
 import { ChapterDetails } from '@/components/course/chapter-details'
-import { CourseChapters } from '@/components/courser-chapters'
 import { PageHeader } from '@/components/page-header'
 import { getStoredProgress, useCourse } from '@/hooks/use-course'
 import { capitalize, capitalizeEachWord } from '@/lib/string'
@@ -69,6 +69,7 @@ const SubjectPage = () => {
 		nextModuleId,
 		onNext,
 		previousModule,
+		previousChapter,
 		setCurrentChapterId,
 		setCurrentModuleId,
 	} = useCourse({
@@ -116,6 +117,13 @@ const SubjectPage = () => {
 			if (chapterIndex < currentChapterIndex) return false
 			if (chapterIndex === currentChapterIndex + 1 && canAccessNextChapter) return false
 
+			// check if all previous chapter module ispassed is true
+			const previousChapterModules = safeChapters
+				.slice(0, chapterIndex)
+				.flatMap(chapter => chapter.modules)
+				.every(module => module.is_passed)
+			if (previousChapterModules) return false
+
 			return true
 		},
 		[
@@ -135,72 +143,12 @@ const SubjectPage = () => {
 		}
 		const locked = isChapterLocked(chapterId)
 		if (locked) {
-			toast.error('Chapter is locked. Complete previous chapter to unlock')
+			toast.info('Chapter is locked. Complete previous chapter to unlock')
 			return
 		}
+
 		setCurrentChapterId(chapterId)
 	}
-
-	// // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
-	// const renderItem = React.useCallback(
-	// 	({ item, index }: ListRenderItemInfo<SubjectInfo>) => {
-	// 		const last_child = index === (course?.chapters.length ?? 1) - 1
-	// 		const locked = isChapterLocked(item.id)
-
-	// 		return (
-	// 			<Pressable
-	// 				onPress={() => !locked && onSelectChapter(item.id)}
-	// 				className={`p-4 gap-1.5 active:opacity-60 border-b w-92vw mx-auto bg-white border-b-soft-200 ${
-	// 					index === 0 ? 'rounded-t-lg' : last_child ? 'rounded-b-lg border-b-0' : ''
-	// 				}`}>
-	// 				<View className='flex-row items-center justify-between gap-2'>
-	// 					<Text className='uppercase text-xs text-soft'>Chapter {index + 1}</Text>
-
-	// 					{chapterId === item.id ? (
-	// 						<View className='flex-row rounded-md items-center py-1 px-2 gap-1.5 border border-secondary-300'>
-	// 							<View className='size-1.5 rounded-full bg-secondary-300' />
-	// 							<Text
-	// 								variant='medium'
-	// 								className='text-xs uppercase tracking-wide text-center text-secondary-300'>
-	// 								Ongoing
-	// 							</Text>
-	// 						</View>
-	// 					) : item.is_completed ? (
-	// 						<View className='flex-row rounded-md items-center py-1 px-2 gap-1.5 border border-primary-300'>
-	// 							<View className='size-1.5 rounded-full bg-primary-300' />
-	// 							<Text
-	// 								variant='medium'
-	// 								className='text-xs uppercase tracking-wide text-center text-primary-300'>
-	// 								COMPLETED
-	// 							</Text>
-	// 						</View>
-	// 					) : locked ? (
-	// 						<Image
-	// 							source={require('@/assets/icons/lock-line.svg')}
-	// 							className='size-4'
-	// 						/>
-	// 					) : null}
-	// 				</View>
-
-	// 				<View className='flex-row items-center gap-2'>
-	// 					<Image
-	// 						source={require('@/assets/icons/folder-video-line.svg')}
-	// 						className='size-5'
-	// 						tintColor={chapterId === item.id ? colors.sub : colors.soft}
-	// 					/>
-	// 					<Text
-	// 						variant='medium'
-	// 						className={`text-sm capitalize ${
-	// 							chapterId === item.id ? 'text-sub' : 'text-soft'
-	// 						}`}>
-	// 						{item.name}
-	// 					</Text>
-	// 				</View>
-	// 			</Pressable>
-	// 		)
-	// 	},
-	// 	[course?.chapters.length, chapterId, isChapterLocked]
-	// )
 
 	/**
 	 * This effect sets initial chapter and module state based on the course's `initialChapterId` and `initialModuleId` props.
@@ -245,7 +193,6 @@ const SubjectPage = () => {
 		setCurrentChapterId,
 		setCurrentModuleId,
 	])
-
 
 	useFetchQuizQuery({
 		module_id: currentModule?.id || '',
@@ -355,6 +302,8 @@ const SubjectPage = () => {
 								chapterId={chapterId}
 								isChapterLocked={isChapterLocked}
 								onSelectChapter={onSelectChapter}
+								nextModuleId={nextModuleId}
+								previousChapter={previousChapter}
 							/>
 
 							{course && <CourseListFooter course={course} />}

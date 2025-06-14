@@ -270,6 +270,7 @@ export const useGetSingleExamBundleQuery = ({
 // <-- RENEW PLAN -->
 type RenewPlanResp = {
 	authorization_url: string
+	link: string
 	access_code: string
 	reference: string
 	amount: number

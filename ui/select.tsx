@@ -9,7 +9,7 @@ import {
 	type Path,
 	useController,
 } from 'react-hook-form'
-import { TextInput, type TextInputProps } from 'react-native'
+import { TextInput, type TextInputProps, TouchableWithoutFeedback } from 'react-native'
 import { twMerge } from 'tailwind-merge'
 import { BottomSheetInput } from './bottom-sheet'
 import { ErrorMessage } from './error-message'
@@ -66,54 +66,61 @@ export const Select = <T extends FieldValues>({
 		control,
 	})
 
+	const onPress = () => {
+		if (disabled) return
+		sheetRef.current?.present()
+	}
+
 	const Component = sheetInput ? BottomSheetInput : TextInput
 
 	return (
 		<View className=' w-full gap-1.5'>
 			<Text className='text-base text-soft'>{label}</Text>
 
-			<View className='relative'>
-				<Component
-					onChangeText={onChange}
-					value={value}
-					onPress={() => (disabled ? null : sheetRef.current?.present())}
-					onFocus={() => setFocused(true)}
-					onBlur={() => setFocused(false)}
-					ref={ref}
-					underlineColorAndroid='transparent'
-					className={twMerge(
-						`text-base capitalize font-geist-medium w-full rounded-lg border px-4 py-3.5 ios:leading-snug placeholder:text-neutral-300 ${
-							focused
-								? 'border-primary-300 bg-white'
-								: error
-								? 'bg-error/5 border-error'
-								: 'bg-white border-soft-200'
-						}`,
-						className
-					)}
-					style={{
-						...(IS_IOS && {
-							boxShadow: focused
-								? '0px 0px 0px 2px rgba(32,35,45,0), 0px 0px 0px 2px rgba(111,66,193,0.1), 0px 0px 0px 2px rgba(111,66,193,0.1)'
-								: '',
-						}),
-					}}
-					cursorColor={colors.primary[300]}
-					accessibilityLabelledBy={label}
-					autoCapitalize='none'
-					autoCorrect={false}
-					editable={false}
-					{...props}
-				/>
-
-				<View className='z-50 absolute right-4 h-full justify-center items-center'>
-					<IconImage
-						source={require('@/assets/icons/chevron-down.svg')}
-						tintColor={colors.sub}
-						className='size-3'
+			<TouchableWithoutFeedback onPress={onPress}>
+				<View>
+					<Component
+						onChangeText={onChange}
+						value={value}
+						onPress={onPress}
+						onFocus={() => setFocused(true)}
+						onBlur={() => setFocused(false)}
+						ref={ref}
+						underlineColorAndroid='transparent'
+						className={twMerge(
+							`text-base capitalize font-geist-medium w-full rounded-lg border px-4 py-3.5 ios:leading-snug placeholder:text-neutral-300 ${
+								focused
+									? 'border-primary-300 bg-white'
+									: error
+									? 'bg-error/5 border-error'
+									: 'bg-white border-soft-200'
+							}`,
+							className
+						)}
+						style={{
+							...(IS_IOS && {
+								boxShadow: focused
+									? '0px 0px 0px 2px rgba(32,35,45,0), 0px 0px 0px 2px rgba(111,66,193,0.1), 0px 0px 0px 2px rgba(111,66,193,0.1)'
+									: '',
+							}),
+						}}
+						cursorColor={colors.primary[300]}
+						accessibilityLabelledBy={label}
+						autoCapitalize='none'
+						autoCorrect={false}
+						editable={false}
+						{...props}
 					/>
+
+					<View className='z-50 absolute right-4 h-full justify-center items-center'>
+						<IconImage
+							source={require('@/assets/icons/chevron-down.svg')}
+							tintColor={colors.sub}
+							className='size-3'
+						/>
+					</View>
 				</View>
-			</View>
+			</TouchableWithoutFeedback>
 
 			{error ? <ErrorMessage error={error.message} /> : null}
 

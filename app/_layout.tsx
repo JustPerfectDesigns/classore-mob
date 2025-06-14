@@ -40,6 +40,7 @@ const AppWrapperLayout = () => {
 	const hasHydrated = useHasStoreHydrated()
 	const { checkForUpdate } = useCheckForUpdate()
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	const onLayoutRootView = React.useCallback(async () => {
 		await checkForUpdate()
 
@@ -61,30 +62,29 @@ const AppWrapperLayout = () => {
 						<SystemBars style='dark' />
 						<SafeAreaProvider initialMetrics={initialWindowMetrics}>
 							<AppNavigator />
-
-							<Toaster
-								theme='light'
-								richColors
-								duration={5000}
-								toastOptions={{
-									titleStyle: {
-										fontFamily: 'Geist-Medium',
-										fontSize: 13,
-										lineHeight: 20,
-									},
-									descriptionStyle: {
-										fontFamily: 'Geist-Regular',
-										fontSize: 11.5,
-										lineHeight: 15,
-										opacity: 0.8,
-									},
-								}}
-								gap={10}
-								visibleToasts={1}
-							/>
 						</SafeAreaProvider>
 					</QueryWrapper>
 				</BottomSheetModalProvider>
+				<Toaster
+					theme='light'
+					richColors
+					duration={5000}
+					toastOptions={{
+						titleStyle: {
+							fontFamily: 'Geist-Medium',
+							fontSize: 13,
+							lineHeight: 20,
+						},
+						descriptionStyle: {
+							fontFamily: 'Geist-Regular',
+							fontSize: 11.5,
+							lineHeight: 15,
+							opacity: 0.8,
+						},
+					}}
+					gap={10}
+					visibleToasts={1}
+				/>
 			</KeyboardProvider>
 		</GestureHandlerRootView>
 	)
