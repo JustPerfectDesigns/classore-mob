@@ -4,6 +4,7 @@ import { storage } from '@/utils/storage'
 import * as Haptics from 'expo-haptics'
 import { router } from 'expo-router'
 import ky, { type HTTPError } from 'ky'
+import { toast } from 'sonner-native'
 import { queryClient } from './query-wrapper'
 
 type ApiResponse<T> = {
@@ -61,6 +62,13 @@ const api = ky.create({
 						}
 					}
 					router.replace('/signin')
+					return error
+				}
+
+				if (error.response?.status === 502) {
+					toast.error(
+						'We are having issues processing your request, please try again later!'
+					)
 					return error
 				}
 

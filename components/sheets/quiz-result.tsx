@@ -5,10 +5,7 @@ import { Button } from '@/ui/button'
 import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
-import {
-	type BottomSheetModal,
-	useBottomSheetModal,
-} from '@gorhom/bottom-sheet'
+import type { BottomSheetModal } from '@gorhom/bottom-sheet'
 import { router, useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
 import { Text as RNText } from 'react-native'
@@ -30,11 +27,7 @@ type QuizResultSheetProps = {
 	module_id: string
 }
 
-export const QuizResultSheet = React.forwardRef<
-	BottomSheetModal,
-	QuizResultSheetProps
->((props, ref) => {
-	const { dismiss } = useBottomSheetModal()
+export const QuizResultSheet = React.forwardRef<BottomSheetModal, QuizResultSheetProps>((props, ref) => {
 	const {
 		hasNextChapter,
 		hasNextModule,
@@ -54,13 +47,12 @@ export const QuizResultSheet = React.forwardRef<
 	}
 
 	const attempts_percentage =
-		((result.attempts_limit - result.attempts_left) /
-			(result.attempts_limit ?? 3)) *
-		100
+		((result.attempts_limit - result.attempts_left) / (result.attempts_limit ?? 3)) * 100
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	const goToNextLesson = React.useCallback(() => {
-		dismiss()
+		setIsPreventRemove(false)
+		resetQuiz()
 		if (hasNextModule) {
 			onNext()
 			router.replace({
@@ -86,13 +78,15 @@ export const QuizResultSheet = React.forwardRef<
 	const retakeQuiz = () => {
 		resetQuiz()
 		setTimeout(() => {
-			dismiss()
+			// @ts-expect-error
+			ref.current?.dismiss()
 		}, 500)
 	}
 
 	const onRetakeLesson = () => {
 		setIsPreventRemove(false)
-		dismiss()
+		// @ts-expect-error
+		ref.current?.dismiss()
 		resetQuiz()
 		router.back()
 	}

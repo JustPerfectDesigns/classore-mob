@@ -158,7 +158,7 @@ export const TakeQuizSheet = React.forwardRef<
 				</Button>
 				<Button
 					className='flex-1'
-					// disabled={lesson.quiz_attempts_left <= 0}
+					disabled={lesson.quiz_attempts_left <= 0 || lesson.is_passed}
 					onPress={() => {
 						dismiss()
 						router.navigate({

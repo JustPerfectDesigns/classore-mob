@@ -238,7 +238,7 @@ const SubjectPage = () => {
 					<CourseVideoPlayer
 						source={currentModule?.video_array?.[0]?.derived_url || ''}
 						courseId={String(course_id)}
-						moduleId={moduleList[0].id}
+						moduleId={currentModule?.id ?? moduleList[0].id}
 						moduleProgress={currentModuleProgress}
 						metadata={{
 							title: capitalizeEachWord(course?.subject_id?.name ?? ''),

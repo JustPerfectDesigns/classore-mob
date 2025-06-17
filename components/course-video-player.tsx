@@ -60,6 +60,12 @@ export const CourseVideoPlayer = ({
 			return
 		}
 
+		console.log({
+			courseId,
+			moduleId,
+			isPlaying,
+		})
+
 		intervalRef.current = setInterval(() => {
 			const videoProgress = (progressRef.current / durationRef.current) * 100
 

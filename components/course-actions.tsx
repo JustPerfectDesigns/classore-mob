@@ -46,7 +46,7 @@ export const CourseActions = ({
 			<View className='bg-white px-4 py-6 pb-safe-offset-1 flex-row items-center gap-4 justify-center border-t border-t-soft-200'>
 				<Button
 					onPress={handleOpenTakeQuiz}
-					// disabled={currentModuleProgress < 50}
+					disabled={currentModuleProgress < 50}
 					variant='ghost'
 					className='flex-1'
 					textClassName='font-geist-medium'>

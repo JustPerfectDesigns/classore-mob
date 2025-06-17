@@ -61,6 +61,14 @@ export const queryClient = new QueryClient({
 					// router.replace('/(auth)/signin')
 				}
 
+				if (error.response.status === 502) {
+					toast.error(
+						'We are having issues processing your request, please try again later!'
+					)
+					queryClient.cancelQueries()
+					return
+				}
+
 				if (error.message.includes('timed out')) {
 					toast.error('Error processing your request, please try again!')
 					return
