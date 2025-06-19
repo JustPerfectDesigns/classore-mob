@@ -18,7 +18,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { router, useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
 import { useForm } from 'react-hook-form'
-import { toast } from 'sonner-native'
 import { z } from 'zod'
 
 const SNAP_POINT = ['65%']
@@ -59,7 +58,9 @@ export const AddMoreCoursesSheet = React.forwardRef<BottomSheetModal, unknown>((
 
 	const createStudyPlan = useCreateStudyTimelineMutation()
 	const onSubmit = (values: FormData) => {
-		const subject = data?.find(subject => subject.subject_name === values.subjects)
+		const subject = data?.find(
+			subject => subject.subject_name.toLowerCase() === values.subjects.toLowerCase()
+		)
 		createStudyPlan.mutate(
 			{
 				chosen_bundle: bundle?.id ?? '',
@@ -68,16 +69,16 @@ export const AddMoreCoursesSheet = React.forwardRef<BottomSheetModal, unknown>((
 			},
 			{
 				onSuccess: data => {
-					toast.success('Subject added successfully!', {
-						description:
-							'You will be redirected to the payment page to complete adding subject',
-					})
+					// @ts-expect-error
+					ref.current?.dismiss()
 					router.navigate({
 						pathname: '/dashboard/categories/[bundle]/payment',
 						params: {
-							payment_link: data.data.payment_link.authorization_url,
+							payment_link:
+								data.data.payment_link.authorization_url ??
+								data.data.payment_link.link,
 							exam_bundle: data.data.exam_bundle.name,
-							bundle: '',
+							bundle: bundle?.id ?? '',
 						},
 					})
 				},

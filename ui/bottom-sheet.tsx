@@ -83,11 +83,11 @@ export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
 				onChange={onChange}
 				handleStyle={{ display: 'none' }}
 				{...props}>
-				<BottomSheetView style={[styles.contentContainer, containerStyle]}>
+				<View style={[styles.contentContainer, containerStyle]}>
 					<GradientRenderer
 						className={twMerge('rounded-t-xl p-4', className)}
 						cssGradients={gradients[variant]}>
-						<View className='absolute -top-80 left-0'>
+						<View className='absolute -top-80 left-0 z-0'>
 							<GridBg />
 						</View>
 						<Pressable
@@ -105,7 +105,7 @@ export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
 
 						{children}
 					</GradientRenderer>
-				</BottomSheetView>
+				</View>
 			</BottomSheetModal>
 		)
 	}

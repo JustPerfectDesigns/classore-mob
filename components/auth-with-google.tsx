@@ -15,6 +15,7 @@ type AuthWithGoogleProps = {
 	type: 'login' | 'register'
 }
 
+
 export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 	const googleAuth = useGoogleAuthMutation({ type })
 
@@ -52,19 +53,19 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 						})
 						break
 					case statusCodes.IN_PROGRESS:
+						console.log('Sign in in progress', error)
 						toast.error('Sign in in progress', {
 							description: 'Please try again later',
 						})
 						break
 					default:
-						// console.log('default error', error)
+						console.log('default error', error)
 						toast.error('Something went wrong', {
 							description: 'Please try again later',
 						})
 						break
 				}
 			} else {
-				// console.log('error Zero ', error)
 				toast.error('Something went wrong', {
 					description: 'Please try again later',
 				})

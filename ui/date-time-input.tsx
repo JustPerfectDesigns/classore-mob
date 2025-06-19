@@ -64,7 +64,8 @@ export const DateTimeInput = <T extends FieldValues>({
 
 	const handleConfirm = (date: Date) => {
 		hideDatePicker()
-		onChange(date)
+		const formatted = new Date(date).toISOString()
+		onChange(formatted)
 	}
 
 	const Component = sheetInput ? BottomSheetInput : TextInput

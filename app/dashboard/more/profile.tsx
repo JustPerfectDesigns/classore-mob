@@ -38,7 +38,6 @@ const schema = z.object({
 	description: z.string().min(1, { message: 'Please enter your description' }).or(z.literal('')),
 	birthday: z
 		.string({ message: 'Please enter your birthday' })
-		.transform(d => new Date(d))
 		.transform(d => format(d, 'MM/dd/yyyy')),
 	profile_image: z.string().optional(),
 })

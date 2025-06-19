@@ -71,7 +71,7 @@ export const UpdateBanner = () => {
 				/>
 			</View>
 
-			<Text className='text-blue-25 font-bold'>Update available</Text>
+			<Text className='text-blue-25 font-bold text-white'>Update available</Text>
 
 			<Pressable
 				disabled={isDownloading}
