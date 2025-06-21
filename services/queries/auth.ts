@@ -14,27 +14,27 @@ export type UserProps = ApiNode & {
 		id: string
 		createdOn: string
 		updatedOn: string
-		updatedBy: any
-		deletedOn: any
-		deletedBy: any
+		updatedBy: string
+		deletedOn: string
+		deletedBy: string
 		isDeleted: boolean
 		isBlocked: boolean
 		first_name: string
 		last_name: string
 		email: string
-		phone_number: any
+		phone_number: string
 		password: string
-		description: any
+		description: string
 		access_token: string
 		referral_code: string
-		profile_image: any
+		profile_image: string
 		is_verified: boolean
 		chosen_study_plan: boolean
 		user_type: string
 		wallet_id: string
-		leaderboard_id: any
+		leaderboard_id: string
 		sign_up_channel: string
-		my_wards: Array<any>
+		my_wards: Array<string>
 		parent: string
 		birthday: string
 		classore_points: number
@@ -69,6 +69,13 @@ export type UserProps = ApiNode & {
 			}
 			renewal_amount: number
 		}>
+		wallet: {
+			id: string
+			user_id: string
+			admin_id: string
+			current_balance: number
+			currency: string
+		}
 	}
 }
 

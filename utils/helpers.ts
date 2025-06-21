@@ -1,6 +1,6 @@
 import { format } from 'date-fns/format'
 import { parseISO } from 'date-fns/parseISO'
-import { Linking } from 'react-native'
+import * as Linking from 'expo-linking'
 
 type Options = Parameters<typeof format>[2]
 

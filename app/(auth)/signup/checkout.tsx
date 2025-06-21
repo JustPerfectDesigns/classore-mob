@@ -15,6 +15,7 @@ import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import * as React from 'react'
+import { toast } from 'sonner-native'
 
 type SearchParams = {
 	grand_total: string
@@ -69,6 +70,13 @@ const Checkout = () => {
 							exam_bundle: data.data.exam_bundle.name,
 						},
 					})
+				},
+				onError: error => {
+					const errorMessage = Array.isArray(error.message)
+						? error.message[0]
+						: error.message
+					const message = errorMessage ?? 'Something went wrong!'
+					toast.error(message)
 				},
 			}
 		)

@@ -83,7 +83,9 @@ export const useCourse = ({
 	onProgressUpdate,
 }: UseCourseProps): UseCourseHandler => {
 	const storedProgress = React.useMemo(() => getStoredProgress(courseId), [courseId])
-	const validChapters = Array.isArray(chapters) ? chapters : []
+	const validChapters = React.useMemo(() => {
+		return Array.isArray(chapters) ? chapters : []
+	}, [chapters])
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	const initialChapterId = React.useMemo(() => {

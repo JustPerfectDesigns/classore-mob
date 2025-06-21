@@ -1,3 +1,5 @@
+import { getOrdinal } from '@/lib/number'
+import { useGetProfileQuery } from '@/services/queries/profile'
 import { Button } from '@/ui/button'
 import { Carousel, type CarouselRef } from '@/ui/carousel'
 import { IconImage } from '@/ui/image'
@@ -11,6 +13,7 @@ import { GradientRenderer } from './gradient-renderer'
 
 export const Banner = () => {
 	const ref = React.useRef<CarouselRef | null>(null)
+	const { data } = useGetProfileQuery()
 
 	return (
 		<>
@@ -106,7 +109,7 @@ export const Banner = () => {
 					<View className='flex-row items-center gap-2'>
 						<Text className='text-sm text-sub'>Position:</Text>
 						<Text variant='bold' className='text-sm'>
-							34th
+							{getOrdinal(data?.ranking ?? 0)}
 						</Text>
 					</View>
 

@@ -11,7 +11,7 @@ import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { router } from 'expo-router'
+import { router, useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
 import { useForm } from 'react-hook-form'
 import { Pressable } from 'react-native'
@@ -19,14 +19,8 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { z } from 'zod'
 
 const schema = z.object({
-	first_name: z
-		.string()
-		.min(1, { message: 'Please enter your first name' })
-		.trim(),
-	last_name: z
-		.string()
-		.min(1, { message: 'Please enter your last name' })
-		.trim(),
+	first_name: z.string().min(1, { message: 'Please enter your first name' }).trim(),
+	last_name: z.string().min(1, { message: 'Please enter your last name' }).trim(),
 	email: z
 		.string()
 		.min(1, { message: 'Please enter your email address' })
@@ -63,6 +57,7 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>
 
 const SignUp = () => {
+	const { referral } = useLocalSearchParams<{ referral: string }>()
 	const { control, handleSubmit } = useForm<FormData>({
 		resolver: zodResolver(schema),
 		defaultValues: {
@@ -70,7 +65,7 @@ const SignUp = () => {
 			last_name: '',
 			email: '',
 			password: '',
-			referral: '',
+			referral: referral ?? '',
 			accept_terms: undefined,
 		},
 	})
@@ -86,8 +81,6 @@ const SignUp = () => {
 			referral: rest.referral ?? '',
 		})
 	}
-
-
 
 	return (
 		<KeyboardAwareScrollView

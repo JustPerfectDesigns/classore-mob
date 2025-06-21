@@ -5,6 +5,7 @@ import { ErrorScreen } from '@/components/error-screen'
 import { EMPTY_ARRAY } from '@/constants/config'
 import type { UserProps } from '@/services/queries/auth'
 import { useGetProfileQuery } from '@/services/queries/profile'
+import { colors } from '@/theme/colors'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Spinner } from '@/ui/spinner'
@@ -12,19 +13,30 @@ import { Text } from '@/ui/typography'
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 import { useRouter } from 'expo-router'
 import * as React from 'react'
+import { RefreshControl } from 'react-native'
 
 type RenderTimeline = ListRenderItemInfo<UserProps['user_details']['time_line'][number]>
 
 const MyCourses = () => {
-	const { data: profile, isPending, isError, error } = useGetProfileQuery()
+	const { data: profile, isPending, isError, refetch } = useGetProfileQuery()
 	const bottomHeight = useBottomTabBarHeight()
 	const router = useRouter()
+	const [refreshing, setRefreshing] = React.useState(false)
 
 	const renderItem = React.useCallback(
 		({ item }: RenderTimeline) => <Courses bundle={item} />,
 		[]
 	)
 
+	const onRefresh = React.useCallback(() => {
+		setRefreshing(true)
+
+		refetch()
+
+		setTimeout(() => {
+			setRefreshing(false)
+		}, 2000)
+	}, [refetch])
 	if (isPending) {
 		return (
 			<View className='bg-weak flex-1 py-safe justify-center items-center'>
@@ -38,7 +50,7 @@ const MyCourses = () => {
 	}
 
 	return (
-		<View className='flex-1 ios:pb-10 bg-weak'>
+		<View className='flex-1 android:pt-10 ios:pb-10 bg-weak'>
 			<List
 				data={profile?.time_line ?? EMPTY_ARRAY}
 				keyExtractor={(item, index) => String(index)}
@@ -46,6 +58,14 @@ const MyCourses = () => {
 				contentContainerStyle={{
 					paddingBottom: bottomHeight + 10,
 				}}
+				refreshControl={
+					<RefreshControl
+						refreshing={refreshing}
+						onRefresh={onRefresh}
+						tintColor={colors.primary[300]}
+						progressBackgroundColor='white'
+					/>
+				}
 				ListHeaderComponentClassName='pt-safe'
 				ListHeaderComponent={
 					<>

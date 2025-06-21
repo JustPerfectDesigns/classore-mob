@@ -17,7 +17,7 @@ export const BackBtn = () => {
 	return (
 		<Pressable
 			onPress={goBack}
-			className='flex-row items-center self-start gap-3 py-2 px-3 bg-weak border border-soft-200 rounded-lg'>
+			className='flex-row items-center self-start gap-3 py-2 px-3 active:bg-soft-200 bg-weak border border-soft-200 rounded-lg'>
 			<IconImage source={require('@/assets/icons/chevron-left.svg')} className='size-3' />
 			<Text className='text-surface'>Back</Text>
 		</Pressable>

@@ -43,7 +43,7 @@ export const RegSuccessSheet = React.forwardRef<
 	}
 
 	return (
-		<BottomSheet snapPoints={SNAP_POINT} ref={ref} className='gap-2'>
+		<BottomSheet backdropPress={onNavigate} snapPoints={SNAP_POINT} ref={ref} className='gap-2'>
 			<Image
 				source={require('@/assets/images/success-badge.png')}
 				style={{ width: 64, height: 64 }}

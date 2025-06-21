@@ -11,11 +11,11 @@ export type ReferralResp = PaginatedResponse<{
 	referral_id: string
 	referral_referrer_id: string
 	referral_referee_id: string
-	referral_type: any
+	referral_type: string
 	referral_referee_type: string
 	referral_verified: boolean
 	referral_redeemed: boolean
-	referral_referral_code: any
+	referral_referral_code: string
 	referral_points: number
 	user_first_name: string
 	user_last_name: string
@@ -23,9 +23,7 @@ export type ReferralResp = PaginatedResponse<{
 	user_profile_image: string
 }>
 const getReferrals = async () => {
-	return await api
-		.get(endpoints.referrals.get_referrals)
-		.json<ApiResponse<ReferralResp>>()
+	return await api.get(endpoints.referrals.get_referrals).json<ApiResponse<ReferralResp>>()
 }
 
 export const useGetReferralsInfiniteQuery = () => {
@@ -38,12 +36,12 @@ export const useGetReferralsInfiniteQuery = () => {
 // <-- GET MY WITHDRAWALS -->
 export type WithdrawalResp = PaginatedResponse<{
 	withdrawal_id: string
-	withdrawal_copied_from: any
+	withdrawal_copied_from: string
 	withdrawal_createdOn: string
 	withdrawal_updatedOn: string
 	withdrawal_amount: number
 	withdrawal_account_name: string
-	withdrawal_account_nullable: any
+	withdrawal_account_nullable: string
 	withdrawal_account_number: string
 	withdrawal_user_id: string
 	withdrawal_bank_detail_id: string
@@ -73,15 +71,23 @@ export const useGetWithdrawalsInfiniteQuery = (params: WithdrawalParams) => {
 }
 
 // <-- GET REFERRAL POINTS -->
-type PointsResp = {
+export type PointsResp = {
 	total_converted_points: number
 	total_available_points: number
+	data: Array<{
+		classore_point_id: string
+		classore_point_user_id: string
+		classore_point_purpose: string
+		classore_point_verified: boolean
+		classore_point_redeemed: boolean
+		classore_point_conversion_factor: string
+		classore_point_points: number
+		classore_point_currency_value: number
+	}>
 }
 
 const getPoints = async () => {
-	return await api
-		.get(endpoints.referrals.get_points)
-		.json<ApiResponse<PointsResp>>()
+	return await api.get(endpoints.referrals.get_points).json<ApiResponse<PointsResp>>()
 }
 
 export const useGetReferralPointsQuery = () => {
@@ -132,12 +138,8 @@ export const useGetBanksQuery = () => {
 export type AccountDetailsResp = {
 	bank_details: Array<{
 		bank_detail_id: string
-		bank_detail_copied_from: any
 		bank_detail_createdOn: string
 		bank_detail_updatedOn: string
-		bank_detail_updatedBy: any
-		bank_detail_deletedOn: any
-		bank_detail_deletedBy: any
 		bank_detail_isDeleted: boolean
 		bank_detail_isBlocked: boolean
 		bank_detail_account_number: string
@@ -148,16 +150,12 @@ export type AccountDetailsResp = {
 	}>
 	wallet: {
 		id: string
-		copied_from: any
 		createdOn: string
 		updatedOn: string
-		updatedBy: any
-		deletedOn: any
-		deletedBy: any
 		isDeleted: boolean
 		isBlocked: boolean
 		user_id: string
-		admin_id: any
+		admin_id: string
 		current_balance: number
 		currency: string
 	}
@@ -235,5 +233,39 @@ export const useVerifyBankDetailsMutation = () => {
 	})
 }
 
-// <-- REDEM POINTS -->
-type RedeemPointsParams = {}
+// <-- Redeem Points -->
+type RedeemPointsResponse = {
+	total: number
+	total_points: number
+}
+const redeemPoints = async () => {
+	return await api
+		.put(endpoints.referrals.redeem_points)
+		.json<ApiResponse<RedeemPointsResponse>>()
+}
+export const useRedeemPointsMutation = () => {
+	return useMutation({
+		mutationFn: redeemPoints,
+		mutationKey: [endpoints.referrals.redeem_points],
+		onSuccess: () => {},
+	})
+}
+
+// <-- Make Withdrawal -->
+type MakeWithdrawalPayload = {
+	amount: number
+}
+const makeWithdrawal = async (payload: MakeWithdrawalPayload) => {
+	return await api
+		.post(endpoints.referrals.make_withdrawals, {
+			json: payload,
+		})
+		.json<ApiResponse<unknown>>()
+}
+export const useMakeWithdrawalMutation = () => {
+	return useMutation({
+		mutationFn: makeWithdrawal,
+		mutationKey: [endpoints.referrals.make_withdrawals],
+		onSuccess: () => {},
+	})
+}

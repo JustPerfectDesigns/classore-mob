@@ -8,6 +8,7 @@ import {
 	useMutation,
 	useQuery,
 } from '@tanstack/react-query'
+import ky from 'ky'
 import { type ApiResponse, api } from '../api'
 import { endpoints } from '../endpoints'
 import type { ApiParams } from '../types'
@@ -123,9 +124,7 @@ const getSubjects = async (id: string) => {
 		})
 		.json<ApiResponse<SubjectsResp>>()
 }
-export const useGetBundleSubjectsQuery = ({
-	bundle_id,
-}: { bundle_id: string }) => {
+export const useGetBundleSubjectsQuery = ({ bundle_id }: { bundle_id: string }) => {
 	return useQuery({
 		queryKey: [endpoints.school.get_subjects, { bundle_id }],
 		queryFn: bundle_id ? () => getSubjects(bundle_id) : skipToken,
@@ -154,24 +153,24 @@ type SubjectResp = {
 		id: string
 		name: string
 		sequence: number
-		images: Array<any>
-		videos: Array<any>
+		images: Array<string>
+		videos: Array<string>
 		content: string
 		modules: Array<{
 			id: string
-			copied_from: any
+			copied_from: string
 			createdOn: string
 			updatedOn: string
-			updatedBy: any
-			deletedOn: any
-			deletedBy: any
+			updatedBy: string
+			deletedOn: string
+			deletedBy: string
 			isDeleted: boolean
 			isBlocked: boolean
 			chapter: string
 			title: string
 			sequence: number
-			images: Array<any>
-			videos: Array<any>
+			images: Array<string>
+			videos: Array<string>
 			video_array: Array<{
 				duration: number
 				secure_url: string
@@ -179,7 +178,7 @@ type SubjectResp = {
 			}>
 			content: string
 			tutor: string
-			attachments: Array<any>
+			attachments: Array<string>
 			is_published: string
 		}>
 	}>
@@ -206,7 +205,7 @@ type StudyTimelinePayload = {
 	subjects: Array<string>
 }
 type StudyTimelineResp = {
-	end_date: any
+	end_date: string
 	createdOn: string
 	exam_bundle: {
 		id: string
@@ -229,10 +228,9 @@ type StudyTimelineResp = {
 	}
 }
 const createStudyTimeline = async (payload: StudyTimelinePayload) => {
-	const access_token =
-		useAuthStore.getState().temp_token ?? useGlobalStore.getState().token
+	const access_token = useAuthStore.getState().temp_token ?? useGlobalStore.getState().token
 
-	return await api
+	return await ky
 		.post(endpoints.school.create_study_timeline, {
 			json: payload,
 			headers: {
@@ -246,6 +244,25 @@ export const useCreateStudyTimelineMutation = () => {
 		mutationKey: [endpoints.school.create_study_timeline],
 		mutationFn: createStudyTimeline,
 		onSuccess: () => {},
+	})
+}
+
+// <-- UPDATE STUDY TIMELINE -->
+type UpdateStudyTimelinePayload = {
+	study_timeline_id: string
+	subjects: Array<string>
+}
+const updateStudyTimeline = async (payload: UpdateStudyTimelinePayload) => {
+	return await api
+		.put(endpoints.school.update_study_timeline, {
+			json: payload,
+		})
+		.json<ApiResponse<null>>()
+}
+export const useUpdateStudyTimelineMutation = () => {
+	return useMutation({
+		mutationKey: [endpoints.school.update_study_timeline],
+		mutationFn: updateStudyTimeline,
 	})
 }
 

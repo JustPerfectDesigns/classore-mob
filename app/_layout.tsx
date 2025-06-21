@@ -6,6 +6,7 @@ import { QueryWrapper } from '@/services/query-wrapper'
 import { useHasStoreHydrated } from '@/store/global'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import { GoogleSignin } from '@react-native-google-signin/google-signin'
+import * as Linking from 'expo-linking'
 import * as SplashScreen from 'expo-splash-screen'
 import * as React from 'react'
 import { SystemBars } from 'react-native-edge-to-edge'
@@ -39,6 +40,8 @@ export const unstable_settings = {
 const AppWrapperLayout = () => {
 	const hasHydrated = useHasStoreHydrated()
 	const { checkForUpdate } = useCheckForUpdate()
+	const url = Linking.useURL()
+	console.log(url)
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	const onLayoutRootView = React.useCallback(async () => {

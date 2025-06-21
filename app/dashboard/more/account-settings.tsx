@@ -38,7 +38,7 @@ const AccountSettings = () => {
 						/>
 					</Pressable>
 
-					<Pressable
+					{/* <Pressable
 						onPress={() => router.push('/dashboard/more/notification-settings')}
 						className='flex-row active:bg-gray-50 rounded-lg items-center px-2.5 py-3 justify-between gap-3'>
 						<IconImage
@@ -54,7 +54,7 @@ const AccountSettings = () => {
 							source={require('@/assets/icons/chevron-right.svg')}
 							className='size-3'
 						/>
-					</Pressable>
+					</Pressable> */}
 
 					<Pressable
 						onPress={() => router.push('/dashboard/more/change-password')}

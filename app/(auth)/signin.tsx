@@ -65,7 +65,7 @@ const SignIn = () => {
 				className='flex-1 bg-white'
 				showsVerticalScrollIndicator={false}>
 				<Container className='gap-5'>
-					<BackBtn />
+					{router.canGoBack() ? <BackBtn /> : null}
 
 					<Image
 						source={require('@/assets/images/login-badge.png')}

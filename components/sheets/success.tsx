@@ -8,23 +8,21 @@ import { Image } from 'expo-image'
 import { useRouter } from 'expo-router'
 import * as React from 'react'
 
-type RegSuccessSheetProps = {
+type SuccessSheetProps = {
 	exam_bundle: string
 }
 
-export const SuccessSheet = React.forwardRef<
-	BottomSheetModal,
-	RegSuccessSheetProps
->((props, ref) => {
+export const SuccessSheet = React.forwardRef<BottomSheetModal, SuccessSheetProps>((props, ref) => {
 	const router = useRouter()
 
 	const onPress = () => {
 		router.navigate('/dashboard/(tabs)/my-courses')
-		// @ts-expect-error
-		ref?.current?.close()
-	}
+			// @ts-expect-error
+			ref?.current?.close()
+		}
+
 	return (
-		<BottomSheet snapPoints={SNAP_POINT} ref={ref} className='gap-2'>
+		<BottomSheet backdropPress={onPress} snapPoints={SNAP_POINT} ref={ref} className='gap-2'>
 			<Image
 				source={require('@/assets/images/success-badge.png')}
 				style={{ width: 64, height: 64 }}

@@ -68,18 +68,12 @@ export const SummaryTab = ({
 					}`}>
 					<View
 						className={`size-8 rounded-md items-center justify-center ${
-							item.is_completed || currentModuleId === item.id
-								? 'bg-primary-50'
-								: 'bg-weak'
+							item.is_completed ? 'bg-primary-50' : 'bg-weak'
 						}`}>
 						<IconImage
 							source={require('@/assets/icons/play-circle.svg')}
 							className='size-4'
-							tintColor={
-								item.is_completed || currentModuleId === item.id
-									? '#6F42C1'
-									: '#868C98'
-							}
+							tintColor={item.is_completed ? '#6F42C1' : '#868C98'}
 						/>
 					</View>
 

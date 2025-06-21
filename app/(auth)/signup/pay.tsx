@@ -4,6 +4,7 @@ import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import type { BottomSheetModal } from '@gorhom/bottom-sheet'
+import { useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -15,16 +16,15 @@ type CheckoutProps = {
 }
 
 const Pay = () => {
+	const queryClient = useQueryClient()
 	const { exam_bundle, payment_link } = useLocalSearchParams<CheckoutProps>()
 	const sheetRef = React.useRef<BottomSheetModal>(null)
 
 	const handleWebViewNavigationStateChange = (state: WebViewNavigation) => {
-		if (
-			state.url.startsWith('https://classore.com/') &&
-			state.url.includes('trxref')
-		) {
+		if (state.url.startsWith('https://classore.com/') && state.url.includes('trxref')) {
 			// hopefully shows that the payment was successful. redirect to success page
 			sheetRef.current?.present()
+			queryClient.invalidateQueries()
 			return
 		}
 	}

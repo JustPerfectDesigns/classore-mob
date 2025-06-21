@@ -21,6 +21,7 @@ export const endpoints = {
 		get_single_subject: 'school/subject/view-one',
 		get_classes: 'school/subject/fetch-classes',
 		create_study_timeline: 'school/exams/create-study-timeline',
+		update_study_timeline: 'school/exams/update-study-timeline',
 		renew_plan: 'student/my-plans/renew',
 	},
 	student: {
@@ -48,6 +49,8 @@ export const endpoints = {
 		get_account_details: 'transaction/view-my-bank-details',
 		add_bank_details: 'transaction/add-bank-details',
 		verify_bank_details: 'transaction/verify-bank-details',
+		redeem_points: 'transaction/redeem-points',
+		make_withdrawals: 'transaction/make-withdrawal-request',
 	},
 	others: {
 		delete_entity: 'auth/delete-entity',

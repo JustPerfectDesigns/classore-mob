@@ -37,10 +37,12 @@ export const queryClient = new QueryClient({
 		mutations: {
 			// biome-ignore lint/suspicious/noExplicitAny: <explanation>
 			onSuccess: (data: any) => {
+				queryClient.invalidateQueries()
 				toast.success(data?.message)
 			},
 			onError: error => {
 				if (error instanceof TimeoutError) {
+					console.log('TimeoutError', error)
 					toast.error('Connection timeout, please try again!')
 					return
 				}
@@ -73,9 +75,10 @@ export const queryClient = new QueryClient({
 					toast.error('Error processing your request, please try again!')
 					return
 				}
-				console.log('error', error)
 
-				toast.error(error.message || 'Something went wrong')
+				const errorMessage = Array.isArray(error.message) ? error.message[0] : error.message
+				const message = errorMessage || 'Something went wrong!'
+				toast.error(message)
 			},
 		},
 	},

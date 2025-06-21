@@ -87,7 +87,7 @@ const PointsAndReferral = () => {
 							</View>
 
 							<Pressable
-								// onPress={() => router.push('/dashboard/more/withdrawal')}
+								onPress={() => router.push('/dashboard/more/withdrawal')}
 								className='flex-row items-center px-4 py-3 gap-2 justify-center rounded-lg bg-[rgba(255,255,255,0.15)]'>
 								<Text variant='semibold' className='text-white'>
 									Withdraw Funds

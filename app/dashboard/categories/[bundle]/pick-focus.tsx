@@ -78,7 +78,7 @@ const PickFocus = () => {
 			},
 			{
 				onSuccess: data => {
-					router.navigate({
+					router.replace({
 						pathname: '/dashboard/categories/[bundle]/payment',
 						params: {
 							payment_link:

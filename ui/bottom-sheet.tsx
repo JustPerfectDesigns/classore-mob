@@ -23,6 +23,7 @@ interface BottomSheetProps extends React.ComponentProps<typeof BottomSheetModal>
 	children: React.ReactNode
 	className?: string
 	variant?: Variants
+	backdropPress?: (() => void) | undefined
 }
 
 const gradients: Record<Variants, string[]> = {
@@ -49,7 +50,18 @@ cssInterop(BottomSheetView, {
 })
 
 export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
-	({ children, title, className, variant = 'primary', containerStyle, ...props }, ref) => {
+	(
+		{
+			children,
+			title,
+			className,
+			variant = 'primary',
+			containerStyle,
+			backdropPress,
+			...props
+		},
+		ref
+	) => {
 		const setIsModalOpen = useSetIsModalOpen()
 		const { dismiss } = useBottomSheetModal()
 
@@ -68,9 +80,10 @@ export const BottomSheet = React.forwardRef<BottomSheetModal, BottomSheetProps>(
 					appearsOnIndex={0}
 					disappearsOnIndex={-1}
 					opacity={0.7}
+					{...(backdropPress ? { onPress: backdropPress } : {})}
 				/>
 			),
-			[]
+			[backdropPress]
 		)
 
 		return (
