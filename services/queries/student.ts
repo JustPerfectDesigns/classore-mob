@@ -56,8 +56,7 @@ export const useGetMyCoursesQuery = (params: MyCoursesParams) => {
 		queryKey: [endpoints.student.get_my_courses, { params }],
 		queryFn: () => getCourses(params),
 		select: data => data.data.data,
-		staleTime: 1000 * 60 * 2, // 2 minutes
-		gcTime: 1000 * 60 * 2,
+		staleTime: 100,
 	})
 }
 

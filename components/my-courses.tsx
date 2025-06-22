@@ -1,9 +1,11 @@
 import { PLACEHOLDER_DATA } from '@/constants/config'
+import { endpoints } from '@/services/endpoints'
 import { useGetMyCoursesQuery } from '@/services/queries/student'
 import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Text } from '@/ui/typography'
+import { useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import React from 'react'
 import { Pressable } from 'react-native'
@@ -15,7 +17,8 @@ import { MyCoursesSkeleton } from './skeletons/my-courses-skeleton'
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 export const MyCourses = () => {
 	const router = useRouter()
-	const { data, isPending } = useGetMyCoursesQuery({
+	const queryClient = useQueryClient()
+	const { data, isPending, isSuccess } = useGetMyCoursesQuery({
 		status: 'ONGOING',
 	})
 	const courses = data?.slice(0, 5) || []
@@ -80,6 +83,19 @@ export const MyCourses = () => {
 	)
 
 	const renderSkeleton = React.useCallback(() => <MyCoursesSkeleton />, [])
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+	React.useEffect(() => {
+		const timerId = setTimeout(() => {
+			if (isSuccess) {
+				queryClient.invalidateQueries({
+					queryKey: [endpoints.student.get_my_courses],
+				})
+			}
+		}, 2000)
+
+		return () => clearTimeout(timerId)
+	}, [isSuccess])
 
 	return (
 		<View className='gap-4'>

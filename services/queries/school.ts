@@ -2,13 +2,7 @@ import { useInfiniteQuery } from '@/hooks/use-infinite-query'
 import { useAuthStore } from '@/store/auth'
 import { useGlobalStore } from '@/store/global'
 import type { PaginatedResponse } from '@/types'
-import {
-	queryOptions,
-	skipToken,
-	useMutation,
-	useQuery,
-} from '@tanstack/react-query'
-import ky from 'ky'
+import { queryOptions, skipToken, useMutation, useQuery } from '@tanstack/react-query'
 import { type ApiResponse, api } from '../api'
 import { endpoints } from '../endpoints'
 import type { ApiParams } from '../types'
@@ -230,7 +224,7 @@ type StudyTimelineResp = {
 const createStudyTimeline = async (payload: StudyTimelinePayload) => {
 	const access_token = useAuthStore.getState().temp_token ?? useGlobalStore.getState().token
 
-	return await ky
+	return await api
 		.post(endpoints.school.create_study_timeline, {
 			json: payload,
 			headers: {

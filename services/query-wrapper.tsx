@@ -41,6 +41,8 @@ export const queryClient = new QueryClient({
 				toast.success(data?.message)
 			},
 			onError: error => {
+				toast.error(error.message || 'Something went wrong')
+
 				if (error instanceof TimeoutError) {
 					toast.error('Connection timeout, please try again!')
 					return

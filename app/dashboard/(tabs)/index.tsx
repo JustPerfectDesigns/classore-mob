@@ -22,28 +22,13 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 const Dashboard = () => {
 	const router = useRouter()
-	// const queryClient = useQueryClient()
 	const sheetRef = React.useRef<BottomSheetModal>(null)
-	const [refreshing, setRefreshing] = React.useState(false)
 
 	// Both are fetched simultaneously
 	usePrefetchQuery(getExamQueryOptions)
 	const { data: profile, isPending } = useGetProfileQuery()
 
 	const complete_reg = storage.getString({ key: 'complete_reg' })
-
-	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
-	// const onRefresh = React.useCallback(async () => {
-	// 	setRefreshing(true)
-
-	// 	await queryClient.refetchQueries({
-	// 		stale: true,
-	// 	})
-
-	// 	setTimeout(() => {
-	// 		setRefreshing(false)
-	// 	}, 2000)
-	// }, [])
 
 	React.useEffect(() => {
 		if (complete_reg === 'ONE' || complete_reg === 'TWO') {
@@ -56,9 +41,6 @@ const Dashboard = () => {
 		<>
 			<ScrollView
 				showsVerticalScrollIndicator={false}
-				// refreshControl={
-				// 	<Refresher refreshing={refreshing} onRefresh={onRefresh} />
-				// }
 				className='flex-1 bg-weak'
 				keyboardDismissMode='on-drag'
 				keyboardShouldPersistTaps='always'>
@@ -86,14 +68,14 @@ const Dashboard = () => {
 								/>
 							</Pressable>
 
-							<Pressable
+							{/* <Pressable
 								accessibilityLabel='Messages'
 								className='size-10 rounded-full bg-white items-center justify-center'>
 								<IconImage
 									source={require('@/assets/icons/message-line.svg')}
 									className='size-6'
 								/>
-							</Pressable>
+							</Pressable> */}
 							<Pressable
 								onPress={() => router.push('/dashboard/(home)/notifications')}
 								accessibilityLabel='Notifications'

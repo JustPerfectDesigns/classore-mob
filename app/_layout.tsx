@@ -8,6 +8,7 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import { GoogleSignin } from '@react-native-google-signin/google-signin'
 import * as SplashScreen from 'expo-splash-screen'
 import * as React from 'react'
+import { LogBox } from 'react-native'
 import { SystemBars } from 'react-native-edge-to-edge'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { KeyboardProvider } from 'react-native-keyboard-controller'
@@ -31,6 +32,10 @@ if (__DEV__) {
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	require('../devtool/reactroton-config')
 }
+
+LogBox.ignoreLogs([
+	"[react-native-gesture-handler] Seems like you're using an old API with gesture components, check out new Gestures system!",
+])
 
 export const unstable_settings = {
 	initialRouteName: 'index',

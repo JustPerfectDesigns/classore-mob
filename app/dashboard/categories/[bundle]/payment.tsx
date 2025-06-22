@@ -2,8 +2,6 @@ import { BackBtn } from '@/components/back-btn'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
-import type { BottomSheetModal } from '@gorhom/bottom-sheet'
-import { useQueryClient } from '@tanstack/react-query'
 import { router, useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -15,9 +13,7 @@ type CheckoutProps = {
 }
 
 const Payment = () => {
-	const queryClient = useQueryClient()
 	const { exam_bundle, payment_link } = useLocalSearchParams<CheckoutProps>()
-	const sheetRef = React.useRef<BottomSheetModal>(null)
 
 	const handleWebViewNavigationStateChange = (state: WebViewNavigation) => {
 		if (state.url.startsWith('https://classore.com/') && state.url.includes('trxref')) {
