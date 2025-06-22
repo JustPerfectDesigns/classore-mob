@@ -14,7 +14,7 @@ import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import type { BottomSheetModal } from '@gorhom/bottom-sheet'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useLocalSearchParams } from 'expo-router'
+import { router, useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { Pressable } from 'react-native'
@@ -71,6 +71,13 @@ export const AddMoreCoursesSheet = React.forwardRef<BottomSheetModal, unknown>((
 			}))
 	}, [bundle, profile])
 
+	const numberOfPrevEnrolled = React.useMemo(() => {
+		if (!bundle || !profile) return 0
+		const timeline = profile?.time_line.find(timeline => timeline.chosen_bundle === bundle?.id)
+		if (!timeline) return 0
+		return timeline.subjects.length
+	}, [bundle, profile])
+
 	const updateStudyTimeline = useUpdateStudyTimelineMutation()
 	const onSubmit = (values: FormData) => {
 		const timelineId = profile?.time_line.find(
@@ -85,18 +92,18 @@ export const AddMoreCoursesSheet = React.forwardRef<BottomSheetModal, unknown>((
 			},
 			{
 				onSuccess: data => {
-					console.log(data)
-					// ref.current?.dismiss()
-					// router.navigate({
-					// 	pathname: '/dashboard/categories/[bundle]/payment',
-					// 	params: {
-					// 		payment_link:
-					// 			data.data.payment_link.authorization_url ??
-					// 			data.data.payment_link.link,
-					// 		exam_bundle: data.data.exam_bundle.name,
-					// 		bundle: bundle?.id ?? '',
-					// 	},
-					// })
+					// @ts-expect-error
+					ref.current?.dismiss()
+					router.navigate({
+						pathname: '/dashboard/categories/[bundle]/payment',
+						params: {
+							payment_link:
+								data.data.payment_link.authorization_url ??
+								data.data.payment_link.link,
+							exam_bundle: bundle?.name,
+							bundle: bundle?.id ?? '',
+						},
+					})
 				},
 			}
 		)
@@ -134,7 +141,8 @@ export const AddMoreCoursesSheet = React.forwardRef<BottomSheetModal, unknown>((
 							<View className='flex-row items-center justify-between gap-1'>
 								<Text className='text-sm text-soft'>Select Subjects </Text>
 								<Text className='text-sm text-soft'>
-									{value?.length}/{bundle?.enrolled}
+									{/* @ts-ignore */}
+									{value?.length}/{bundle?.max_subjects - numberOfPrevEnrolled}
 								</Text>
 							</View>
 

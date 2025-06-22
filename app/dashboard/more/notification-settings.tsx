@@ -1,4 +1,5 @@
 import { PageHeader } from '@/components/page-header'
+import { AnimatedSwitch } from '@/ui/animated-switch'
 import { Button } from '@/ui/button'
 import { View } from '@/ui/lean-view'
 import { Switch } from '@/ui/switch'
@@ -11,6 +12,8 @@ const timeline = ['daily', 'weekly', 'monthly']
 const NotificationSettings = () => {
 	const [value, setValue] = React.useState('')
 	const { control, handleSubmit } = useForm()
+
+	const [selected, setSelected] = React.useState(false)
 
 	return (
 		<View className='flex-1 bg-weak'>
@@ -41,7 +44,12 @@ const NotificationSettings = () => {
 								Push Notifications
 							</Text>
 
-							<Switch control={control} name='push_notifications' />
+							<AnimatedSwitch
+								value={selected}
+								onValueChange={setSelected}
+								size='small'
+								activeColor='#FF6B6B'
+							/>
 						</View>
 
 						<Text className='text-soft w-5/6 text-sm'>
@@ -60,9 +68,17 @@ const NotificationSettings = () => {
 											key={item}
 											className='flex-row items-center gap-2'>
 											<View
-												className={`size-5 rounded-full border-[1.5px] items-center justify-center ${value === item ? 'border-primary-300' : 'border-soft'}`}>
+												className={`size-5 rounded-full border-[1.5px] items-center justify-center ${
+													value === item
+														? 'border-primary-300'
+														: 'border-soft'
+												}`}>
 												<View
-													className={`size-2.5 rounded-full ${value === item ? 'bg-primary-300' : 'bg-transparent'}`}
+													className={`size-2.5 rounded-full ${
+														value === item
+															? 'bg-primary-300'
+															: 'bg-transparent'
+													}`}
 												/>
 											</View>
 											<Text

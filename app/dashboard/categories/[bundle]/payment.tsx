@@ -21,7 +21,6 @@ const Payment = () => {
 
 	const handleWebViewNavigationStateChange = (state: WebViewNavigation) => {
 		if (state.url.startsWith('https://classore.com/') && state.url.includes('trxref')) {
-			// hopefully shows that the payment was successful. redirect to success page
 			router.replace({
 				pathname: '/dashboard/categories/[bundle]/payment-success',
 				params: {

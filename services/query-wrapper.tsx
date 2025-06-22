@@ -42,7 +42,6 @@ export const queryClient = new QueryClient({
 			},
 			onError: error => {
 				if (error instanceof TimeoutError) {
-					console.log('TimeoutError', error)
 					toast.error('Connection timeout, please try again!')
 					return
 				}
@@ -63,6 +62,11 @@ export const queryClient = new QueryClient({
 					// router.replace('/(auth)/signin')
 				}
 
+				if (error.message.includes('timed out')) {
+					toast.error('Error processing your request, please try again!')
+					return
+				}
+
 				if (error.response.status === 502) {
 					toast.error(
 						'We are having issues processing your request, please try again later!'
@@ -70,15 +74,9 @@ export const queryClient = new QueryClient({
 					queryClient.cancelQueries()
 					return
 				}
+				// console.log('error', error)
 
-				if (error.message.includes('timed out')) {
-					toast.error('Error processing your request, please try again!')
-					return
-				}
-
-				const errorMessage = Array.isArray(error.message) ? error.message[0] : error.message
-				const message = errorMessage || 'Something went wrong!'
-				toast.error(message)
+				toast.error(error.message || 'Something went wrong')
 			},
 		},
 	},

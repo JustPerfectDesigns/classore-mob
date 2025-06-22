@@ -25,7 +25,13 @@ const schema = z.object({
 		.min(1, { message: 'Please enter your email address' })
 		.email({ message: 'Please enter a valid email' })
 		.trim(),
-	password: z.string().min(1, { message: 'Please enter your password' }).trim(),
+	password: z
+		.string()
+		.min(1, { message: 'Please enter your password' })
+		.min(8, {
+			message: 'Password cannot be less than 8 characters',
+		})
+		.trim(),
 	remember_me: z.boolean().optional(),
 })
 

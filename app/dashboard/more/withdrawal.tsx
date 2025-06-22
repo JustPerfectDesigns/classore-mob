@@ -127,7 +127,6 @@ const WithdrawalTab = ({ amount }: WithdrawalTabProps) => {
 			router.navigate('/dashboard/more/bank-details')
 			return
 		}
-		console.log(data)
 	}
 
 	return (

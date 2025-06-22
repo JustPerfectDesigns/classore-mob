@@ -251,13 +251,23 @@ export const useCreateStudyTimelineMutation = () => {
 type UpdateStudyTimelinePayload = {
 	study_timeline_id: string
 	subjects: Array<string>
+	redirect_url?: string
+}
+type UpdateStudyTimelineResp = {
+	end_date: string
+	payment_link: {
+		authorization_url: string
+		link: string
+		access_code: string
+		reference: string
+	}
 }
 const updateStudyTimeline = async (payload: UpdateStudyTimelinePayload) => {
 	return await api
 		.put(endpoints.school.update_study_timeline, {
 			json: payload,
 		})
-		.json<ApiResponse<null>>()
+		.json<ApiResponse<UpdateStudyTimelineResp>>()
 }
 export const useUpdateStudyTimelineMutation = () => {
 	return useMutation({

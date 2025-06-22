@@ -108,13 +108,15 @@ const PointsAndReferral = () => {
 									Withdrawal History
 								</Text>
 
-								<Pressable
-									className='ml-auto'
-									onPress={() =>
-										router.navigate('/dashboard/more/withdrawal-history')
-									}>
-									<Text className='text-secondary-300 text-sm'>See All</Text>
-								</Pressable>
+								{withdrawals.length > 0 && (
+									<Pressable
+										className='ml-auto'
+										onPress={() =>
+											router.navigate('/dashboard/more/withdrawal-history')
+										}>
+										<Text className='text-secondary-300 text-sm'>See All</Text>
+									</Pressable>
+								)}
 							</View>
 
 							<View className='p-4 rounded-xl bg-white mt-2'>
@@ -153,7 +155,7 @@ const PointsAndReferral = () => {
 
 						<Pressable
 							onPress={() => router.push('/dashboard/more/my-referrals')}
-							className='flex-row items-center gap-3 p-4 rounded-xl bg-white'>
+							className='flex-row items-center gap-3 p-4 rounded-xl active:opacity-50 bg-white'>
 							<IconImage
 								source={require('@/assets/icons/user-add.svg')}
 								className='size-6'
