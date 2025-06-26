@@ -16,7 +16,8 @@
 				"APP_NAME": "Classore (DEV)",
 				"APP_BUNDLE_IDENTIFIER": "com.classore.dev",
 				"APP_ICON": "./assets/images/icon-dev.png",
-				"APP_ADAPTIVE_ICON": "./assets/images/adaptive-icon-dev.png"
+				"APP_ADAPTIVE_ICON": "./assets/images/adaptive-icon-dev.png",
+				"serviceAccountKeyPath": "@GOOGLE_SERVICES_JSON"
 			},
 			"ios": {
 				"simulator": true
@@ -33,21 +34,27 @@
 				"APP_NAME": "Classore (PREVIEW)",
 				"APP_BUNDLE_IDENTIFIER": "com.classore.preview",
 				"APP_ICON": "./assets/images/icon.png",
-				"APP_ADAPTIVE_ICON": "./assets/images/adaptive-icon.png"
+				"APP_ADAPTIVE_ICON": "./assets/images/adaptive-icon.png",
+				"serviceAccountKeyPath": "@GOOGLE_SERVICES_JSON"
 			}
 		},
 		"production": {
 			"autoIncrement": true,
 			"channel": "production",
 			"env": {
+				"APP_VARIANT": "production",
 				"APP_NAME": "Classore",
-				"APP_BUNDLE_IDENTIFIER": "com.classore",
+				"APP_BUNDLE_IDENTIFIER": "com.samrheglobal.classore",
 				"APP_ICON": "./assets/images/icon.png",
 				"APP_ADAPTIVE_ICON": "./assets/images/adaptive-icon.png"
 			}
 		}
 	},
 	"submit": {
-		"production": {}
+		"production": {
+			"ios": {
+				"appleTeamId": "TBHNU2J6DZ"
+			}
+		}
 	}
 }

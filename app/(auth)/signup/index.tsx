@@ -160,6 +160,7 @@ const SignUp = () => {
 				</View>
 
 				<AuthWithGoogle type='register' />
+
 			</Container>
 		</KeyboardAwareScrollView>
 	)

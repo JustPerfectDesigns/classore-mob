@@ -15,7 +15,6 @@ type AuthWithGoogleProps = {
 	type: 'login' | 'register'
 }
 
-
 export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 	const googleAuth = useGoogleAuthMutation({ type })
 

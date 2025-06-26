@@ -3,6 +3,19 @@ import packageJSON from './package.json'
 
 const version = packageJSON.version
 
+
+const APP_ENVIRONMENT = process.env.APP_VARIANT
+let AndroidGoogleServicesFile = './google-services-dev.json'
+let IosGoogleServicesFile = './GoogleService-Info-dev.plist'
+
+if (APP_ENVIRONMENT === 'preview') {
+	AndroidGoogleServicesFile = './google-services-preview.json'
+	IosGoogleServicesFile = './GoogleService-Info-preview.plist'
+} else if (APP_ENVIRONMENT === 'production') {
+	AndroidGoogleServicesFile = './google-services-prod.json'
+	IosGoogleServicesFile = './GoogleService-Info-prod.plist'
+}
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
 	...config,
 	name: process.env.APP_NAME || 'Classore (DEV)',
@@ -16,6 +29,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	ios: {
 		supportsTablet: true,
 		requireFullScreen: true,
+		usesAppleSignIn: true,
 		bundleIdentifier: process.env.APP_BUNDLE_IDENTIFIER || 'com.classore.dev',
 		config: {
 			usesNonExemptEncryption: false,
@@ -23,6 +37,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		entitlements: {
 			apsEnvironment: 'production',
 		},
+		infoPlist: {
+			UIBackgroundModes: ['remote-notification'],
+		},
+		googleServicesFile: IosGoogleServicesFile,
 	},
 	android: {
 		adaptiveIcon: {
@@ -32,10 +50,34 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		},
 		edgeToEdgeEnabled: true,
 		package: process.env.APP_BUNDLE_IDENTIFIER || 'com.classore.dev',
+		googleServicesFile: process.env.GOOGLE_SERVICES_JSON || AndroidGoogleServicesFile,
 	},
 	plugins: [
 		'expo-router',
 		'expo-web-browser',
+		[
+			'expo-notifications',
+			{
+				icon: './assets/images/notification-icon.png',
+				enableBackgroundRemoteNotifications: true,
+			},
+		],
+		'@react-native-firebase/app',
+		[
+			'@react-native-google-signin/google-signin',
+			{
+				iosUrlScheme:
+					'com.googleusercontent.apps.224829194037-t8ecl622f8hc94jlc39bgmpog4fsfdu2',
+			},
+		],
+		[
+			'@react-native-firebase/messaging',
+			{
+				android: {
+					requestIgnoreBatteryOptimizations: true,
+				},
+			},
+		],
 		[
 			'expo-image-picker',
 			{
@@ -91,13 +133,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 					'./assets/fonts/Geist-Bold.ttf',
 					'./assets/fonts/Geist-ExtraBold.ttf',
 				],
-			},
-		],
-		[
-			'@react-native-google-signin/google-signin',
-			{
-				iosUrlScheme:
-					'com.googleusercontent.apps.224829194037-t8ecl622f8hc94jlc39bgmpog4fsfdu2',
 			},
 		],
 		[

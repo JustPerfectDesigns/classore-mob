@@ -3,7 +3,8 @@ import '@/polyfills/abort-controller-polyfill'
 import { useCheckForUpdate } from '@/hooks/use-check-for-updates'
 import { AppNavigator } from '@/navigators/app-navigator'
 import { QueryWrapper } from '@/services/query-wrapper'
-import { useHasStoreHydrated } from '@/store/global'
+import { useHasStoreHydrated, useToken } from '@/store/global'
+import { NotificationService } from '@/utils/notification'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import { GoogleSignin } from '@react-native-google-signin/google-signin'
 import * as SplashScreen from 'expo-splash-screen'
@@ -23,7 +24,6 @@ SplashScreen.setOptions({
 })
 
 GoogleSignin.configure({
-	iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
 	webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
 	scopes: ['profile', 'email'],
 })
@@ -44,12 +44,32 @@ export const unstable_settings = {
 const AppWrapperLayout = () => {
 	const hasHydrated = useHasStoreHydrated()
 	const { checkForUpdate } = useCheckForUpdate()
+	const token = useToken()
+
+	const registerNotification = async () => {
+		if (!token) return
+
+		const initialized = await NotificationService.initialize()
+		if (initialized) {
+			const token = await NotificationService.getToken()
+			if (token) {
+				await NotificationService.sendTokenToBackend(token)
+			}
+
+			// Setup message handlers
+			const unsubscribe = NotificationService.setupMessageHandlers()
+
+			// Cleanup function
+			return unsubscribe
+		}
+	}
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	const onLayoutRootView = React.useCallback(async () => {
 		await checkForUpdate()
 
 		if (hasHydrated) {
+			registerNotification()
 			SplashScreen.hide()
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps

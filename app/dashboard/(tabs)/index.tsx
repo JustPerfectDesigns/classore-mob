@@ -4,6 +4,7 @@ import { MyCourses } from '@/components/my-courses'
 import { CompleteRegOneSheet } from '@/components/sheets/complete-reg-one'
 import { CompleteRegTwoSheet } from '@/components/sheets/complete-reg-two'
 import { UpcomingEvents } from '@/components/upcoming-events'
+import { useGetNotificationsInfiniteQuery } from '@/services/queries/notifications'
 import { useGetProfileQuery } from '@/services/queries/profile'
 import { getExamQueryOptions } from '@/services/queries/school'
 import { IconImage } from '@/ui/image'
@@ -27,6 +28,9 @@ const Dashboard = () => {
 	// Both are fetched simultaneously
 	usePrefetchQuery(getExamQueryOptions)
 	const { data: profile, isPending } = useGetProfileQuery()
+
+	const { data } = useGetNotificationsInfiniteQuery()
+	const notifications = data?.pages.flatMap(page => page.data.data) || []
 
 	const complete_reg = storage.getString({ key: 'complete_reg' })
 
@@ -59,9 +63,10 @@ const Dashboard = () => {
 
 						<View className='flex-row items-center gap-2'>
 							<Pressable
+								hitSlop={12}
 								onPress={() => router.push('/dashboard/(home)/leaderboard')}
 								accessibilityLabel='Leaderboard'
-								className='size-10 rounded-full bg-white items-center justify-center'>
+								className='size-10 rounded-full bg-white items-center justify-center active:opacity-50'>
 								<IconImage
 									source={require('@/assets/icons/trophy-line.svg')}
 									className='size-6'
@@ -76,16 +81,27 @@ const Dashboard = () => {
 									className='size-6'
 								/>
 							</Pressable> */}
-							<Pressable
-								onPress={() => router.push('/dashboard/(home)/notifications')}
-								accessibilityLabel='Notifications'
-								className='size-10 rounded-full bg-white items-center justify-center'>
-								<IconImage
-									source={require('@/assets/icons/notification-line.svg')}
-									className='size-6'
-									tintColor='#20232D'
-								/>
-							</Pressable>
+							<View className='relative'>
+								<Pressable
+									hitSlop={12}
+									onPress={() => router.push('/dashboard/(home)/notifications')}
+									accessibilityLabel='Notifications'
+									className='size-10 rounded-full bg-white items-center justify-center active:opacity-50'>
+									<IconImage
+										source={require('@/assets/icons/notification-line.svg')}
+										className='size-6'
+										tintColor='#20232D'
+									/>
+								</Pressable>
+
+								{notifications.length ? (
+									<View className='size-5 items-center justify-center rounded-full bg-error absolute top-0 right-0'>
+										<Text variant='bold' className='text-xs text-white'>
+											{notifications.length}
+										</Text>
+									</View>
+								) : null}
+							</View>
 						</View>
 					</View>
 

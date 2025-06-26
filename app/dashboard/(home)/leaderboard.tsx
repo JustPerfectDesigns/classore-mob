@@ -20,7 +20,6 @@ import { FlashList, type ListRenderItemInfo } from '@shopify/flash-list'
 import * as React from 'react'
 import { RefreshControl } from 'react-native'
 import { SystemBars } from 'react-native-edge-to-edge'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 const getPositionIcon = (index: number) => {
 	switch (index) {
@@ -63,21 +62,17 @@ const getPositionGradient = (index: number) => {
 type LeaderboardInfo = leaderboardResp['data'][number]
 
 const Leaderboard = () => {
-	const { top } = useSafeAreaInsets()
 	const [refreshing, setRefreshing] = React.useState(false)
 
 	const { data: exams } = useGetExamsQuery()
 	const examsData = exams?.map(item => item.examination_name) || []
 	const [examTab, setExamTab] = React.useState(examsData[0] ?? '')
 
-	const exam_id = exams?.find(
-		exam => exam.examination_name === examTab
-	)?.examination_id
+	const exam_id = exams?.find(exam => exam.examination_name === examTab)?.examination_id
 
-	const { data: bundles, isPending: isExamBundlesPending } =
-		useGetExamBundlesQuery({
-			exam_id: exam_id,
-		})
+	const { data: bundles, isPending: isExamBundlesPending } = useGetExamBundlesQuery({
+		exam_id: exam_id,
+	})
 	const bundleData = bundles?.map(item => item.examinationbundle_name) || []
 	const [bundleTab, setBundleTab] = React.useState(bundleData[0] ?? '')
 
@@ -101,15 +96,25 @@ const Leaderboard = () => {
 			const first_child = index === 0
 			// @ts-expect-error
 			const last_child = index === leaderboard?.data.length - 1
-			const full_name = `${capitalize(item.user_first_name ?? '')} ${capitalize(item.user_last_name ?? '')}`
+			const full_name = `${capitalize(item.user_first_name ?? '')} ${capitalize(
+				item.user_last_name ?? ''
+			)}`
 
 			// check if item is the only child
 
 			return (
 				<View
-					className={`px-4 bg-white w-92vw mx-auto justify-center ${first_child ? 'pt-2' : last_child ? 'pb-6 rounded-b-lg' : ''}`}>
+					className={`px-4 bg-white w-92vw mx-auto justify-center ${
+						first_child ? 'pt-2' : last_child ? 'pb-6 rounded-b-lg' : ''
+					}`}>
 					<View
-						className={`border border-soft-200 p-3 ${first_child ? 'rounded-t-lg border-b-0' : last_child ? 'border-b rounded-b-lg' : 'border-b-0'}`}>
+						className={`border border-soft-200 p-3 ${
+							first_child
+								? 'rounded-t-lg border-b-0'
+								: last_child
+								? 'border-b rounded-b-lg'
+								: 'border-b-0'
+						}`}>
 						<LinearGradient
 							cssGradient={getPositionGradient(index)}
 							className='flex-row items-center bg-white p-3 gap-3 rounded-xl'>
@@ -197,7 +202,6 @@ const Leaderboard = () => {
 						onRefresh={onRefresh}
 						tintColor={colors.primary[300]}
 						progressBackgroundColor='white'
-						progressViewOffset={top}
 					/>
 				}
 				contentContainerClassName='pb-safe-offset-10'

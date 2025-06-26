@@ -1,7 +1,9 @@
+import { AuthWithApple } from '@/components/auth-with-apple'
 import { AuthWithGoogle } from '@/components/auth-with-google'
 import { BackBtn } from '@/components/back-btn'
 import { Container } from '@/components/container'
 import { GradientRenderer } from '@/components/gradient-renderer'
+import { IS_IOS } from '@/constants/platform'
 import { useLoginMutation } from '@/services/queries/auth'
 import { Button } from '@/ui/button'
 import { Checkbox } from '@/ui/checkbox'
@@ -70,7 +72,7 @@ const SignIn = () => {
 				bottomOffset={24}
 				className='flex-1 bg-white'
 				showsVerticalScrollIndicator={false}>
-				<Container className='gap-5'>
+				<Container className={`gap-5 ${!router.canGoBack() ? 'mt-10' : ''}`}>
 					{router.canGoBack() ? <BackBtn /> : null}
 
 					<Image
@@ -137,13 +139,11 @@ const SignIn = () => {
 					</View>
 
 					<AuthWithGoogle type='login' />
+					{IS_IOS ? <AuthWithApple type='login' /> : null}
 				</Container>
 			</KeyboardAwareScrollView>
 		</>
 	)
 }
 
-
 export default SignIn
-
-
