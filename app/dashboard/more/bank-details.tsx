@@ -5,6 +5,7 @@ import {
 	useGetBanksQuery,
 	useVerifyBankDetailsMutation,
 } from '@/services/queries/referral'
+import { colors } from '@/theme/colors'
 import { Button } from '@/ui/button'
 import { Input } from '@/ui/input'
 import { View } from '@/ui/lean-view'
@@ -82,8 +83,8 @@ const BankDetails = () => {
 			verifyBankDetails.mutate(
 				{
 					bank_id:
-						banksData?.data.find(bank => bank.bank_name === values.bank_id)
-							?.bank_id ?? '',
+						banksData?.data.find(bank => bank.bank_name === values.bank_id)?.bank_id ??
+						'',
 					account_number: values.account_number,
 				},
 				{
@@ -104,9 +105,7 @@ const BankDetails = () => {
 	const addBankDetails = useAddBankDetailsMutation()
 	const onSaveAccountDetails = (data: FormValues) => {
 		addBankDetails.mutate({
-			bank_id:
-				banksData?.data.find(bank => bank.bank_name === values.bank_id)
-					?.bank_id ?? '',
+			bank_id: banksData?.data.find(bank => bank.bank_name === values.bank_id)?.bank_id ?? '',
 			account_number: data.account_number,
 		})
 	}
@@ -117,7 +116,7 @@ const BankDetails = () => {
 
 			{accountDetailsPending ? (
 				<View className='flex-1 items-center gap-1 justify-center'>
-					<Spinner size='large' />
+					<Spinner color={colors.primary[300]} size='large' />
 					{/* <Text className='text-sm text-primary-300'>
 						Getting withdrawal history...
 					</Text> */}

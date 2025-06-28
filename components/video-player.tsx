@@ -220,19 +220,25 @@ export const VideoPlayer = ({
 
 	React.useEffect(() => {
 		if (isFullScreen) {
-			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE)
+			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE_RIGHT)
 			if (IS_ANDROID) {
 				StatusBar.setHidden(true, 'fade')
 			}
-		} else {
-			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT)
+			return
+		}
+
+		if (!isFullScreen) {
+			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP)
 			if (IS_ANDROID) {
 				StatusBar.setHidden(false, 'fade')
 			}
 		}
 
 		return () => {
-			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT)
+			ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP)
+			if (IS_ANDROID) {
+				StatusBar.setHidden(false, 'fade')
+			}
 		}
 	}, [isFullScreen])
 
@@ -253,7 +259,7 @@ export const VideoPlayer = ({
 		return (
 			<View className='w-full aspect-video items-center justify-center gap-4 bg-surface'>
 				<IconImage
-					source={require('@/assets/icons/x-close.svg')}
+					source={require('@/assets/icons/video-x-close.svg')}
 					className='size-8'
 					tintColor='#fff'
 				/>
@@ -368,9 +374,9 @@ export const VideoPlayer = ({
 										onPress={() => setIsFullScreen?.(!isFullScreen)}
 										className='size-8 items-center justify-center rounded-full active:bg-white/20 mr-2'>
 										<IconImage
-											source={require('@/assets/icons/x-close.svg')}
+											source={require('@/assets/icons/video-x-close.svg')}
 											className='size-[19]'
-											tintColor='white'
+											tintColor='#fff'
 										/>
 									</Pressable>
 								)}
@@ -437,7 +443,7 @@ export const VideoPlayer = ({
 							</View>
 						)}
 
-						<View className='w-[94%] mx-auto'>
+						<View className={`w-[94%] mx-auto ${isFullScreen ? 'ios:pb-2' : ''}`}>
 							<VideoSlider
 								disabled={isLoading}
 								duration={duration}

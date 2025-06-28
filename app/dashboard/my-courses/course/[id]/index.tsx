@@ -11,16 +11,19 @@ import {
 	useGetChapterQuery,
 	useGetCourseQuery,
 } from '@/services/queries/student'
+import { colors } from '@/theme/colors'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import { useLocalSearchParams } from 'expo-router'
+import { usePostHog } from 'posthog-react-native'
 import * as React from 'react'
 import { ScrollView } from 'react-native'
 import { toast } from 'sonner-native'
 
 // type SubjectInfo = SingleCourseResp['chapters'][number]
 const SubjectPage = () => {
+	const posthog = usePostHog()
 	const { id: course_id } = useLocalSearchParams()
 	const [isFullScreen, setIsFullScreen] = React.useState(false)
 
@@ -155,6 +158,8 @@ const SubjectPage = () => {
 	 * If a stored progress exists for the course, it will be used instead of the initial ids.
 	 * Otherwise, the initial ids will be used.
 	 */
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	React.useEffect(() => {
 		if (initialChapterId && initialModuleId && !isPending) {
 			let shouldSetInitialValues = true
@@ -176,7 +181,11 @@ const SubjectPage = () => {
 					}
 				}
 			} catch (e) {
-				// console.error('Error reading stored progress:', e)
+				posthog.capture('error_reading_stored_progress', {
+					type: 'error',
+					message: 'Error reading stored progress',
+					error: JSON.stringify(e),
+				})
 			}
 
 			if (shouldSetInitialValues) {
@@ -203,6 +212,7 @@ const SubjectPage = () => {
 			<View className='bg-weak flex-1 py-safe justify-center items-center'>
 				<Spinner
 					className='flex-col gap-1.5'
+					color={colors.primary[300]}
 					text={isPending ? 'Getting course details...' : 'Getting chapter details...'}
 				/>
 			</View>

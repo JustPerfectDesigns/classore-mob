@@ -1,3 +1,4 @@
+import { colors } from '@/theme/colors'
 import { ActivityIndicator, type ActivityIndicatorProps } from 'react-native'
 import { twMerge } from 'tailwind-merge'
 import { View } from './lean-view'
@@ -12,7 +13,7 @@ interface SpinnerProps extends ActivityIndicatorProps {
 export const Spinner = ({ text, color, className, ...props }: SpinnerProps) => {
 	return (
 		<View className={twMerge('flex-row items-center gap-1 self-center', className)}>
-			<ActivityIndicator color={color ?? 'white'} size={20} {...props} />
+			<ActivityIndicator color={color ?? colors.primary['300']} size={20} {...props} />
 
 			{text ? (
 				<Text className='text-sm font-geist-medium text-primary-300'>

@@ -78,7 +78,11 @@ const ExamDetailsPage = () => {
 	if (isPending) {
 		return (
 			<View className='bg-weak flex-1 py-safe justify-center items-center'>
-				<Spinner className='flex-col gap-1.5' text='Getting exam details...' />
+				<Spinner
+					color={colors.primary[300]}
+					className='flex-col gap-1.5'
+					text='Getting exam details...'
+				/>
 			</View>
 		)
 	}

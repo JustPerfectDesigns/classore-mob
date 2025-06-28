@@ -60,7 +60,13 @@ export const OTPInput = <T extends FieldValues>({
 					renderCell={({ index, symbol, isFocused }) => (
 						<Text
 							key={index}
-							className={`px-8 py-5 rounded-md text-center font-geist-medium text-primary-300 border text-lg items-center justify-center ${isFocused ? 'border-primary-300 bg-primary-50' : error ? 'bg-error/10 border-error' : 'border-primary-50 bg-primary-50'}`}
+							className={`px-8 py-5 rounded-md text-center font-geist-bold text-primary-300 border text-lg items-center justify-center ${
+								isFocused
+									? 'border-primary-300 bg-primary-50'
+									: error
+									? 'bg-error/10 border-error'
+									: 'border-primary-50 bg-primary-50'
+							}`}
 							style={{
 								...(IS_IOS && {
 									boxShadow: isFocused

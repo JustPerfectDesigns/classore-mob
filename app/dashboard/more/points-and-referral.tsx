@@ -122,7 +122,7 @@ const PointsAndReferral = () => {
 							<View className='p-4 rounded-xl bg-white mt-2'>
 								{withdrawalsPending ? (
 									<View className='flex-1 items-center gap-1 justify-center'>
-										<Spinner />
+										<Spinner color={colors.primary[300]} />
 										<Text className='text-sm text-primary-300'>
 											Getting withdrawal history...
 										</Text>

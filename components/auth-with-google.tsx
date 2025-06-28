@@ -7,6 +7,7 @@ import {
 	isSuccessResponse,
 	statusCodes,
 } from '@react-native-google-signin/google-signin'
+import { usePostHog } from 'posthog-react-native'
 import { Pressable } from 'react-native'
 import { toast } from 'sonner-native'
 import { FullScreenLoader } from './fullscreen-loader'
@@ -16,6 +17,7 @@ type AuthWithGoogleProps = {
 }
 
 export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
+	const posthog = usePostHog()
 	const googleAuth = useGoogleAuthMutation({ type })
 
 	const handleGoogleSignIn = async () => {
@@ -34,6 +36,13 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 			}
 		} catch (error) {
 			if (isErrorWithCode(error)) {
+				posthog.capture('google_sign_in_error', {
+					type: 'error',
+					status_code: error.code,
+					message: error.message,
+					error: JSON.stringify(error),
+				})
+
 				switch (error.code) {
 					case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
 						toast.error('Play services not available or outdated', {
@@ -52,19 +61,22 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 						})
 						break
 					case statusCodes.IN_PROGRESS:
-						console.log('Sign in in progress', error)
 						toast.error('Sign in in progress', {
 							description: 'Please try again later',
 						})
 						break
 					default:
-						console.log('default error', error)
 						toast.error('Something went wrong', {
 							description: 'Please try again later',
 						})
 						break
 				}
 			} else {
+				posthog.capture('google_sign_in_error', {
+					type: 'error',
+					message: 'Not related to google',
+					error: JSON.stringify(error),
+				})
 				toast.error('Something went wrong', {
 					description: 'Please try again later',
 				})

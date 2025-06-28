@@ -4,5 +4,5 @@
 		"source.organizeImports": "explicit",
 		"source.sortMembers": "explicit"
 	},
-	"cSpell.words": ["classore", "geist", "Leaderboard", "Withdrawable"]
+	"cSpell.words": ["classore", "geist", "Leaderboard", "posthog", "Withdrawable"]
 }

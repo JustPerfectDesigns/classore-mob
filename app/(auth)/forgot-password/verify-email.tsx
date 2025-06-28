@@ -88,13 +88,17 @@ const VerifyEmail = () => {
 					</Text>
 
 					<View className='flex-row items-center gap-2'>
-						<Text className='text-sm text-sub'>
-							A 6 digit code has been sent to
-						</Text>
+						<Text className='text-sm text-sub'>A 6 digit code has been sent to</Text>
 						<Text variant='semibold' className='text-sm'>
 							{formatEmail(params.email)}
 						</Text>
 					</View>
+				</View>
+
+				<View className='my-1 bg-weak py-3 px-4 rounded-md'>
+					<Text variant='medium' className='text-xs text-soft'>
+						NOTE: Please check your spam folder if you don't receive the email..
+					</Text>
 				</View>
 
 				<View className='my-1'>
@@ -102,16 +106,12 @@ const VerifyEmail = () => {
 				</View>
 
 				<View className='flex-col gap-2'>
-					<Button
-						onPress={handleSubmit(onSubmit)}
-						disabled={forgotPassword.isPending}>
+					<Button onPress={handleSubmit(onSubmit)} disabled={forgotPassword.isPending}>
 						Verify
 					</Button>
 
 					<View className='flex-row items-center justify-center gap-2'>
-						<Text className='text-center text-sub text-sm'>
-							Didn’t receive a mail?
-						</Text>
+						<Text className='text-center text-sub text-sm'>Didn’t receive a mail?</Text>
 
 						{isActive ? (
 							<View className='flex-row items-center gap-1'>
