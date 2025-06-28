@@ -43,6 +43,3 @@ ios
 
 # Google Service Account
 classore-project*.json
-classore-project*.p12
-google-services*.json
-GoogleService-Info*.plist

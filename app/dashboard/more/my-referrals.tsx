@@ -8,7 +8,7 @@ import {
 	type ReferralResp,
 	useGetReferralsInfiniteQuery,
 } from '@/services/queries/referral'
-import { Image } from '@/ui/image'
+import { Avatar, AvatarFallback, AvatarImage } from '@/ui/avatar'
 import { View } from '@/ui/lean-view'
 import { List, type ListRenderItemInfo } from '@/ui/list'
 import { Text } from '@/ui/typography'
@@ -21,41 +21,35 @@ const MyReferrals = () => {
 	const { data, isPending, isError } = useGetReferralsInfiniteQuery()
 	const referrals = data?.pages.flatMap(page => page.data.data) || []
 
-	const renderItem = React.useCallback(
-		({ item }: ListRenderItemInfo<Referral>) => {
-			return (
-				<View className='p-4 rounded-xl gap-5 bg-white'>
-					<View className='flex-row items-center gap-3'>
-						<Image
-							source={{ uri: item.user_profile_image }}
-							className='size-10 rounded-lg bg-primary-300'
-						/>
+	const renderItem = React.useCallback(({ item }: ListRenderItemInfo<Referral>) => {
+		return (
+			<View className='p-4 rounded-xl gap-5 bg-white'>
+				<View className='flex-row items-center gap-3'>
+					<Avatar className='size-10 rounded-lg'>
+						<AvatarImage source={{ uri: item.user_profile_image }} />
+						<AvatarFallback className='text-base'>
+							{item.user_first_name.charAt(0).toUpperCase()}
+						</AvatarFallback>
+					</Avatar>
 
-						<View>
-							<Text variant='medium' className='text-sub text-sm'>
-								{item.user_first_name} {item.user_last_name}
-							</Text>
-							<Text className='text-xs text-soft'>
-								{item.referral_referee_type}
-							</Text>
-						</View>
-
-						<Text variant='semibold' className='text-sm ml-auto'>
-							+{item.referral_points} points
+					<View className='flex-1'>
+						<Text variant='medium' className='text-sub capitalize text-sm'>
+							{item.user_first_name} {item.user_last_name}
 						</Text>
+						<Text className='text-xs text-soft'>{item.referral_referee_type}</Text>
 					</View>
-				</View>
-			)
-		},
-		[]
-	)
 
-	const renderReferralSkeleton = React.useCallback(
-		({ item }: ListRenderItemInfo<Referral>) => {
-			return <ReferralSkeleton />
-		},
-		[]
-	)
+					<Text variant='semibold' className='text-sm ml-auto'>
+						+{item.referral_points} points
+					</Text>
+				</View>
+			</View>
+		)
+	}, [])
+
+	const renderReferralSkeleton = React.useCallback(({ item }: ListRenderItemInfo<Referral>) => {
+		return <ReferralSkeleton />
+	}, [])
 
 	return (
 		<>

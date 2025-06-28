@@ -3,19 +3,6 @@ import packageJSON from './package.json'
 
 const version = packageJSON.version
 
-
-const APP_ENVIRONMENT = process.env.APP_VARIANT
-let AndroidGoogleServicesFile = './google-services-dev.json'
-let IosGoogleServicesFile = './GoogleService-Info-dev.plist'
-
-if (APP_ENVIRONMENT === 'preview') {
-	AndroidGoogleServicesFile = './google-services-preview.json'
-	IosGoogleServicesFile = './GoogleService-Info-preview.plist'
-} else if (APP_ENVIRONMENT === 'production') {
-	AndroidGoogleServicesFile = './google-services-prod.json'
-	IosGoogleServicesFile = './GoogleService-Info-prod.plist'
-}
-
 export default ({ config }: ConfigContext): ExpoConfig => ({
 	...config,
 	name: process.env.APP_NAME || 'Classore (DEV)',
@@ -35,12 +22,17 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			usesNonExemptEncryption: false,
 		},
 		entitlements: {
-			apsEnvironment: 'production',
+			'aps-environment': 'production',
 		},
 		infoPlist: {
 			UIBackgroundModes: ['remote-notification'],
 		},
-		googleServicesFile: IosGoogleServicesFile,
+		buildNumber: process.env.APP_BUILD_NUMBER || '1',
+		googleServicesFile: './GoogleService-Info-dev.plist',
+	},
+	notification: {
+		icon: './assets/images/notification-icon.png',
+		iosDisplayInForeground: true,
 	},
 	android: {
 		adaptiveIcon: {
@@ -50,32 +42,28 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		},
 		edgeToEdgeEnabled: true,
 		package: process.env.APP_BUNDLE_IDENTIFIER || 'com.classore.dev',
-		googleServicesFile: process.env.GOOGLE_SERVICES_JSON || AndroidGoogleServicesFile,
+		googleServicesFile: './google-services.json',
 	},
 	plugins: [
 		'expo-router',
 		'expo-web-browser',
+		'expo-apple-authentication',
+		'@react-native-firebase/app',
+		'@react-native-firebase/messaging',
+		'expo-localization',
+		[
+			'@react-native-google-signin/google-signin',
+			{
+				iosUrlScheme:
+					process.env.APP_IOS_URL_SCHEME ||
+					'com.googleusercontent.apps.224829194037-pugtvrof2v0619171q2n7v1ph2t7l0en',
+			},
+		],
 		[
 			'expo-notifications',
 			{
 				icon: './assets/images/notification-icon.png',
 				enableBackgroundRemoteNotifications: true,
-			},
-		],
-		'@react-native-firebase/app',
-		[
-			'@react-native-google-signin/google-signin',
-			{
-				iosUrlScheme:
-					'com.googleusercontent.apps.224829194037-t8ecl622f8hc94jlc39bgmpog4fsfdu2',
-			},
-		],
-		[
-			'@react-native-firebase/messaging',
-			{
-				android: {
-					requestIgnoreBatteryOptimizations: true,
-				},
 			},
 		],
 		[

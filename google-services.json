@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "70957332311",
+    "project_id": "classore001",
+    "storage_bucket": "classore001.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:70957332311:android:4b03204df44a603eb13012",
+        "android_client_info": {
+          "package_name": "com.classore.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASxBp_d3rlFhxRmy9dLZaGiGHRSh0IFaw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:70957332311:android:a581a2f33b5579a5b13012",
+        "android_client_info": {
+          "package_name": "com.classore.preview"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASxBp_d3rlFhxRmy9dLZaGiGHRSh0IFaw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:70957332311:android:2d53c98b78f6e90eb13012",
+        "android_client_info": {
+          "package_name": "com.samrheglobal.classore"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyASxBp_d3rlFhxRmy9dLZaGiGHRSh0IFaw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

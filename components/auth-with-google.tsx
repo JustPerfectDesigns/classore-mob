@@ -77,7 +77,7 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 		<>
 			<Pressable
 				onPress={handleGoogleSignIn}
-				className='flex-row items-center active:opacity-50 justify-center gap-4 px-4 py-3 bg-weak rounded-lg'>
+				className='flex-row items-center active:opacity-50 justify-center gap-4 px-4 py-3 bg-soft-200 rounded-lg'>
 				<IconImage
 					source={require('@/assets/icons/google.svg')}
 					style={{

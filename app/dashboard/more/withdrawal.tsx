@@ -27,12 +27,12 @@ import { toast } from 'sonner-native'
 
 const cards = [
 	{
-		title: 'Redeem Points',
+		title: 'Redeemable Points',
 		icon: require('@/assets/icons/coins.svg'),
 		slug: 'redeem',
 	},
 	{
-		title: 'Withdraw Points',
+		title: 'Withdrawable Points',
 		icon: require('@/assets/icons/wallet.svg'),
 		slug: 'withdraw',
 	},

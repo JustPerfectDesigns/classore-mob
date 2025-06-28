@@ -96,7 +96,7 @@ const SignUp = () => {
 					Create your account
 				</Text>
 
-				<View className='gap-5'>
+				<View className='gap-6'>
 					<Input
 						control={control}
 						name='first_name'
