@@ -84,7 +84,7 @@ const SignIn = () => {
 						Welcome Back{name ? `, ${name}` : ''}
 					</Text>
 
-					<View className='flex-col gap-6'>
+					<View className='gap-5'>
 						<Input
 							control={control}
 							name='email'

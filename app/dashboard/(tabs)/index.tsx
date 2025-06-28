@@ -95,7 +95,7 @@ const Dashboard = () => {
 								</Pressable>
 
 								{notifications.length ? (
-									<View className='size-5 items-center justify-center rounded-full bg-error absolute top-0 right-0'>
+									<View className='size-5 items-center justify-center rounded-full bg-error absolute top-0 right-0 pointer-events-none'>
 										<Text variant='bold' className='text-xs text-white'>
 											{notifications.length}
 										</Text>

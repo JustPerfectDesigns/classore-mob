@@ -51,7 +51,7 @@ const Withdrawal = () => {
 
 	const renderContent = React.useCallback(() => {
 		if (selectedCard === 'withdraw') {
-			return <WithdrawalTab amount={points?.data.total_available_points ?? 0} />
+			return <WithdrawalTab amount={profile?.wallet.current_balance ?? 0} />
 		}
 		return (
 			<RedeemPointTab
@@ -60,7 +60,7 @@ const Withdrawal = () => {
 				setSelectedCard={setSelectedCard}
 			/>
 		)
-	}, [selectedCard, points])
+	}, [selectedCard, points, profile])
 
 	return (
 		<>

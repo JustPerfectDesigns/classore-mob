@@ -77,7 +77,7 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 		<>
 			<Pressable
 				onPress={handleGoogleSignIn}
-				className='flex-row items-center active:opacity-50 justify-center gap-4 px-4 py-3 bg-soft-200 rounded-lg'>
+				className='flex-row items-center justify-center gap-4 px-4 py-3 active:bg-soft-200 rounded-lg'>
 				<IconImage
 					source={require('@/assets/icons/google.svg')}
 					style={{
@@ -85,7 +85,9 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 						height: 16,
 					}}
 				/>
-				<Text>Continue with Google</Text>
+				<Text variant='medium' className='text-surface text-lg'>
+					Continue with Google
+				</Text>
 			</Pressable>
 
 			<FullScreenLoader visible={googleAuth.isPending} />

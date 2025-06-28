@@ -1,7 +1,9 @@
+import { AuthWithApple } from '@/components/auth-with-apple'
 import { AuthWithGoogle } from '@/components/auth-with-google'
 import { BackBtn } from '@/components/back-btn'
 import { Container } from '@/components/container'
 import { GradientRenderer } from '@/components/gradient-renderer'
+import { IS_IOS } from '@/constants/platform'
 import { useSignUpMutation } from '@/services/queries/auth'
 import { Button } from '@/ui/button'
 import { Checkbox } from '@/ui/checkbox'
@@ -96,7 +98,7 @@ const SignUp = () => {
 					Create your account
 				</Text>
 
-				<View className='gap-6'>
+				<View className='gap-5'>
 					<Input
 						control={control}
 						name='first_name'
@@ -160,7 +162,7 @@ const SignUp = () => {
 				</View>
 
 				<AuthWithGoogle type='register' />
-
+				{IS_IOS ? <AuthWithApple type='register' /> : null}
 			</Container>
 		</KeyboardAwareScrollView>
 	)

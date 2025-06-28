@@ -121,65 +121,63 @@ const Calendar = () => {
 				contentContainerClassName='pb-safe'
 				renderItem={renderItem}
 				ListHeaderComponent={
-					<>
-						<View className='w-92vw mx-auto pt-5 gap-3'>
-							<View className='p-4 bg-white rounded-xl'>
-								<View className='items-center gap-1 flex-row'>
-									<Pressable
-										onPress={goToPrevMonth}
-										accessibilityLabel='Go to previous month'
-										className='size-8 rounded-lg bg-weak items-center justify-center'>
-										<IconImage
-											source={require('@/assets/icons/chevron-left.svg')}
-											className='size-2'
-										/>
-									</Pressable>
+					<View className='w-92vw mx-auto pt-5 gap-3'>
+						<View className='p-4 bg-white rounded-xl'>
+							<View className='items-center gap-1 flex-row'>
+								<Pressable
+									onPress={goToPrevMonth}
+									accessibilityLabel='Go to previous month'
+									className='size-8 rounded-lg bg-weak items-center justify-center'>
+									<IconImage
+										source={require('@/assets/icons/chevron-left.svg')}
+										className='size-2'
+									/>
+								</Pressable>
 
-									<View className='flex-1 justify-center gap-1 items-center'>
-										<View className='flex-row items-center gap-2'>
-											<Pressable
-												onPress={() => monthsSheetRef.current?.present()}
-												className='py-1 px-4 bg-neutral-100 rounded'>
-												<Text className='text-sm' variant='bold'>
-													{month}
-												</Text>
-											</Pressable>
-											<Pressable
-												onPress={() => yearsSheetRef.current?.present()}
-												className='py-1 px-4 bg-neutral-100 rounded'>
-												<Text className='text-sm' variant='bold'>
-													{year}
-												</Text>
-											</Pressable>
-										</View>
-										<Text className='text-xs text-sub'>{formattedDays}</Text>
+								<View className='flex-1 justify-center gap-1 items-center'>
+									<View className='flex-row items-center gap-2'>
+										<Pressable
+											onPress={() => monthsSheetRef.current?.present()}
+											className='py-1 px-4 bg-neutral-100 rounded'>
+											<Text className='text-sm' variant='bold'>
+												{month}
+											</Text>
+										</Pressable>
+										<Pressable
+											onPress={() => yearsSheetRef.current?.present()}
+											className='py-1 px-4 bg-neutral-100 rounded'>
+											<Text className='text-sm' variant='bold'>
+												{year}
+											</Text>
+										</Pressable>
 									</View>
-
-									<Pressable
-										onPress={goToNextMonth}
-										accessibilityLabel='Go to next month'
-										className='size-8 rounded-lg bg-weak items-center justify-center'>
-										<IconImage
-											source={require('@/assets/icons/chevron-right.svg')}
-											className='size-2'
-										/>
-									</Pressable>
+									<Text className='text-xs text-sub'>{formattedDays}</Text>
 								</View>
 
-								<CalendarDates
-									currentDate={currentDate}
-									showDates={showDates}
-									setShowDates={setShowDates}
-								/>
+								<Pressable
+									onPress={goToNextMonth}
+									accessibilityLabel='Go to next month'
+									className='size-8 rounded-lg bg-weak items-center justify-center'>
+									<IconImage
+										source={require('@/assets/icons/chevron-right.svg')}
+										className='size-2'
+									/>
+								</Pressable>
 							</View>
 
-							<View className='bg-white p-4 rounded-t-lg'>
-								<Text variant='bold' className='text-sm text-sub'>
-									{getMonthDays(currentDate)} Events
-								</Text>
-							</View>
+							<CalendarDates
+								currentDate={currentDate}
+								showDates={showDates}
+								setShowDates={setShowDates}
+							/>
 						</View>
-					</>
+
+						<View className='bg-white p-4 rounded-t-lg'>
+							<Text variant='bold' className='text-sm text-sub'>
+								{getMonthDays(currentDate)} Events
+							</Text>
+						</View>
+					</View>
 				}
 				ListEmptyComponent={
 					isPending ? (
