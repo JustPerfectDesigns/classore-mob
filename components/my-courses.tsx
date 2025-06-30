@@ -1,3 +1,4 @@
+import { PLACEHOLDER_DATA } from '@/constants/config'
 import { endpoints } from '@/services/endpoints'
 import { useGetMyCoursesQuery } from '@/services/queries/student'
 import { IconImage, Image } from '@/ui/image'
@@ -17,7 +18,7 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 export const MyCourses = () => {
 	const router = useRouter()
 	const queryClient = useQueryClient()
-	const { data, isPending, isSuccess, refetch } = useGetMyCoursesQuery({
+	const { data, isPending, isSuccess, refetch, isRefetching } = useGetMyCoursesQuery({
 		status: 'ONGOING',
 	})
 	const courses = data?.slice(0, 5) || []
@@ -91,7 +92,7 @@ export const MyCourses = () => {
 					queryKey: [endpoints.student.get_my_courses],
 				})
 			}
-		}, 1000)
+		}, 2000)
 
 		return () => clearTimeout(timerId)
 	}, [isSuccess])
@@ -122,7 +123,9 @@ export const MyCourses = () => {
 						<Pressable
 							onPress={() => refetch()}
 							className='py-2 px-4 bg-gray-200 rounded'>
-							<Text className='text-xs text-gray-600'>Check again</Text>
+							<Text className='text-xs text-gray-600'>
+								{isRefetching ? 'Loading...' : 'Check again'}
+							</Text>
 						</Pressable>
 					</View>
 				}

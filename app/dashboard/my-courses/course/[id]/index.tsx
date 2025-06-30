@@ -16,14 +16,12 @@ import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
 import { useLocalSearchParams } from 'expo-router'
-import { usePostHog } from 'posthog-react-native'
 import * as React from 'react'
 import { ScrollView } from 'react-native'
 import { toast } from 'sonner-native'
 
 // type SubjectInfo = SingleCourseResp['chapters'][number]
 const SubjectPage = () => {
-	const posthog = usePostHog()
 	const { id: course_id } = useLocalSearchParams()
 	const [isFullScreen, setIsFullScreen] = React.useState(false)
 
@@ -181,11 +179,11 @@ const SubjectPage = () => {
 					}
 				}
 			} catch (e) {
-				posthog.capture('error_reading_stored_progress', {
-					type: 'error',
-					message: 'Error reading stored progress',
-					error: JSON.stringify(e),
-				})
+				// posthog.capture('error_reading_stored_progress', {
+				// 	type: 'error',
+				// 	message: 'Error reading stored progress',
+				// 	error: JSON.stringify(e),
+				// })
 			}
 
 			if (shouldSetInitialValues) {

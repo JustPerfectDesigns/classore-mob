@@ -8,7 +8,6 @@ import { NotificationService } from '@/utils/notification'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import { GoogleSignin } from '@react-native-google-signin/google-signin'
 import * as SplashScreen from 'expo-splash-screen'
-import { PostHogProvider } from 'posthog-react-native'
 import * as React from 'react'
 import { LogBox } from 'react-native'
 import { SystemBars } from 'react-native-edge-to-edge'
@@ -83,43 +82,36 @@ const AppWrapperLayout = () => {
 
 	return (
 		<GestureHandlerRootView onLayout={onLayoutRootView} style={{ flex: 1 }}>
-			<PostHogProvider
-				apiKey={process.env.EXPO_PUBLIC_POSTHOG_API_KEY}
-				autocapture={true}
-				options={{
-					host: 'https://us.i.posthog.com',
-				}}>
-				<KeyboardProvider>
-					<BottomSheetModalProvider>
-						<QueryWrapper>
-							<SystemBars style='dark' />
-							<SafeAreaProvider initialMetrics={initialWindowMetrics}>
-								<AppNavigator />
-							</SafeAreaProvider>
-						</QueryWrapper>
-					</BottomSheetModalProvider>
-					<Toaster
-						theme='light'
-						richColors
-						duration={5000}
-						toastOptions={{
-							titleStyle: {
-								fontFamily: 'Geist-Medium',
-								fontSize: 13,
-								lineHeight: 20,
-							},
-							descriptionStyle: {
-								fontFamily: 'Geist-Regular',
-								fontSize: 11.5,
-								lineHeight: 15,
-								opacity: 0.8,
-							},
-						}}
-						gap={10}
-						visibleToasts={1}
-					/>
-				</KeyboardProvider>
-			</PostHogProvider>
+			<KeyboardProvider>
+				<BottomSheetModalProvider>
+					<QueryWrapper>
+						<SystemBars style='dark' />
+						<SafeAreaProvider initialMetrics={initialWindowMetrics}>
+							<AppNavigator />
+						</SafeAreaProvider>
+					</QueryWrapper>
+				</BottomSheetModalProvider>
+				<Toaster
+					theme='light'
+					richColors
+					duration={5000}
+					toastOptions={{
+						titleStyle: {
+							fontFamily: 'Geist-Medium',
+							fontSize: 13,
+							lineHeight: 20,
+						},
+						descriptionStyle: {
+							fontFamily: 'Geist-Regular',
+							fontSize: 11.5,
+							lineHeight: 15,
+							opacity: 0.8,
+						},
+					}}
+					gap={10}
+					visibleToasts={1}
+				/>
+			</KeyboardProvider>
 		</GestureHandlerRootView>
 	)
 }

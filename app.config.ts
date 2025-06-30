@@ -28,7 +28,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			UIBackgroundModes: ['remote-notification'],
 		},
 		buildNumber: process.env.APP_BUILD_NUMBER || '1',
-		googleServicesFile: './GoogleService-Info-dev.plist',
+		googleServicesFile: './GoogleService-Info-prod.plist',
 	},
 	notification: {
 		icon: './assets/images/notification-icon.png',

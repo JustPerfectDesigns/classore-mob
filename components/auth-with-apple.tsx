@@ -1,7 +1,6 @@
 import { useGoogleAuthMutation } from '@/services/queries/auth'
 import { View } from '@/ui/lean-view'
 import * as AppleAuthentication from 'expo-apple-authentication'
-import { usePostHog } from 'posthog-react-native'
 import { StyleSheet } from 'react-native'
 import { FullScreenLoader } from './fullscreen-loader'
 
@@ -10,7 +9,6 @@ type AuthWithAppleProps = {
 }
 
 export const AuthWithApple = ({ type }: AuthWithAppleProps) => {
-	const posthog = usePostHog()
 	const googleAuth = useGoogleAuthMutation({ type })
 	if (!AppleAuthentication.isAvailableAsync()) {
 		return null
@@ -35,10 +33,10 @@ export const AuthWithApple = ({ type }: AuthWithAppleProps) => {
 			if (e.code === 'ERR_REQUEST_CANCELED') {
 				return
 			}
-			posthog.capture('apple_sign_in_error', {
-				type: 'error',
-				error: JSON.stringify(e),
-			})
+			// posthog.capture('apple_sign_in_error', {
+			// 	type: 'error',
+			// 	error: JSON.stringify(e),
+			// })
 		}
 	}
 
