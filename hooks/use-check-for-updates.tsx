@@ -1,3 +1,4 @@
+import { captureError } from '@/utils/crash-reporting'
 import { checkForUpdateAsync, fetchUpdateAsync } from 'expo-updates'
 import * as React from 'react'
 import { Alert } from 'react-native'
@@ -33,13 +34,15 @@ export const useCheckForUpdate = (showSuccess = false) => {
 				// }
 			} else if (showSuccess) {
 				setLoading('')
-				Alert.alert(
-					'Up to date',
-					'You already have the latest version of the app.'
-				)
+				Alert.alert('Up to date', 'You already have the latest version of the app.')
 			}
-		} catch {
+		} catch (error) {
 			setLoading('')
+			captureError({
+				error,
+				type: 'HANDLED',
+				name: 'Error checking for updates',
+			})
 		} finally {
 			setLoading('')
 		}

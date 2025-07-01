@@ -1,6 +1,7 @@
 import { useGoogleAuthMutation } from '@/services/queries/auth'
 import { IconImage } from '@/ui/image'
 import { Text } from '@/ui/typography'
+import { captureError } from '@/utils/crash-reporting'
 import {
 	GoogleSignin,
 	isErrorWithCode,
@@ -14,7 +15,6 @@ import { FullScreenLoader } from './fullscreen-loader'
 type AuthWithGoogleProps = {
 	type: 'login' | 'register'
 }
-
 
 export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 	const googleAuth = useGoogleAuthMutation({ type })
@@ -35,6 +35,12 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 			}
 		} catch (error) {
 			if (isErrorWithCode(error)) {
+				captureError({
+					error: error,
+					type: 'HANDLED',
+					name: `Google sign in error - ${error.code}`,
+				})
+
 				switch (error.code) {
 					case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
 						toast.error('Play services not available or outdated', {
@@ -53,19 +59,22 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 						})
 						break
 					case statusCodes.IN_PROGRESS:
-						console.log('Sign in in progress', error)
 						toast.error('Sign in in progress', {
 							description: 'Please try again later',
 						})
 						break
 					default:
-						console.log('default error', error)
 						toast.error('Something went wrong', {
 							description: 'Please try again later',
 						})
 						break
 				}
 			} else {
+				captureError({
+					error: error,
+					type: 'HANDLED',
+					name: 'Google sign in error',
+				})
 				toast.error('Something went wrong', {
 					description: 'Please try again later',
 				})
@@ -78,7 +87,7 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 		<>
 			<Pressable
 				onPress={handleGoogleSignIn}
-				className='flex-row items-center active:opacity-50 justify-center gap-4 px-4 py-3 bg-weak rounded-lg'>
+				className='flex-row items-center justify-center gap-4 px-4 py-3 active:bg-soft-200 rounded-lg'>
 				<IconImage
 					source={require('@/assets/icons/google.svg')}
 					style={{
@@ -86,7 +95,9 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 						height: 16,
 					}}
 				/>
-				<Text>Continue with Google</Text>
+				<Text variant='medium' className='text-surface text-lg'>
+					Continue with Google
+				</Text>
 			</Pressable>
 
 			<FullScreenLoader visible={googleAuth.isPending} />

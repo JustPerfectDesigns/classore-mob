@@ -2,6 +2,7 @@ import type { ChapterModuleProps } from '@/services/queries/types'
 import { IconImage, Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
+import { captureError } from '@/utils/crash-reporting'
 import { Directory, File, Paths } from 'expo-file-system/next'
 import * as React from 'react'
 import { Pressable } from 'react-native'
@@ -48,6 +49,11 @@ export const ResourcesTab = ({ currentModule }: ResourcesTabProps) => {
 		} catch (error) {
 			setLoading(false)
 			toast.error('Error downloading file, please try again later')
+			captureError({
+				error,
+				type: 'HANDLED',
+				name: 'Error downloading file',
+			})
 		} finally {
 			setLoading(false)
 		}
@@ -76,7 +82,7 @@ export const ResourcesTab = ({ currentModule }: ResourcesTabProps) => {
 			<View className='rounded-b-lg bg-white gap-4 p-4'>
 				{currentModule?.attachments.length ? (
 					currentModule?.attachments.map((resource, index) => (
-						<View key={index} className='flex-row items-center gap-2'>
+						<View key={resource} className='flex-row items-center gap-2'>
 							<View className='size-8 rounded bg-weak items-center justify-center'>
 								<Image source={getIconName(resource)} className='size-4' />
 							</View>

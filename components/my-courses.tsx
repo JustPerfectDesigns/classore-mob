@@ -18,7 +18,7 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 export const MyCourses = () => {
 	const router = useRouter()
 	const queryClient = useQueryClient()
-	const { data, isPending, isSuccess } = useGetMyCoursesQuery({
+	const { data, isPending, isSuccess, refetch, isRefetching } = useGetMyCoursesQuery({
 		status: 'ONGOING',
 	})
 	const courses = data?.slice(0, 5) || []
@@ -116,10 +116,17 @@ export const MyCourses = () => {
 				showsHorizontalScrollIndicator={false}
 				scrollEnabled={!isPending}
 				ListEmptyComponent={
-					<View className='flex-1 flex-row items-center justify-center w-92vw'>
+					<View className='flex-1 flex-row gap-2 items-center justify-center w-92vw'>
 						<Text className='text-sm flex-1 text-soft text-center'>
 							You don’t have any active courses yet.
 						</Text>
+						<Pressable
+							onPress={() => refetch()}
+							className='py-2 px-4 bg-gray-200 rounded'>
+							<Text className='text-xs text-gray-600'>
+								{isRefetching ? 'Loading...' : 'Check again'}
+							</Text>
+						</Pressable>
 					</View>
 				}
 			/>

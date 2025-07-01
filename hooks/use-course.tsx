@@ -2,6 +2,7 @@ import { endpoints } from '@/services/endpoints'
 import { useUpdateModuleProgressMutation } from '@/services/queries/student'
 import type { ChapterModuleProps, ChapterResp } from '@/services/queries/types'
 import { queryClient } from '@/services/query-wrapper'
+import { captureError } from '@/utils/crash-reporting'
 import { storage } from '@/utils/storage'
 import React from 'react'
 
@@ -59,7 +60,11 @@ export const getStoredProgress = (courseId: string): UseCourseStorage | null => 
 		}
 		return data
 	} catch (error) {
-		// console.error('Error reading from MMKV Storage:', error)
+		captureError({
+			error,
+			type: 'HANDLED',
+			name: 'Error reading from MMKV Storage',
+		})
 		return null
 	}
 }
@@ -71,7 +76,11 @@ export const storeProgress = (courseId: string, payload: UseCourseStorage) => {
 			value: payload,
 		})
 	} catch (error) {
-		// console.error('Error writing to MMKV Storage:', error)
+		captureError({
+			error,
+			type: 'HANDLED',
+			name: 'Error writing to MMKV Storage',
+		})
 	}
 }
 

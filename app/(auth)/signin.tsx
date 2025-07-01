@@ -1,8 +1,11 @@
+import { AuthWithApple } from '@/components/auth-with-apple'
 import { AuthWithGoogle } from '@/components/auth-with-google'
 import { BackBtn } from '@/components/back-btn'
 import { Container } from '@/components/container'
 import { GradientRenderer } from '@/components/gradient-renderer'
+import { IS_IOS } from '@/constants/platform'
 import { useLoginMutation } from '@/services/queries/auth'
+import type { StoredUser } from '@/services/types'
 import { Button } from '@/ui/button'
 import { Checkbox } from '@/ui/checkbox'
 import { Input } from '@/ui/input'
@@ -38,7 +41,7 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>
 
 const SignIn = () => {
-	const name = storage.getString({ key: 'name' })
+	const user = storage.get<StoredUser | null>({ key: 'user' })
 	const email = storage.getString({ key: 'email' })
 
 	const { control, handleSubmit } = useForm<FormData>({
@@ -70,7 +73,7 @@ const SignIn = () => {
 				bottomOffset={24}
 				className='flex-1 bg-white'
 				showsVerticalScrollIndicator={false}>
-				<Container className='gap-5'>
+				<Container className={`gap-5 ${!router.canGoBack() ? 'mt-10' : ''}`}>
 					{router.canGoBack() ? <BackBtn /> : null}
 
 					<Image
@@ -79,10 +82,10 @@ const SignIn = () => {
 					/>
 
 					<Text variant='bold' className='text-2xl capitalize text-surface'>
-						Welcome Back{name ? `, ${name}` : ''}
+						Welcome Back{user ? `, ${user.first_name}` : ''}
 					</Text>
 
-					<View className='flex-col gap-5'>
+					<View className='gap-5'>
 						<Input
 							control={control}
 							name='email'
@@ -137,13 +140,11 @@ const SignIn = () => {
 					</View>
 
 					<AuthWithGoogle type='login' />
+					{IS_IOS ? <AuthWithApple type='login' /> : null}
 				</Container>
 			</KeyboardAwareScrollView>
 		</>
 	)
 }
 
-
 export default SignIn
-
-

@@ -28,7 +28,7 @@ const Index = () => {
 				<Button
 					onPress={() => {
 						if (ref.current?.state.activePageIndex === 2) {
-							router.replace('/signup')
+							router.navigate('/signup')
 							return
 						}
 

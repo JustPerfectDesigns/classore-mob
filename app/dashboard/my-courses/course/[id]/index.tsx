@@ -11,9 +11,11 @@ import {
 	useGetChapterQuery,
 	useGetCourseQuery,
 } from '@/services/queries/student'
+import { colors } from '@/theme/colors'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
+import { captureError } from '@/utils/crash-reporting'
 import { useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
 import { ScrollView } from 'react-native'
@@ -155,6 +157,7 @@ const SubjectPage = () => {
 	 * If a stored progress exists for the course, it will be used instead of the initial ids.
 	 * Otherwise, the initial ids will be used.
 	 */
+
 	React.useEffect(() => {
 		if (initialChapterId && initialModuleId && !isPending) {
 			let shouldSetInitialValues = true
@@ -176,7 +179,11 @@ const SubjectPage = () => {
 					}
 				}
 			} catch (e) {
-				// console.error('Error reading stored progress:', e)
+				captureError({
+					error: e,
+					type: 'HANDLED',
+					name: 'Error reading stored progress',
+				})
 			}
 
 			if (shouldSetInitialValues) {
@@ -203,6 +210,7 @@ const SubjectPage = () => {
 			<View className='bg-weak flex-1 py-safe justify-center items-center'>
 				<Spinner
 					className='flex-col gap-1.5'
+					color={colors.primary[300]}
 					text={isPending ? 'Getting course details...' : 'Getting chapter details...'}
 				/>
 			</View>

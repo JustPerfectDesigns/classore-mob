@@ -21,6 +21,7 @@ import {
 } from '@/services/queries/student'
 import type { ChapterModuleProps } from '@/services/queries/types'
 import { queryClient } from '@/services/query-wrapper'
+import { colors } from '@/theme/colors'
 import { Button } from '@/ui/button'
 import { Image } from '@/ui/image'
 import { View } from '@/ui/lean-view'
@@ -187,7 +188,7 @@ const Quiz = () => {
 
 				{isQuestionsPending ? (
 					<View className='flex-1 items-center gap-1 justify-center'>
-						<Spinner />
+						<Spinner color={colors.primary[300]} />
 						<Text className='text-sm text-primary-300'>Getting lesson quiz...</Text>
 					</View>
 				) : (

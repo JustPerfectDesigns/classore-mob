@@ -55,4 +55,9 @@ export const endpoints = {
 	others: {
 		delete_entity: 'auth/delete-entity',
 	},
+	notifications: {
+		get_notifications: 'notification/fetch-all',
+		clear_notifications: 'notification/clear-all',
+		add_token: 'notification/add-token',
+	},
 } as const

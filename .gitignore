@@ -43,3 +43,4 @@ ios
 
 # Google Service Account
 classore-project*.json
+.env.local

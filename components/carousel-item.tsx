@@ -43,9 +43,9 @@ export const CarouselItem = ({ step }: SliderProps) => {
 	return (
 		<View className='flex-1 px-5 android:py-6 ios:py-3'>
 			<Pressable
-				hitSlop={10}
-				onPress={() => router.replace('/signup')}
-				className='absolute right-5 top-10 z-50'>
+				hitSlop={16}
+				onPress={() => router.navigate('/signup')}
+				className='absolute right-5 android:mt-2 bg-white/50 ios:mt-4 top-10 z-50 p-2 rounded-lg'>
 				<Text variant='semibold' className='text-sm'>
 					Skip Intro
 				</Text>
@@ -57,9 +57,7 @@ export const CarouselItem = ({ step }: SliderProps) => {
 
 			<View className='gap-6 -mt-10'>
 				<View className='gap-1.5 self-center w-10/12'>
-					<Text
-						variant='bold'
-						className='text-2xl capitalize text-surface text-center'>
+					<Text variant='bold' className='text-2xl capitalize text-surface text-center'>
 						{item.title}
 					</Text>
 					<Text className='text-center text-sm text-sub'>{item.subtitle}</Text>

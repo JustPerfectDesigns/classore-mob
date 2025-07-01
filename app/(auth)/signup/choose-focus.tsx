@@ -3,6 +3,7 @@ import { Container } from '@/components/container'
 import { useVetStudyPack } from '@/services/queries/auth'
 import { useGetBundleSubjectsQuery } from '@/services/queries/school'
 import { useAuthStore, useSetAuthStore } from '@/store/auth'
+import { colors } from '@/theme/colors'
 import { Button } from '@/ui/button'
 import { ErrorMessage } from '@/ui/error-message'
 import { View } from '@/ui/lean-view'
@@ -88,9 +89,7 @@ const ChooseFocus = () => {
 						params: {
 							grand_total: String(data.data.summary.grand_total),
 							base_amount: String(data.data.summary.base_amount),
-							extra_sub: String(
-								data.data.summary.number_of_extra_subjects_added
-							),
+							extra_sub: String(data.data.summary.number_of_extra_subjects_added),
 						},
 					})
 				},
@@ -113,7 +112,7 @@ const ChooseFocus = () => {
 				{/* radio button */}
 				<View className='gap-4'>
 					{isPending ? (
-						<Spinner />
+						<Spinner color={colors.primary[300]} />
 					) : subjects?.length ? (
 						<>
 							<View className='flex-row items-center justify-between gap-1'>

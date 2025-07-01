@@ -5,7 +5,7 @@ import { Carousel, type CarouselRef } from '@/ui/carousel'
 import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
-import { Link } from 'expo-router'
+import { Link, router } from 'expo-router'
 import * as React from 'react'
 import { StyleSheet } from 'react-native'
 import { SystemBars } from 'react-native-edge-to-edge'
@@ -41,6 +41,7 @@ export const Banner = () => {
 					</Text>
 
 					<Button
+						onPress={() => router.navigate('/dashboard/my-courses')}
 						className='w-48 bg-main mt-auto'
 						textClassName='font-geist-semibold text-sm'>
 						Start Learning
@@ -81,12 +82,12 @@ export const Banner = () => {
 						<Text className='text-sm text-sub'>Score 70% and higher in any quiz </Text>
 					</View>
 
-					<Link
-						href='/dashboard/(home)/leaderboard'
+					{/* <Link
+						href='/dashboard/(home)/'
 						suppressHighlighting
 						className='text-sm text-secondary-300 underline'>
 						Claim 10 points
-					</Link>
+					</Link> */}
 
 					<IconImage
 						source={require('@/assets/illustrations/solar-system.svg')}

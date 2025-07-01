@@ -47,7 +47,7 @@ const WithdrawalHistory = () => {
 			<View className='p-4 flex-1 gap-4'>
 				{isPending ? (
 					<View className='flex-1 items-center gap-1 justify-center'>
-						<Spinner />
+						<Spinner color={colors.primary[300]} />
 						<Text className='text-sm text-primary-300'>
 							Getting withdrawal history...
 						</Text>

@@ -3,6 +3,7 @@ import { NetworkBanner } from '@/components/network-banner'
 import { UpdateBanner } from '@/components/update-banner'
 import { IS_NATIVE } from '@/constants/platform'
 import { useGlobalStore } from '@/store/global'
+import { captureError } from '@/utils/crash-reporting'
 import { storage } from '@/utils/storage'
 import NetInfo from '@react-native-community/netinfo'
 import {
@@ -45,6 +46,11 @@ export const queryClient = new QueryClient({
 
 				if (error instanceof TimeoutError) {
 					toast.error('Connection timeout, please try again!')
+					captureError({
+						error,
+						type: 'FATAL',
+						name: 'QueryWrapper - Request Timed Out',
+					})
 					return
 				}
 
@@ -66,14 +72,24 @@ export const queryClient = new QueryClient({
 
 				if (error.message.includes('timed out')) {
 					toast.error('Error processing your request, please try again!')
+					captureError({
+						error,
+						type: 'FATAL',
+						name: 'QueryWrapper - Request Timed Out',
+					})
 					return
 				}
 
-				if (error.response.status === 502) {
+				if (error.response.status === 502 || error.response.status === 500) {
 					toast.error(
 						'We are having issues processing your request, please try again later!'
 					)
 					queryClient.cancelQueries()
+					captureError({
+						error,
+						type: 'FATAL',
+						name: 'QueryWrapper - Throwing Error Code 502 or 500',
+					})
 					return
 				}
 				// console.log('error', error)
@@ -119,7 +135,16 @@ export const QueryWrapper = ({ children }: QueryWrapperProps) => {
 		<QueryClientProvider client={queryClient}>
 			<QueryErrorResetBoundary>
 				{({ reset }) => (
-					<ErrorBoundary onError={reset} FallbackComponent={ErrorFallback}>
+					<ErrorBoundary
+						onError={e => {
+							captureError({
+								error: e,
+								type: 'FATAL',
+								name: 'ErrorBoundary - !Important',
+							})
+							reset()
+						}}
+						FallbackComponent={ErrorFallback}>
 						<NetworkBanner />
 						<UpdateBanner />
 

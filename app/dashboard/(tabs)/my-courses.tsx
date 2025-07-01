@@ -40,7 +40,11 @@ const MyCourses = () => {
 	if (isPending) {
 		return (
 			<View className='bg-weak flex-1 py-safe justify-center items-center'>
-				<Spinner className='flex-col gap-1.5' text='Getting your course...' />
+				<Spinner
+					color={colors.primary[300]}
+					className='flex-col gap-1.5'
+					text='Getting your course...'
+				/>
 			</View>
 		)
 	}
@@ -50,7 +54,7 @@ const MyCourses = () => {
 	}
 
 	return (
-		<View className='flex-1 android:pt-10 ios:pb-10 bg-weak'>
+		<View className='flex-1 android:pt-6 ios:pt-3 ios:pb-10 bg-weak'>
 			<List
 				data={profile?.time_line ?? EMPTY_ARRAY}
 				keyExtractor={(item, index) => String(index)}

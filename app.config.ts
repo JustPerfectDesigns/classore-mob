@@ -16,13 +16,65 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	ios: {
 		supportsTablet: true,
 		requireFullScreen: true,
+		usesAppleSignIn: true,
 		bundleIdentifier: process.env.APP_BUNDLE_IDENTIFIER || 'com.classore.dev',
 		config: {
 			usesNonExemptEncryption: false,
 		},
 		entitlements: {
-			apsEnvironment: 'production',
+			'aps-environment': 'production',
 		},
+		infoPlist: {
+			UIBackgroundModes: ['remote-notification'],
+		},
+		buildNumber: process.env.APP_BUILD_NUMBER || '1',
+		googleServicesFile: './GoogleService-Info-dev.plist',
+		privacyManifests: {
+			NSPrivacyCollectedDataTypes: [
+				{
+					NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeCrashData',
+					NSPrivacyCollectedDataTypeLinked: false,
+					NSPrivacyCollectedDataTypeTracking: false,
+					NSPrivacyCollectedDataTypePurposes: [
+						'NSPrivacyCollectedDataTypePurposeAppFunctionality',
+					],
+				},
+				{
+					NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypePerformanceData',
+					NSPrivacyCollectedDataTypeLinked: false,
+					NSPrivacyCollectedDataTypeTracking: false,
+					NSPrivacyCollectedDataTypePurposes: [
+						'NSPrivacyCollectedDataTypePurposeAppFunctionality',
+					],
+				},
+				{
+					NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeOtherDiagnosticData',
+					NSPrivacyCollectedDataTypeLinked: false,
+					NSPrivacyCollectedDataTypeTracking: false,
+					NSPrivacyCollectedDataTypePurposes: [
+						'NSPrivacyCollectedDataTypePurposeAppFunctionality',
+					],
+				},
+			],
+			NSPrivacyAccessedAPITypes: [
+				{
+					NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryUserDefaults',
+					NSPrivacyAccessedAPITypeReasons: ['CA92.1'],
+				},
+				{
+					NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategorySystemBootTime',
+					NSPrivacyAccessedAPITypeReasons: ['35F9.1'],
+				},
+				{
+					NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryFileTimestamp',
+					NSPrivacyAccessedAPITypeReasons: ['C617.1'],
+				},
+			],
+		},
+	},
+	notification: {
+		icon: './assets/images/notification-icon.png',
+		iosDisplayInForeground: true,
 	},
 	android: {
 		adaptiveIcon: {
@@ -32,10 +84,37 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		},
 		edgeToEdgeEnabled: true,
 		package: process.env.APP_BUNDLE_IDENTIFIER || 'com.classore.dev',
+		googleServicesFile: './google-services.json',
 	},
 	plugins: [
 		'expo-router',
 		'expo-web-browser',
+		'expo-apple-authentication',
+		'@react-native-firebase/app',
+		'@react-native-firebase/messaging',
+		[
+			'@react-native-google-signin/google-signin',
+			{
+				iosUrlScheme:
+					process.env.APP_IOS_URL_SCHEME ||
+					'com.googleusercontent.apps.224829194037-pugtvrof2v0619171q2n7v1ph2t7l0en',
+			},
+		],
+		[
+			'expo-notifications',
+			{
+				icon: './assets/images/notification-icon.png',
+				enableBackgroundRemoteNotifications: true,
+			},
+		],
+		[
+			'@sentry/react-native/expo',
+			{
+				url: 'https://sentry.io/',
+				project: 'classore-mobile',
+				organization: 'samrhe-global-limited',
+			},
+		],
 		[
 			'expo-image-picker',
 			{
@@ -91,13 +170,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 					'./assets/fonts/Geist-Bold.ttf',
 					'./assets/fonts/Geist-ExtraBold.ttf',
 				],
-			},
-		],
-		[
-			'@react-native-google-signin/google-signin',
-			{
-				iosUrlScheme:
-					'com.googleusercontent.apps.224829194037-t8ecl622f8hc94jlc39bgmpog4fsfdu2',
 			},
 		],
 		[

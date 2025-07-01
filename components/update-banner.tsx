@@ -2,6 +2,7 @@ import { colors } from '@/theme/colors'
 import { IconImage } from '@/ui/image'
 import { View } from '@/ui/lean-view'
 import { Text } from '@/ui/typography'
+import { captureError } from '@/utils/crash-reporting'
 import * as Updates from 'expo-updates'
 import * as React from 'react'
 import { Pressable } from 'react-native'
@@ -37,11 +38,19 @@ export const UpdateBanner = () => {
 	// 	if (callback) runOnJS(callback)()
 	// }
 
-	const onUpdate = () => {
-		if (isUpdatePending) {
-			Updates.reloadAsync()
-		} else {
-			Updates.fetchUpdateAsync()
+	const onUpdate = async () => {
+		try {
+			if (isUpdatePending) {
+				await Updates.reloadAsync()
+			} else {
+				await Updates.fetchUpdateAsync()
+			}
+		} catch (error) {
+			captureError({
+				error,
+				type: 'FATAL',
+				name: 'UpdateBanner - Error fetching update',
+			})
 		}
 	}
 
