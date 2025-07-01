@@ -136,13 +136,22 @@ export const useLoginMutation = () => {
 			}
 
 			// Remove name from storage
-			storage.remove({ key: 'name' })
+			storage.remove({ key: 'user' })
 
 			// toast.success('Sign in successful!')
 			setToken(data.data.access_token)
 
 			// Used on the login page as, "Welcome back, name"
-			storage.saveString({ key: 'name', value: data.data.first_name })
+			storage.save({
+				key: 'user',
+				value: {
+					id: data.data.id,
+					first_name: data.data.first_name,
+					last_name: data.data.last_name,
+					email: data.data.email,
+				},
+			})
+
 			if (!data.data.birthday) {
 				storage.saveString({
 					key: 'complete_reg',
@@ -360,9 +369,7 @@ const googleAuth = async (payload: GoogleAuthPayload) => {
 		})
 		.json<ApiResponse<UserProps['user_details']>>()
 }
-export const useGoogleAuthMutation = ({
-	type,
-}: { type: 'login' | 'register' }) => {
+export const useGoogleAuthMutation = ({ type }: { type: 'login' | 'register' }) => {
 	const setToken = useSetToken()
 	const setAuthData = useSetAuthStore()
 
@@ -375,9 +382,7 @@ export const useGoogleAuthMutation = ({
 					temp_token: data.data.access_token,
 				})
 				const toastTitle =
-					type === 'register'
-						? 'Welcome to Classore!'
-						: 'Choose your study plan'
+					type === 'register' ? 'Welcome to Classore!' : 'Choose your study plan'
 				toast.success(toastTitle, {
 					description: 'Please choose your study plan to complete registration',
 				})
@@ -386,13 +391,21 @@ export const useGoogleAuthMutation = ({
 			}
 
 			// Remove name from storage
-			storage.remove({ key: 'name' })
+			storage.remove({ key: 'user' })
 
 			// toast.success('Sign in successful!')
 			setToken(data.data.access_token)
 
 			// Used on the login page as, "Welcome back, name"
-			storage.saveString({ key: 'name', value: data.data.first_name })
+			storage.save({
+				key: 'user',
+				value: {
+					id: data.data.id,
+					first_name: data.data.first_name,
+					last_name: data.data.last_name,
+					email: data.data.email,
+				},
+			})
 			if (data.data.birthday === null) {
 				storage.saveString({
 					key: 'complete_reg',

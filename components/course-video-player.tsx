@@ -1,5 +1,6 @@
 import useSocket from '@/hooks/use-socket'
 import { useUpdateModuleProgressMutation } from '@/services/queries/student'
+import { captureError } from '@/utils/crash-reporting'
 import * as React from 'react'
 import type { VideoMetadata, VideoRef } from 'react-native-video'
 import { VideoPlayer } from './video-player'
@@ -44,10 +45,11 @@ export const CourseVideoPlayer = ({
 			console.log('Dashboard disconnected:', reason)
 		},
 		onError: error => {
-			// posthog.capture(`socket_error_${error.name}`, {
-			// 	message: error.message,
-			// 	error: JSON.stringify(error),
-			// })
+			captureError({
+				error,
+				type: 'HANDLED',
+				name: 'Socket error - Update module video progress',
+			})
 		},
 	})
 

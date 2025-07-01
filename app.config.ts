@@ -28,7 +28,49 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			UIBackgroundModes: ['remote-notification'],
 		},
 		buildNumber: process.env.APP_BUILD_NUMBER || '1',
-		googleServicesFile: './GoogleService-Info-prod.plist',
+		googleServicesFile: './GoogleService-Info-dev.plist',
+		privacyManifests: {
+			NSPrivacyCollectedDataTypes: [
+				{
+					NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeCrashData',
+					NSPrivacyCollectedDataTypeLinked: false,
+					NSPrivacyCollectedDataTypeTracking: false,
+					NSPrivacyCollectedDataTypePurposes: [
+						'NSPrivacyCollectedDataTypePurposeAppFunctionality',
+					],
+				},
+				{
+					NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypePerformanceData',
+					NSPrivacyCollectedDataTypeLinked: false,
+					NSPrivacyCollectedDataTypeTracking: false,
+					NSPrivacyCollectedDataTypePurposes: [
+						'NSPrivacyCollectedDataTypePurposeAppFunctionality',
+					],
+				},
+				{
+					NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeOtherDiagnosticData',
+					NSPrivacyCollectedDataTypeLinked: false,
+					NSPrivacyCollectedDataTypeTracking: false,
+					NSPrivacyCollectedDataTypePurposes: [
+						'NSPrivacyCollectedDataTypePurposeAppFunctionality',
+					],
+				},
+			],
+			NSPrivacyAccessedAPITypes: [
+				{
+					NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryUserDefaults',
+					NSPrivacyAccessedAPITypeReasons: ['CA92.1'],
+				},
+				{
+					NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategorySystemBootTime',
+					NSPrivacyAccessedAPITypeReasons: ['35F9.1'],
+				},
+				{
+					NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryFileTimestamp',
+					NSPrivacyAccessedAPITypeReasons: ['C617.1'],
+				},
+			],
+		},
 	},
 	notification: {
 		icon: './assets/images/notification-icon.png',
@@ -50,7 +92,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		'expo-apple-authentication',
 		'@react-native-firebase/app',
 		'@react-native-firebase/messaging',
-		'expo-localization',
 		[
 			'@react-native-google-signin/google-signin',
 			{
@@ -64,6 +105,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 			{
 				icon: './assets/images/notification-icon.png',
 				enableBackgroundRemoteNotifications: true,
+			},
+		],
+		[
+			'@sentry/react-native/expo',
+			{
+				url: 'https://sentry.io/',
+				project: 'classore-mobile',
+				organization: 'samrhe-global-limited',
 			},
 		],
 		[

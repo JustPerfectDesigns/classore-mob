@@ -1,4 +1,5 @@
 import { useGlobalStore } from '@/store/global'
+import { captureError } from '@/utils/crash-reporting'
 import { isOnline } from '@/utils/network'
 import { storage } from '@/utils/storage'
 import * as Haptics from 'expo-haptics'
@@ -65,10 +66,15 @@ const api = ky.create({
 					return error
 				}
 
-				if (error.response?.status === 502) {
+				if (error.response?.status === 502 || error.response?.status === 500) {
 					toast.error(
 						'We are having issues processing your request, please try again later!'
 					)
+					captureError({
+						error,
+						type: 'FATAL',
+						name: 'API - Throwing Error Code 502 or 500',
+					})
 					return error
 				}
 

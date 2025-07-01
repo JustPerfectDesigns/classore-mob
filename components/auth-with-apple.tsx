@@ -1,5 +1,6 @@
 import { useGoogleAuthMutation } from '@/services/queries/auth'
 import { View } from '@/ui/lean-view'
+import { captureError } from '@/utils/crash-reporting'
 import * as AppleAuthentication from 'expo-apple-authentication'
 import { StyleSheet } from 'react-native'
 import { FullScreenLoader } from './fullscreen-loader'
@@ -33,10 +34,11 @@ export const AuthWithApple = ({ type }: AuthWithAppleProps) => {
 			if (e.code === 'ERR_REQUEST_CANCELED') {
 				return
 			}
-			// posthog.capture('apple_sign_in_error', {
-			// 	type: 'error',
-			// 	error: JSON.stringify(e),
-			// })
+			captureError({
+				error: e,
+				type: 'HANDLED',
+				name: 'Apple sign in error',
+			})
 		}
 	}
 

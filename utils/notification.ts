@@ -8,6 +8,7 @@ import messaging, {
 import * as Haptics from 'expo-haptics'
 import * as Notifications from 'expo-notifications'
 import { Alert, Platform } from 'react-native'
+import { captureError } from './crash-reporting'
 
 Notifications.setNotificationHandler({
 	handleNotification: async () => ({
@@ -66,7 +67,11 @@ export const NotificationService = {
 
 			return true
 		} catch (error) {
-			console.error('Failed to initialize notifications:', error)
+			captureError({
+				error,
+				type: 'HANDLED',
+				name: 'Failed to initialize notifications',
+			})
 			return false
 		}
 	},
@@ -75,7 +80,11 @@ export const NotificationService = {
 			const token = await getMessaging().getToken()
 			return token
 		} catch (error) {
-			console.error('Failed to get FCM token:', error)
+			captureError({
+				error,
+				type: 'HANDLED',
+				name: 'Failed to get FCM token',
+			})
 			return null
 		}
 	},
@@ -124,7 +133,11 @@ export const NotificationService = {
 				trigger: null, // Show immediately
 			})
 		} catch (error) {
-			console.error('Error displaying foreground notification:', error)
+			captureError({
+				error,
+				type: 'HANDLED',
+				name: 'Error displaying foreground notification',
+			})
 		}
 	},
 	async updateBadgeFromMessage(remoteMessage: Notifications.FirebaseRemoteMessage) {
@@ -199,7 +212,11 @@ export const NotificationService = {
 
 			return response.status === 200
 		} catch (error) {
-			console.error('Failed to send token to server:', error)
+			captureError({
+				error,
+				type: 'HANDLED',
+				name: 'Failed to send token to server',
+			})
 			return false
 		}
 	},

@@ -4,18 +4,22 @@ import { useCheckForUpdate } from '@/hooks/use-check-for-updates'
 import { AppNavigator } from '@/navigators/app-navigator'
 import { QueryWrapper } from '@/services/query-wrapper'
 import { useHasStoreHydrated, useToken } from '@/store/global'
+import { initCrashReporting } from '@/utils/crash-reporting'
 import { NotificationService } from '@/utils/notification'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import { GoogleSignin } from '@react-native-google-signin/google-signin'
+import * as Sentry from '@sentry/react-native'
+import { isRunningInExpoGo } from 'expo'
+import { useNavigationContainerRef } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import * as React from 'react'
-import { LogBox } from 'react-native'
 import { SystemBars } from 'react-native-edge-to-edge'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { KeyboardProvider } from 'react-native-keyboard-controller'
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context'
 import { Toaster } from 'sonner-native'
 import '../styles/global.css'
+import '../utils/ignore-warnings'
 
 SplashScreen.preventAutoHideAsync()
 SplashScreen.setOptions({
@@ -30,19 +34,20 @@ GoogleSignin.configure({
 })
 
 if (__DEV__) {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	require('../devtool/reactroton-config')
 }
-
-LogBox.ignoreLogs([
-	"[react-native-gesture-handler] Seems like you're using an old API with gesture components, check out new Gestures system!",
-])
 
 export const unstable_settings = {
 	initialRouteName: 'index',
 }
 
+initCrashReporting()
+const navigationIntegration = Sentry.reactNavigationIntegration({
+	enableTimeToInitialDisplay: !isRunningInExpoGo(),
+})
+
 const AppWrapperLayout = () => {
+	const ref = useNavigationContainerRef()
 	const hasHydrated = useHasStoreHydrated()
 	const { checkForUpdate } = useCheckForUpdate()
 	const token = useToken()
@@ -70,11 +75,17 @@ const AppWrapperLayout = () => {
 		await checkForUpdate()
 
 		if (hasHydrated) {
-			registerNotification()
+			await registerNotification()
 			SplashScreen.hide()
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [hasHydrated])
+
+	React.useEffect(() => {
+		if (ref) {
+			navigationIntegration.registerNavigationContainer(ref)
+		}
+	}, [ref])
 
 	if (!hasHydrated) {
 		return null
@@ -116,4 +127,4 @@ const AppWrapperLayout = () => {
 	)
 }
 
-export default AppWrapperLayout
+export default Sentry.wrap(AppWrapperLayout)

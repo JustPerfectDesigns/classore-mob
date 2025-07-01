@@ -1,6 +1,7 @@
 import { useGoogleAuthMutation } from '@/services/queries/auth'
 import { IconImage } from '@/ui/image'
 import { Text } from '@/ui/typography'
+import { captureError } from '@/utils/crash-reporting'
 import {
 	GoogleSignin,
 	isErrorWithCode,
@@ -34,12 +35,11 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 			}
 		} catch (error) {
 			if (isErrorWithCode(error)) {
-				// posthog.capture('google_sign_in_error', {
-				// 	type: 'error',
-				// 	status_code: error.code,
-				// 	message: error.message,
-				// 	error: JSON.stringify(error),
-				// })
+				captureError({
+					error: error,
+					type: 'HANDLED',
+					name: `Google sign in error - ${error.code}`,
+				})
 
 				switch (error.code) {
 					case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
@@ -70,11 +70,11 @@ export const AuthWithGoogle = ({ type }: AuthWithGoogleProps) => {
 						break
 				}
 			} else {
-				// posthog.capture('google_sign_in_error', {
-				// 	type: 'error',
-				// 	message: 'Not related to google',
-				// 	error: JSON.stringify(error),
-				// })
+				captureError({
+					error: error,
+					type: 'HANDLED',
+					name: 'Google sign in error',
+				})
 				toast.error('Something went wrong', {
 					description: 'Please try again later',
 				})

@@ -8,7 +8,7 @@ export const useCopyToClipboard = () => {
 		try {
 			await Clipboard.setStringAsync(text)
 			setCopied(true)
-		} catch (e: any) {
+		} catch {
 			setCopied(false);
 		} finally {
 			// 👇 Show the result feedback for 3 seconds

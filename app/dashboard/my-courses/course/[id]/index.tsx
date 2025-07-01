@@ -15,6 +15,7 @@ import { colors } from '@/theme/colors'
 import { View } from '@/ui/lean-view'
 import { Spinner } from '@/ui/spinner'
 import { Text } from '@/ui/typography'
+import { captureError } from '@/utils/crash-reporting'
 import { useLocalSearchParams } from 'expo-router'
 import * as React from 'react'
 import { ScrollView } from 'react-native'
@@ -157,7 +158,6 @@ const SubjectPage = () => {
 	 * Otherwise, the initial ids will be used.
 	 */
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	React.useEffect(() => {
 		if (initialChapterId && initialModuleId && !isPending) {
 			let shouldSetInitialValues = true
@@ -179,11 +179,11 @@ const SubjectPage = () => {
 					}
 				}
 			} catch (e) {
-				// posthog.capture('error_reading_stored_progress', {
-				// 	type: 'error',
-				// 	message: 'Error reading stored progress',
-				// 	error: JSON.stringify(e),
-				// })
+				captureError({
+					error: e,
+					type: 'HANDLED',
+					name: 'Error reading stored progress',
+				})
 			}
 
 			if (shouldSetInitialValues) {
