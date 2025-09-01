@@ -1,3 +1,6 @@
+import { Buffer } from 'buffer'
+
+
 import { CarouselItem } from '@/components/carousel-item'
 import { GradientRenderer } from '@/components/gradient-renderer'
 import { Button } from '@/ui/button'
@@ -6,6 +9,8 @@ import { Text } from '@/ui/typography'
 import { useRouter } from 'expo-router'
 import * as React from 'react'
 import { Pressable, View } from 'react-native'
+
+global.Buffer = Buffer
 
 const Index = () => {
 	const router = useRouter()

@@ -22,7 +22,7 @@ import { ScrollView } from 'react-native'
 import { toast } from 'sonner-native'
 
 // type SubjectInfo = SingleCourseResp['chapters'][number]
-const SubjectPage = () => {
+export default function SubjectPage() : React.ReactElement {
 	const { id: course_id } = useLocalSearchParams()
 	const [isFullScreen, setIsFullScreen] = React.useState(false)
 
@@ -331,5 +331,3 @@ const SubjectPage = () => {
 		</>
 	)
 }
-
-export default SubjectPage

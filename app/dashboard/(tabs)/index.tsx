@@ -1,3 +1,5 @@
+import FloatingButtonAi from '@/components/ai/floating-button-ai'
+import ModalAiWelcome from '@/components/ai/modal-ai-welcome'
 import { Banner } from '@/components/banner'
 import { ExplorePopularExams } from '@/components/explore-popular-exams'
 import { MyCourses } from '@/components/my-courses'
@@ -24,15 +26,14 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 const Dashboard = () => {
 	const router = useRouter()
 	const sheetRef = React.useRef<BottomSheetModal>(null)
+	const aiWelcomeRef = React.useRef<BottomSheetModal>(null)
 
-	// Both are fetched simultaneously
 	usePrefetchQuery(getExamQueryOptions)
 	const { data: profile, isPending } = useGetProfileQuery()
-
 	const { data } = useGetNotificationsInfiniteQuery()
 	const notifications = data?.pages.flatMap(page => page.data.data) || []
-
 	const complete_reg = storage.getString({ key: 'complete_reg' })
+	const userName = profile?.first_name || 'John'
 
 	React.useEffect(() => {
 		if (complete_reg === 'ONE' || complete_reg === 'TWO') {
@@ -40,6 +41,21 @@ const Dashboard = () => {
 			return
 		}
 	}, [complete_reg])
+
+	const handleAiWelcomeClose = () => {
+		aiWelcomeRef.current?.dismiss()
+	}
+
+	const handleAiWelcomeGetStarted = () => {
+		aiWelcomeRef.current?.dismiss()
+		setTimeout(() => {
+			router.push('/dashboard/ai-tutor')
+		}, 300)
+	}
+
+	const handleFloatingButtonPress = () => {
+		aiWelcomeRef.current?.present()
+	}
 
 	return (
 		<>
@@ -53,14 +69,12 @@ const Dashboard = () => {
 					<View className='flex-row items-center w-92vw mx-auto justify-between'>
 						<View>
 							<Text className='text-xs text-sub capitalize'>{greetUser()}</Text>
-
 							<SkeletonLoader show={isPending}>
 								<Text variant='bold' className='text-surface capitalize'>
 									{profile?.first_name} {profile?.last_name}
 								</Text>
 							</SkeletonLoader>
 						</View>
-
 						<View className='flex-row items-center gap-2'>
 							<Pressable
 								hitSlop={12}
@@ -72,15 +86,6 @@ const Dashboard = () => {
 									className='size-6'
 								/>
 							</Pressable>
-
-							{/* <Pressable
-								accessibilityLabel='Messages'
-								className='size-10 rounded-full bg-white items-center justify-center'>
-								<IconImage
-									source={require('@/assets/icons/message-line.svg')}
-									className='size-6'
-								/>
-							</Pressable> */}
 							<View className='relative'>
 								<Pressable
 									hitSlop={12}
@@ -93,7 +98,6 @@ const Dashboard = () => {
 										tintColor='#20232D'
 									/>
 								</Pressable>
-
 								{notifications.length ? (
 									<View className='size-5 items-center justify-center rounded-full bg-error absolute top-0 right-0 pointer-events-none'>
 										<Text variant='bold' className='text-xs text-white'>
@@ -104,36 +108,18 @@ const Dashboard = () => {
 							</View>
 						</View>
 					</View>
-
-					{/* search bar */}
-					{/* <View className='w-92vw mx-auto'>
-						<View className='absolute top-0 left-2 z-10 justify-center items-center h-full'>
-							<IconImage
-								source={require('@/assets/icons/search-line.svg')}
-								className='size-6'
-							/>
-						</View>
-						<TextInput
-							className='bg-white py-3.5 pl-10 relative px-4 font-geist-regular rounded-lg focus:border focus:border-primary-300'
-							underlineColorAndroid='transparent'
-							placeholder='Search'
-							placeholderTextColor='#525866'
-							cursorColor={colors.primary[300]}
-							clearButtonMode='while-editing'
-							enterKeyHint='search'
-						/>
-					</View> */}
-
 					<Banner />
 					<MyCourses />
-					{/* <MyCoursesSkeleton /> */}
 					<UpcomingEvents />
 					<ExplorePopularExams />
-					{/* <Leaderboard /> */}
-					{/* <NewMessages /> */}
 				</SafeAreaView>
 			</ScrollView>
-
+			<FloatingButtonAi onPress={handleFloatingButtonPress} />
+			<ModalAiWelcome
+				ref={aiWelcomeRef}
+				onClose={handleAiWelcomeClose}
+				onGetStarted={handleAiWelcomeGetStarted}
+			/>
 			{complete_reg === 'ONE' ? (
 				<CompleteRegOneSheet ref={sheetRef} />
 			) : complete_reg === 'TWO' ? (

@@ -1,3 +1,5 @@
+import { Buffer } from 'buffer'
+
 import '@/polyfills/abort-controller-polyfill'
 
 import { useCheckForUpdate } from '@/hooks/use-check-for-updates'
@@ -20,6 +22,8 @@ import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-c
 import { Toaster } from 'sonner-native'
 import '../styles/global.css'
 import '../utils/ignore-warnings'
+
+global.Buffer = Buffer
 
 SplashScreen.preventAutoHideAsync()
 SplashScreen.setOptions({

@@ -19,7 +19,7 @@ type RootContext = {
 }
 
 const RootContext = React.createContext<RootContext | null>(null)
-const Avatar = React.forwardRef<React.ElementRef<typeof View>, ViewProps>(
+const Avatar = React.forwardRef<React.ComponentRef<typeof View>, ViewProps>(
 	({ className, ...viewProps }, ref) => {
 		const [status, setStatus] = React.useState<AvatarState>('error')
 
